@@ -31,7 +31,12 @@ This guide starts with a short first scene. After that, each section covers one 
 You need Foundry VTT v14 (build 14.371 or later) and the Starfinder 2e system 1.7.2 or later. The SF2e Toolkit module is required as well: it holds the look shared by the SF2e modules.
 
 1. In Foundry's setup screen, open **Add-on Modules** and click **Install Module**.
-2. Search for SF2e Visioner and install it.
+2. Paste this link in **Manifest URL** and click **Install**. If Foundry does not install SF2e Toolkit with it, install it the same way from its own link, `https://github.com/brunocalado/sf2e-toolkit/releases/latest/download/module.json`.
+
+```
+https://github.com/brunocalado/sf2e-visioner/releases/latest/download/module.json
+```
+
 3. Launch your world, open **Manage Modules** and enable **SF2e Visioner**.
 
 Do not run it with PF2e Visioner in the same world, because both would answer every roll. Perceptive is not supported next to it either. The GM sees a warning when one of them is on.
@@ -82,6 +87,8 @@ Every state has an icon and a name, so you never need to tell them apart by colo
 | The cover around a token, drawn on the map | Hold **Y** while you hover |
 | Why the selected token sees the others that way (GM only) | Hold the key you chose for **Show Visibility Factors** |
 
+![Badges on the tokens around the one under the pointer](badges.webp)
+
 By default **Y** works only during combat. Turn off **Restrict Auto-Cover Visualization to Combat** to use it at any time.
 
 Click a badge to open the Token Manager for that pair. If badges get in the way of your clicks, turn off **Tooltip Badges Open Token Manager**.
@@ -96,7 +103,9 @@ Only the GM can change states.
 
 ### Token Manager
 
-Open it with **Ctrl+Shift+V**, or with the button on the token's HUD. It shows one token and its relation to every other one.
+Open it with **Ctrl+Shift+V**, or with the button on the token's HUD. The title of its window is Visioner Manager. It shows one token and its relation to every other one.
+
+![The Token Manager in the Visibility tab](token-manager.webp)
 
 - Choose the **Visibility** or the **Cover** tab.
 - Choose **Observer** to change how this token sees the others, or **Target** to change how the others see it.
@@ -124,6 +133,8 @@ Automatic cover is on when you install the module.
 - A Reflex save against an area spell, an area weapon, an automatic weapon or a grenade gets cover from the point where the area starts.
 - Aim, and everything else in the system that reduces cover, reduces the cover the module applied.
 - With Commanding Height, a ranged Strike ignores lesser cover from allies.
+
+![The cover around a token drawn on the map while the Y key is held](cover.webp)
 
 **Change it for one roll.** When the roll dialog is open, you can pick another cover there. If you roll without the dialog, hold the key you chose for **Hold to Override Cover on Quick Rolls** while you click the Strike. The chat card shows that the cover was changed.
 
@@ -168,6 +179,8 @@ When someone rolls Seek, Hide, Sneak, Create a Diversion, Point Out or Take Cove
 1. The GM clicks **Open … Results**. The window has one row for each creature, with the roll, the DC, the result and the change it makes.
 2. Pick another state in a row if you disagree with the result.
 3. Click **Apply** in a row, or **Apply All**. **Revert** puts a row back as it was.
+
+![The results of a Seek, with one row for each creature](seek.webp)
 
 **Apply Changes** in the chat panel applies everything without opening the window.
 
