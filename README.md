@@ -82,4 +82,8 @@ This product is based on the following game products:
 
 *Starfinder Galactic Ancestries* © 2026 Paizo Inc. Authors: Kate Baker, Rigby Bendele, Brent Bowser, Michael Bramnik, Jessica Catalan, John Compton, John Curtin, Anthony Dollinger, Ivis K. Flanagan, John Godek III, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, Dustin Knight, Derry Luttrell, Jessica Redekop, Tony Saunders, Abbey Schnell, Sam W Tennyson, and Linda Zayas-Palmer.
 
+*Starfinder Guilt of the Grave World Adventure Path* © 2025 Paizo Inc., Author: Michael Bramnik.
+
+*Invasion's Edge Player's Guide* © 2025, Paizo Inc., Authors: Jessica Catalan and Alex Speidel.
+
 SF2e Visioner uses trademarks and/or copyrights owned by Paizo Inc., used under Paizo's Community Use Policy ([paizo.com/licenses/communityuse](https://paizo.com/licenses/communityuse)). We are expressly prohibited from charging you to use or access this content. SF2e Visioner is not published, endorsed, or specifically approved by Paizo. For more information about Paizo Inc. and Paizo products, visit [paizo.com](https://paizo.com).
