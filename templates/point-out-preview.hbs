@@ -1,0 +1,120 @@
+{{!--
+  ApplicationV2 template for Point Out Results Preview Dialog
+--}}
+
+<div class="point-out-preview-content pv-preview">
+  {{!-- Actor pointing out --}}
+  <div class="pv-actor">
+    <img class="pv-actor-image" src="{{actorImage}}" alt="{{actorName}}" />
+    <div class="pv-actor-text">
+      <h3 class="pv-actor-name">{{actorName}}</h3>
+      {{#if targetName}}
+      <p class="pv-actor-note">Pointing out <strong>{{targetName}}</strong> {{#if targetDC}}(DC {{targetDC}}){{/if}} to allies who can't see it</p>
+      {{else}}
+      <p class="pv-actor-note">Preview which allies will gain visibility of pointed-out targets</p>
+      {{/if}}
+    </div>
+  </div>
+
+  {{!-- Filters --}}
+  <div class="pv-filters">
+    {{#if showEncounterFilter}}
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if encounterOnly}}checked{{/if}} data-action="toggleEncounterFilter" data-tooltip="{{localize 'SF2E_VISIONER.UI.ONLY_SHOW_ENCOUNTER_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.SEEK_AUTOMATION.ENCOUNTER_ONLY"}}</span>
+    </label>
+    {{/if}}
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if filterByDetection}}checked{{/if}} data-action="toggleFilterByDetection" data-tooltip="{{localize 'SF2E_VISIONER.UI.FILTER_BY_DETECTION_TOOLTIP'}}" />
+      <span>{{localize 'SF2E_VISIONER.UI.FILTER_BY_DETECTION_LABEL'}}</span>
+    </label>
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if hideFoundryHidden}}checked{{/if}} data-action="toggleHideFoundryHidden" data-tooltip="{{localize 'SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN_DOCUMENT_TOOLTIP'}}" />
+      <span>Hide Foundry-hidden tokens</span>
+    </label>
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if showOnlyChanges}}checked{{/if}} data-action="toggleShowOnlyChanges" data-tooltip="{{localize 'SF2E_VISIONER.UI.SHOW_ONLY_VISIBILITY_CHANGES'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.SHOW_ONLY_CHANGES_LABEL"}}</span>
+    </label>
+  </div>
+
+  {{#if bulkOverrideStates}}
+  <div class="pv-bulk">
+    {{> "sf2e-visioner.bulk-override"}}
+  </div>
+  {{/if}}
+
+  {{!-- Results Table --}}
+  <div class="pv-results">
+    <table class="pv-results-table point-out-results-table">
+      <thead>
+        <tr class="sf-row-head">
+          <th>{{localize "SF2E_VISIONER.UI.TOKEN"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.ALLY"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.VISIBILITY_CHANGE"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each outcomes}}
+          <tr class="sf-row" data-token-id="{{target.id}}">
+            <td class="token-image">
+              {{#if tokenImage}}
+                <span class="token-img-wrapper">
+                  <img src="{{tokenImage}}" alt="{{target.name}}" />
+                  {{#if target.document.hidden}}
+                    <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
+                  {{/if}}
+                </span>
+              {{else}}
+                <i class="fas fa-user" inert></i>
+              {{/if}}
+            </td>
+            <td class="pv-name">
+              <strong data-tooltip="{{target.name}}">{{target.name}}</strong>
+            </td>
+            <td class="pv-change">
+              {{{visibilityIcon oldVisibility}}}
+              {{#if changed}}
+                <i class="fas fa-arrow-right pv-arrow" inert></i>
+                {{{visibilityIcon newVisibility}}}
+              {{else}}
+                <span class="no-action">({{localize "SF2E_VISIONER.UI.NO_CHANGE_LABEL"}})</span>
+              {{/if}}
+            </td>
+            <td class="actions">
+              {{#if hasActionableChange}}
+                <button type="button" class="row-timer-toggle sf-btn is-quiet is-icon" data-token-id="{{target.id}}" data-tooltip="{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW'}}" aria-label="{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW'}}">
+                  <i class="fas fa-clock" inert></i>
+                </button>
+                <button type="button" class="row-action-btn apply-change sf-btn is-quiet is-icon" data-action="applyChange" data-token-id="{{target.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_VISIBILITY_CHANGE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.APPLY_VISIBILITY_CHANGE'}}">
+                  <i class="fas fa-check" inert></i>
+                </button>
+                <button type="button" class="row-action-btn revert-change sf-btn is-quiet is-icon" data-action="revertChange" data-token-id="{{target.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.REVERT_TO_ORIGINAL'}}" aria-label="{{localize 'SF2E_VISIONER.UI.REVERT_TO_ORIGINAL'}}">
+                  <i class="fas fa-undo" inert></i>
+                </button>
+              {{else}}
+                <span class="no-action">{{localize "SF2E_VISIONER.UI.NO_CHANGE_LABEL"}}</span>
+              {{/if}}
+            </td>
+          </tr>
+        {{else}}
+          <tr><td class="sf-empty">{{#if viewportEmptied}}{{localize "SF2E_VISIONER.UI.NO_PREVIEW_ROWS_VIEWPORT"}}{{else}}{{localize "SF2E_VISIONER.UI.NO_PREVIEW_ROWS"}}{{/if}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  {{!-- Summary and Bulk Actions --}}
+  <footer class="sf-foot">
+    <span class="pv-footer-note">
+      <span class="point-out-preview-dialog-changes-count">{{changesCount}}</span> of <span class="point-out-preview-dialog-total-count">{{totalCount}}</span> targets will have visibility changes.
+    </span>
+    <button type="button" class="bulk-action-btn apply-all sf-btn is-primary" data-action="applyAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_ALL_CHANGES'}}">
+      <i class="fas fa-check-circle" inert></i> {{localize "SF2E_VISIONER.UI.APPLY_ALL"}}
+    </button>
+    <button type="button" class="bulk-action-btn revert-all sf-btn" data-action="revertAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.REVERT_ALL_CHANGES'}}" disabled>
+      <i class="fas fa-undo" inert></i> {{localize "SF2E_VISIONER.UI.REVERT_ALL"}}
+    </button>
+  </footer>
+</div>

@@ -1,0 +1,207 @@
+{{!--
+  Visibility tab: one section for each kind of thing the observer can see
+--}}
+<div class="tab-panel visibility-section {{#if isVisibilityTab}}active{{/if}}">
+  <div class="tables-content">
+    {{> "sf2e-visioner.active-timers"}}
+
+    {{#if hasTargets}}
+      {{#if hasPCs}}
+        <section class="table-section">
+          <div class="table-section-header">
+            <h4 class="vm-section-title sf-label"><i class="fas fa-users" inert></i> {{localize 'SF2E_VISIONER.UI.PLAYER_CHARACTERS'}} <span class="vm-count">{{pcTargets.length}}</span></h4>
+            <div class="bulk-actions-header pv-bulk-group">
+              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <div class="pv-state-picker">
+                {{#each visibilityStates as |state|}}
+                  <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkPC{{capitalize state.key}}" data-state="{{state.value}}" data-target-type="pc" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='PCs' state=state.label}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='PCs' state=state.label}}"><i class="{{state.icon}}" inert></i></button>
+                {{/each}}
+              </div>
+            </div>
+          </div>
+          {{> "sf2e-visioner.visibility-table" tokens=pcTargets sectionType="pc"}}
+        </section>
+      {{/if}}
+
+      {{#if includeTiles}}
+        <section class="table-section tiles-section">
+          <div class="table-section-header">
+            <h4 class="vm-section-title sf-label"><i class="fas fa-border-all" inert></i> {{localize 'SF2E_VISIONER.UI.HIDDEN_TILES_LABEL'}} <span class="vm-count">{{tileTargets.length}}</span></h4>
+            <div class="bulk-actions-header pv-bulk-group">
+              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <div class="pv-state-picker">
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkTilesObserved" data-state="observed" data-target-type="tiles" data-tooltip="Set all tiles Observed" aria-label="Set all tiles Observed"><i class="fas fa-eye" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-hidden" data-action="bulkTilesHidden" data-state="hidden" data-target-type="tiles" data-tooltip="Set all tiles Hidden" aria-label="Set all tiles Hidden"><i class="fas fa-eye-slash" inert></i></button>
+              </div>
+            </div>
+          </div>
+          <table class="pv-results-table vm-place-table">
+            <thead>
+              <tr class="sf-row-head">
+                <th>Tile</th>
+                <th>{{localize 'SF2E_VISIONER.UI.IDENTIFIER'}}</th>
+                <th>{{localize 'SF2E_VISIONER.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
+                <th>{{localize 'SF2E_VISIONER.UI.CURRENT_STATE'}}</th>
+                <th>{{localize 'SF2E_VISIONER.UI.DC'}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each tileTargets as |tile|}}
+                <tr class="token-row sf-row tile-row" data-tile-id="{{tile.id}}">
+                  <td class="token-image"><img src="{{tile.img}}" alt="" /></td>
+                  <td class="token-name pv-name">{{tile.identifier}}</td>
+                  <td class="visibility-state">
+                    <div class="icon-selection pv-state-picker" data-target="{{tile.id}}">
+              {{#each tile.visibilityStates as |state|}}
+                <button type="button" class="state-icon sf-btn is-quiet is-icon pv-state-option {{#if state.selected}}selected{{/if}} {{state.cssClass}}" data-state="{{state.value}}" data-target="{{tile.id}}" data-tooltip="{{state.label}}" aria-label="{{state.label}}"><i class="{{state.icon}}" inert></i></button>
+              {{/each}}
+              <input type="hidden" name="tiles.{{tile.id}}" value="{{tile.currentVisibilityState}}" />
+            </div>
+                  </td>
+                  <td class="current-state">{{#each tile.visibilityStates as |state|}}{{#if state.selected}}{{{stateChip state}}}{{/if}}{{/each}}</td>
+                  <td class="pv-dc">{{tile.dc}}</td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </section>
+      {{/if}}
+
+      {{#if hasNPCs}}
+        <section class="table-section">
+          <div class="table-section-header">
+            <h4 class="vm-section-title sf-label"><i class="fas fa-dragon" inert></i> {{localize 'SF2E_VISIONER.UI.NPCS_LABEL'}} <span class="vm-count">{{npcTargets.length}}</span></h4>
+            <div class="bulk-actions-header pv-bulk-group">
+              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <div class="pv-state-picker">
+                {{#each visibilityStates as |state|}}
+                  <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkNPC{{capitalize state.key}}" data-state="{{state.value}}" data-target-type="npc" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='NPCs' state=state.label}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='NPCs' state=state.label}}"><i class="{{state.icon}}" inert></i></button>
+                {{/each}}
+              </div>
+            </div>
+          </div>
+          {{> "sf2e-visioner.visibility-table" tokens=npcTargets sectionType="npc"}}
+        </section>
+      {{/if}}
+
+      {{#if hasHazards}}
+        <section class="table-section hazards-section">
+          <div class="table-section-header">
+            <h4 class="vm-section-title sf-label"><i class="fas fa-exclamation-triangle" inert></i> {{localize 'SF2E_VISIONER.UI.HAZARDS_LABEL'}} <span class="vm-count">{{hazardTargets.length}}</span></h4>
+            <div class="bulk-actions-header pv-bulk-group">
+              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <div class="pv-state-picker">
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkHazardsObserved" data-state="observed" data-target-type="hazards" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Hazards' state='Observed'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Hazards' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-undetected" data-action="bulkHazardsUndetected" data-state="undetected" data-target-type="hazards" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Hazards' state='Undetected'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Hazards' state='Undetected'}}"><i class="fas fa-ghost" inert></i></button>
+              </div>
+            </div>
+          </div>
+          {{> "sf2e-visioner.visibility-table" tokens=hazardTargets sectionType="hazards"}}
+        </section>
+      {{/if}}
+
+      {{#if hasLoots}}
+        <section class="table-section loot-section">
+          <div class="table-section-header">
+            <h4 class="vm-section-title sf-label"><i class="fas fa-box" inert></i> {{localize 'SF2E_VISIONER.UI.LOOT_LABEL'}} <span class="vm-count">{{lootTargets.length}}</span></h4>
+            <div class="bulk-actions-header pv-bulk-group">
+              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <div class="pv-state-picker">
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkLootObserved" data-state="observed" data-target-type="loot" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Loot' state='Observed'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Loot' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-undetected" data-action="bulkLootUndetected" data-state="undetected" data-target-type="loot" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Loot' state='Undetected'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Loot' state='Undetected'}}"><i class="fas fa-ghost" inert></i></button>
+              </div>
+            </div>
+          </div>
+          <table class="pv-results-table vm-visibility-table {{#if showOutcomeColumn}}has-outcome{{/if}}">
+            <thead>
+              <tr class="sf-row-head">
+                <th>{{localize 'SF2E_VISIONER.UI.TOKEN'}}</th>
+                <th>{{localize 'SF2E_VISIONER.UI.NAME'}}</th>
+                <th>{{localize 'SF2E_VISIONER.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
+                <th>{{localize 'SF2E_VISIONER.UI.CURRENT_STATE'}}</th>
+                <th>{{#if isTargetMode}}Perception DC{{else}}Stealth DC{{/if}}</th>
+                {{#if showOutcomeColumn}}<th>{{localize 'SF2E_VISIONER.UI.OUTCOME'}}</th>{{/if}}
+              </tr>
+            </thead>
+            <tbody>
+              {{#each lootTargets as |target|}}
+                <tr class="token-row sf-row npc-row" data-token-id="{{target.id}}" data-foundry-hidden="{{target.isFoundryHidden}}">
+                  <td class="token-image">
+                    <span class="token-img-wrapper">
+                      <img src="{{target.img}}" alt="" />
+                      {{#if target.isFoundryHidden}}
+                        <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
+                      {{/if}}
+                    </span>
+                  </td>
+                  <td class="token-name pv-name">{{target.name}}</td>
+                  <td class="visibility-state">
+                    <div class="icon-selection pv-state-picker" data-target="{{target.id}}">
+                      {{#each target.visibilityStates as |state|}}
+                        <button type="button" class="state-icon sf-btn is-quiet is-icon pv-state-option {{#if state.selected}}selected{{/if}} {{state.cssClass}}" data-state="{{state.value}}" data-target="{{target.id}}" data-tooltip="{{state.label}}" aria-label="{{state.label}}"><i class="{{state.icon}}" inert></i></button>
+                      {{/each}}
+                      <input type="hidden" name="visibility.{{target.id}}" value="{{target.currentVisibilityState}}" />
+                    </div>
+                  </td>
+                  <td class="current-state pv-change">
+                    {{#each target.visibilityStates as |state|}}{{#if state.selected}}{{{stateChip state}}}{{/if}}{{/each}}
+                  </td>
+                  <td class="pv-dc">{{#if ../isTargetMode}}{{target.perceptionDC}}{{else}}{{target.stealthDC}}{{/if}}</td>
+                  {{#if ../showOutcomeColumn}}
+                    <td class="outcome-column">{{#if target.showOutcome}}{{{outcomeChip target.outcomeClass target.outcomeLabel}}}{{/if}}</td>
+                  {{/if}}
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </section>
+      {{/if}}
+
+      {{#if includeWalls}}
+        <section class="table-section walls-section">
+          <div class="table-section-header">
+            <h4 class="vm-section-title sf-label"><i class="fas fa-grip-lines-vertical" inert></i> {{localize 'SF2E_VISIONER.UI.HIDDEN_WALLS_LABEL'}} <span class="vm-count">{{wallTargets.length}}</span></h4>
+            <div class="bulk-actions-header pv-bulk-group">
+              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <div class="pv-state-picker">
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkWallsObserved" data-state="observed" data-target-type="walls" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AS' state='Observed'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AS' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-hidden" data-action="bulkWallsHidden" data-state="hidden" data-target-type="walls" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AS' state='Hidden'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AS' state='Hidden'}}"><i class="fas fa-eye-slash" inert></i></button>
+              </div>
+            </div>
+          </div>
+          <table class="pv-results-table vm-place-table">
+            <thead>
+              <tr class="sf-row-head">
+                <th>{{localize 'SF2E_VISIONER.UI.WALL_HEADER'}}</th>
+                <th>{{localize 'SF2E_VISIONER.UI.IDENTIFIER'}}</th>
+                <th>{{localize 'SF2E_VISIONER.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
+                <th>{{localize 'SF2E_VISIONER.UI.CURRENT_STATE'}}</th>
+                <th>{{localize 'SF2E_VISIONER.UI.DC'}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each wallTargets as |w|}}
+                <tr class="token-row sf-row wall-row" data-wall-id="{{w.id}}">
+                  <td class="token-image"><img src="{{w.img}}" alt="{{#if (eq w.doorType 2)}}Secret Door{{else if (eq w.doorType 1)}}Door{{else}}Wall{{/if}}" data-tooltip="{{#if (eq w.doorType 2)}}Secret Door{{else if (eq w.doorType 1)}}Door{{else}}Wall{{/if}}" /></td>
+                  <td class="token-name pv-name">{{w.identifier}}</td>
+                  <td class="visibility-state">
+                    <div class="icon-selection pv-state-picker" data-target="{{w.id}}">
+              {{#each w.visibilityStates as |state|}}
+                <button type="button" class="state-icon sf-btn is-quiet is-icon pv-state-option {{#if state.selected}}selected{{/if}} {{state.cssClass}}" data-state="{{state.value}}" data-target="{{w.id}}" data-tooltip="{{state.label}}" aria-label="{{state.label}}"><i class="{{state.icon}}" inert></i></button>
+              {{/each}}
+              <input type="hidden" name="walls.{{w.id}}" value="{{w.currentVisibilityState}}" />
+            </div>
+                  </td>
+                  <td class="current-state">{{#each w.visibilityStates as |state|}}{{#if state.selected}}{{{stateChip state}}}{{/if}}{{/each}}</td>
+                  <td class="pv-dc">{{w.dc}}</td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </section>
+      {{/if}}
+    {{else}}
+      <p class="sf-empty">{{localize 'SF2E_VISIONER.TOKEN_MANAGER.NO_TOKENS'}}</p>
+    {{/if}}
+  </div>
+</div>

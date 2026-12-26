@@ -1,0 +1,68 @@
+# Unreleased
+
+- [Fixed] While a creature's turn marker was still loading or being drawn again, refreshing its token logged an error and left the token half drawn.
+- [Fixed] With SF2e Starship Battle, starships and hazards in the sensor dock no longer get or give automatic cover, which came from the walls of the deck and from the ships beside them.
+- [Added] SF2e Visioner, forked from PF2e Visioner 8.18.1.
+- [Fixed] The Seek, Hide, Sneak, Create a Diversion, Point Out and Take Cover panels appear in Starfinder 2e.
+- [Removed] Pathfinder 2e support.
+- [Removed] socketlib is no longer required.
+- [Removed] lib-wrapper is no longer required.
+- [Removed] The Wall Height integration, a module that does not support Foundry 14.
+- [Added] Commanding Height: ranged Strikes ignore lesser cover from allies.
+- [Fixed] Aim reduces the cover that automatic cover applies.
+- [Fixed] Automatic cover counts on saves against area weapons, automatic weapons and grenades.
+- [Fixed] Strikes keep getting automatic cover after the attacker has placed an area.
+- [Added] Instinctive Camouflage, Camouvisage, Natural Camouflage and Meld with Nature let you Hide and Sneak without cover; Dramatic Blocking, Chronoculus Eye and Canny Survivor keep you from being off-guard to hidden and undetected creatures.
+- [Fixed] Vague senses, such as a human's sense of smell, no longer locate creatures.
+- [Fixed] Keen Eyes no longer improves the result of a Seek.
+- [Fixed] Terrain Stalker no longer improves the result of a Sneak or removes the need for cover; it still allows the 5-foot Sneak without a check.
+- [Fixed] Rules and regions that limit a token's senses take effect.
+- [Added] The areas of smoke grenades, Mist, the Moisture Harvester, Veil of Ink and Vent Gas conceal on their own.
+- [Fixed] A player can no longer ask the GM's client to act for a token they do not own.
+- [Fixed] A condition gained or lost right after a token stops moving updates what that token detects.
+- [Fixed] Players see the thoughtsense marker as soon as the creature is detected.
+- [Breaking][Removed] The "Colorblind Mode" setting. Visibility and cover states are told by an icon and a label as well as a colour.
+- [Changed] Scrollbars inside Visioner's windows use the shared SF2e grey instead of the system's colour.
+- [Changed] Visioner's windows use the graphite and amber shared by the SF2e modules. Visibility colours were adjusted to read on it (hidden is now pink, not orange), and cover has a cyan scale of its own.
+- [Changed] The Seek, Hide, Sneak, Point Out, Create a Diversion, Take Cover, Consequences and Search previews share the look of the other SF2e modules, and every state and result has an icon and a name.
+- [Changed] The token manager, wall manager, hazard and loot manager and the quick panel share the look of the other SF2e modules.
+- [Changed] The settings window and Visioner's small dialogs share the look of the other SF2e modules.
+- [Fixed] The windows that choose a token's encounter master or vision master show token names as text.
+- [Changed] Visioner's buttons in chat messages follow the system's own buttons; tooltips and indicators share the look of the other SF2e modules.
+- [Added] Every visibility state and cover level is told by an icon or an outline as well as a colour, in tooltips, badges and on the map.
+- [Changed] In the GM Observer View, a badge with the icon of its state sits on each concealed, hidden, undetected or unnoticed creature. Each cover level has its own square outline, and the labels on the map share the look of the windows.
+- [Fixed] The elevation badge of a ledge wall appears as soon as the wall is created and stays when the wall is redrawn.
+- [Fixed] Hint texts in Foundry's own windows keep Foundry's size and colour; Visioner made them smaller and italic.
+- [Changed] A token row under the mouse shows the shared SF2e highlight instead of lifting with a shadow, and the cover buttons in a tile's settings keep the same spacing at all times.
+- [Breaking][Changed] The module now requires the SF2e Toolkit module, which carries the look.
+- [Changed] The module's own panels follow the new shared look.
+- [Fixed] Cover set by hand or by Take Cover counts against every enemy it was set for, not only the first.
+- [Fixed] Reflex saves rolled from the roll dialog get the cover the dialog shows.
+- [Fixed] A Reflex save that is not against an area no longer gets cover from an area left on the token.
+- [Fixed] A save against an area gets its cover no matter which client placed the area.
+- [Fixed] Applying a Seek no longer freezes the visibility of creatures that were already observed.
+- [Fixed] Revert Changes gives creatures back to automatic visibility after Seek, Sneak, Point Out and Create a Diversion.
+- [Fixed] Applying the Token Manager no longer reveals creatures that are unnoticed.
+- [Changed] Hidden from Create a Diversion ends with the creature's turn in combat.
+- [Fixed] Apply Changes on a Sneak card counts a creature hidden by a diversion or by the GM as hidden at the start, as Sneak Results does.
+- [Changed] The override check no longer questions hidden creatures that still have cover or concealment.
+- [Changed] A rejected override change is not proposed again until the situation changes.
+- [Changed] Right-clicking the override button opens the list instead of accepting everything.
+- [Fixed] Take Cover ends when a player's character attacks, not only when the GM rolls.
+- [Fixed] Take Cover also ends after Area Fire and Auto-Fire.
+- [Fixed] Take Cover used from a macro or an inline link gets its panel.
+- [Changed] Sneak Results starts with the bonus of the cover the creature had at both ends.
+- [Fixed] A creature in the way gives cover even when its token is selected.
+- [Breaking][Fixed] "Ignore Prone Tokens" now does what it says. The setting returns to its default in worlds that changed it.
+- [Changed] Players no longer see which creatures notice their character. Turn "Remove Target Hover Tooltips from Players" off to show it.
+- [Fixed] With "Encounter Stealth Initiative Visibility" on, an enemy's Stealth initiative no longer shows in the players' chat.
+- [Fixed] Result windows count the rows they show and their messages say what was done.
+- [Fixed] Outside combat, the Create a Diversion results say how long hidden lasts there instead of "until the end of this turn".
+- [Fixed] Hide no longer counts cover twice when the system's cover effect is on the creature and the scene gives it cover too.
+- [Fixed] In the AVS changes window, Accept All, Reject All and the last single answer settle only the changes listed there. Changes about other tokens stay on the button.
+- [Changed] With "Encounter Stealth Initiative Visibility" on, players do not see an enemy that rolled Stealth in the combat tracker before the encounter starts.
+- [Fixed] Deleting the card that asks to end Take Cover, or clearing the chat, no longer keeps the module from asking again.
+- [Fixed] Ending Take Cover for a creature that is also hidden or undetected removes it completely. The module kept asking to end it on every move.
+- [Fixed] The keys that open the Wall Manager and the Hazard & Loot Manager bring an open window to the front. They opened a new one over it.
+- [Fixed] The summary beside the AVS button stayed on top of the validation window it had just opened and covered some of its buttons.
+- [Fixed] An effect that keeps a creature from being off-guard to hidden attackers counts from their next attack. An attacker that was already hidden still made it off-guard once.

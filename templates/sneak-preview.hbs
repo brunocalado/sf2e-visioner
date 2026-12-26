@@ -1,0 +1,261 @@
+{{!--
+  ApplicationV2 template for Sneak Action Preview Dialog
+--}}
+
+<div class="sneak-preview-content pv-preview">
+  {{!-- Sneaking token --}}
+  <div class="pv-actor">
+    <img class="pv-actor-image" src="{{sneaker.image}}" alt="{{sneaker.name}}" data-tooltip="{{sneaker.name}}" />
+    <div class="pv-actor-text">
+      <h3 class="pv-actor-name">{{sneaker.name}}</h3>
+      <p class="pv-actor-note">{{sneaker.actionLabel}}</p>
+
+      {{#if prereqBadges}}
+        <div class="pv-badges">
+          {{#each prereqBadges as |b|}}
+            <span class="sf-tag" data-tooltip="{{b.tooltip}}"><i class="{{b.icon}}" inert></i>{{b.label}}</span>
+          {{/each}}
+        </div>
+      {{/if}}
+      {{#if sneakDistance}}
+        <div class="pv-badges">
+          <span class="sf-state" data-tooltip="{{sneakDistance.tooltip}}">
+            <i class="fas fa-shoe-prints" inert></i>
+            <span>Max Sneak Distance: <strong>{{sneakDistance.maxFeet}} ft</strong></span>
+          </span>
+          {{#if sneakDistance.movementLabel}}
+            <span class="sf-state pv-movement {{sneakDistance.statusClass}}" data-tooltip="{{sneakDistance.supportTooltip}}"><i class="{{sneakDistance.movementIcon}}" inert></i> {{sneakDistance.movementLabel}}</span>
+          {{/if}}
+        </div>
+      {{/if}}
+    </div>
+  </div>
+
+  {{!-- Filters --}}
+  <div class="pv-filters">
+    {{#if showEncounterFilter}}
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if encounterOnly}}checked{{/if}} data-action="toggleEncounterFilter" data-tooltip="{{localize 'SF2E_VISIONER.UI.ENCOUNTER_FILTER_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.ENCOUNTER_FILTER_TEXT"}}</span>
+    </label>
+    {{/if}}
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if filterByDetection}}checked{{/if}} data-action="toggleFilterByDetection" data-tooltip="{{localize 'SF2E_VISIONER.UI.FILTER_BY_DETECTION_TOOLTIP'}}" />
+      <span>{{localize 'SF2E_VISIONER.UI.FILTER_BY_DETECTION_LABEL'}}</span>
+    </label>
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if ignoreAllies}}checked{{/if}} data-action="toggleIgnoreAllies" data-tooltip="{{localize 'SF2E_VISIONER.UI.IGNORE_ALLIES_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.IGNORE_ALLIES"}}</span>
+    </label>
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if hideFoundryHidden}}checked{{/if}} data-action="toggleHideFoundryHidden" data-tooltip="{{localize 'SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN"}}</span>
+    </label>
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if showChangesOnly}}checked{{/if}} data-action="toggleShowOnlyChanges" data-tooltip="{{localize 'SF2E_VISIONER.UI.SHOW_ONLY_CHANGES_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.SHOW_ONLY_CHANGES"}}</span>
+    </label>
+  </div>
+
+  {{!-- Bulk choices --}}
+  <div class="pv-bulk">
+    <div class="pv-bulk-group">
+      <span class="pv-bulk-label">{{localize "SF2E_VISIONER.UI.APPLY_ALL_COVER_LABEL"}}</span>
+      <div class="pv-state-picker">
+        <button type="button" class="apply-all-cover-btn sf-btn is-quiet pv-state-option cover-none" data-action="applyAllCover" data-bonus="0" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_NO_COVER_ALL'}}" aria-label="{{localize 'SF2E_VISIONER.UI.APPLY_NO_COVER_ALL'}}">
+          <i class="fas fa-shield-slash" inert></i> +0
+        </button>
+        <button type="button" class="apply-all-cover-btn sf-btn is-quiet pv-state-option cover-standard" data-action="applyAllCover" data-bonus="2" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_STANDARD_COVER_ALL'}}" aria-label="{{localize 'SF2E_VISIONER.UI.APPLY_STANDARD_COVER_ALL'}}">
+          <i class="fas fa-shield-alt" inert></i> +2
+        </button>
+        <button type="button" class="apply-all-cover-btn sf-btn is-quiet pv-state-option cover-greater" data-action="applyAllCover" data-bonus="4" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_GREATER_COVER_ALL'}}" aria-label="{{localize 'SF2E_VISIONER.UI.APPLY_GREATER_COVER_ALL'}}">
+          <i class="fas fa-shield" inert></i> +4
+        </button>
+      </div>
+    </div>
+
+    {{#if bulkOverrideStates}}
+      {{> "sf2e-visioner.bulk-override"}}
+    {{/if}}
+  </div>
+
+  {{!-- Results Table --}}
+  <div class="pv-results">
+    <table class="pv-results-table sneak-results-table">
+      <thead>
+        <tr class="sf-row-head">
+          <th>{{localize "SF2E_VISIONER.UI.TOKEN"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.NAME"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.START_POS"}}<br>
+            <span class="pv-legend" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.HIDDEN_OR_UNDETECTED'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.HIDDEN_OR_UNDETECTED'}}">
+              <i class="fas fa-eye-slash visibility-hidden" inert></i><span>+</span>
+            </span>
+          </th>
+          <th>{{localize "SF2E_VISIONER.UI.END_POS"}}<br>
+            <span class="pv-legend" role="img" aria-label="{{#if sneakAllowExtendedEndStates}}{{localize 'SF2E_VISIONER.UI.CONCEALED_HIDDEN_UNDETECTED'}}{{else}}{{localize 'SF2E_VISIONER.BUTTONS.CONCEALED'}}{{/if}}" data-tooltip="{{#if sneakAllowExtendedEndStates}}{{localize 'SF2E_VISIONER.UI.CONCEALED_HIDDEN_UNDETECTED'}}{{else}}{{localize 'SF2E_VISIONER.BUTTONS.CONCEALED'}}{{/if}}">
+              <i class="fas fa-cloud visibility-concealed" inert></i>{{#if sneakAllowExtendedEndStates}}<span>+</span>{{/if}}
+            </span>/<span class="pv-legend" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.STANDARD_OR_GREATER_TOOLTIP'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.STANDARD_OR_GREATER_TOOLTIP'}}">
+              <i class="fas fa-shield-alt cover-standard" inert></i><span>+</span>
+            </span>
+          </th>
+          <th>{{localize "SF2E_VISIONER.UI.COVER_BONUS"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.STEALTH_VS_PERCEPTION"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.ROLL_OUTCOME"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.VISIBILITY_CHANGE"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each outcomes as |outcome|}}
+          <tr class="sf-row"
+              data-token-id="{{outcome.token.id}}"
+              data-outcome="{{outcome.outcome}}"
+              data-result-type="{{outcome.outcome}}">
+            <td class="token-image">
+              <span class="token-img-wrapper">
+                <img src="{{outcome.tokenImage}}" alt="" />
+                {{#if outcome.token.document.hidden}}
+                  <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
+                {{/if}}
+              </span>
+            </td>
+            <td class="pv-name">
+              <strong data-tooltip="{{outcome.token.name}}">{{outcome.token.name}}</strong>
+              <span class="sr-only">Sneak result: {{outcome.outcomeLabel}}</span>
+            </td>
+            <td class="start-position">
+              {{#if outcome.hasPositionData}}
+                <button type="button" class="position-requirement-btn sf-btn is-icon {{#if outcome.positionDisplay.startPosition.qualifies}}position-check active{{else}}position-x{{/if}}"
+                        data-action="toggleStartPosition"
+                        data-token-id="{{outcome.token.id}}"
+                        data-requirement="start"
+                        data-tooltip="{{#if outcome.positionDisplay.startPosition.qualifies}}{{localize 'SF2E_VISIONER.UI.START_POS_QUALIFIES'}}{{else}}{{localize 'SF2E_VISIONER.UI.START_POS_NOT_QUALIFIES'}}{{/if}}"
+                        aria-label="{{#if outcome.positionDisplay.startPosition.qualifies}}{{localize 'SF2E_VISIONER.UI.START_POS_QUALIFIES'}}{{else}}{{localize 'SF2E_VISIONER.UI.START_POS_NOT_QUALIFIES'}}{{/if}}">
+                  {{#if outcome.positionDisplay.startPosition.qualifies}}
+                    <i class="fas fa-check" inert></i>
+                  {{else}}
+                    <i class="fas fa-times" inert></i>
+                  {{/if}}
+                </button>
+              {{else}}
+                <span class="no-position-data" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.START_POSITION_NOT_AVAILABLE'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.START_POSITION_NOT_AVAILABLE'}}">
+                  <i class="fas fa-question-circle" inert></i>
+                </span>
+              {{/if}}
+            </td>
+            <td class="end-position">
+              {{#if outcome.hasPositionData}}
+                <button type="button" class="position-requirement-btn sf-btn is-icon {{#if outcome.positionDisplay.endPosition.qualifies}}position-check active{{else}}position-x{{/if}}"
+                        data-action="toggleEndPosition"
+                        data-token-id="{{outcome.token.id}}"
+                        data-requirement="end"
+                        data-tooltip="{{#if outcome.positionDisplay.endPosition.qualifies}}{{#if (and sneakAllowExtendedEndStates (or (eq outcome.positionDisplay.endPosition.visibility 'hidden') (eq outcome.positionDisplay.endPosition.visibility 'undetected')))}}{{localize 'SF2E_VISIONER.UI.END_POS_QUALIFIES_EXTENDED'}}{{else}}{{localize 'SF2E_VISIONER.UI.END_POS_QUALIFIES'}}{{/if}}{{else}}{{localize 'SF2E_VISIONER.UI.END_POS_NOT_QUALIFIES'}}{{/if}}"
+                        aria-label="{{#if outcome.positionDisplay.endPosition.qualifies}}{{localize 'SF2E_VISIONER.UI.END_POS_QUALIFIES'}}{{else}}{{localize 'SF2E_VISIONER.UI.END_POS_NOT_QUALIFIES'}}{{/if}}">
+                  {{#if outcome.positionDisplay.endPosition.qualifies}}
+                    <i class="fas fa-check" inert></i>
+                  {{else}}
+                    <i class="fas fa-times" inert></i>
+                  {{/if}}
+                </button>
+              {{else}}
+                <span class="no-position-data" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.END_POSITION_NOT_AVAILABLE'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.END_POSITION_NOT_AVAILABLE'}}">
+                  <i class="fas fa-question-circle" inert></i>
+                </span>
+              {{/if}}
+            </td>
+            <td class="cover-bonus">
+              <div class="pv-state-picker">
+                <button type="button" class="cover-bonus-btn sf-btn is-quiet is-icon pv-state-option cover-none {{#unless outcome.appliedCoverBonus}}active{{else}}{{#if (eq outcome.appliedCoverBonus 0)}}active{{/if}}{{/unless}}"
+                        data-action="setCoverBonus"
+                        data-token-id="{{outcome.token.id}}"
+                        data-bonus="0"
+                        data-tooltip="{{localize 'SF2E_VISIONER.UI.NO_COVER_BONUS'}}" aria-label="{{localize 'SF2E_VISIONER.UI.NO_COVER_BONUS'}}">
+                  <i class="fas fa-shield-slash" inert></i>
+                </button>
+                <button type="button" class="cover-bonus-btn sf-btn is-quiet is-icon pv-state-option cover-standard {{#if (eq outcome.appliedCoverBonus 2)}}active{{/if}}"
+                        data-action="setCoverBonus"
+                        data-token-id="{{outcome.token.id}}"
+                        data-bonus="2"
+                        data-tooltip="{{localize 'SF2E_VISIONER.UI.STANDARD_COVER_BONUS'}}" aria-label="{{localize 'SF2E_VISIONER.UI.STANDARD_COVER_BONUS'}}">
+                  <i class="fas fa-shield-alt" inert></i>
+                </button>
+                <button type="button" class="cover-bonus-btn sf-btn is-quiet is-icon pv-state-option cover-greater {{#if (eq outcome.appliedCoverBonus 4)}}active{{/if}}"
+                        data-action="setCoverBonus"
+                        data-token-id="{{outcome.token.id}}"
+                        data-bonus="4"
+                        data-tooltip="{{localize 'SF2E_VISIONER.UI.GREATER_COVER_BONUS'}}" aria-label="{{localize 'SF2E_VISIONER.UI.GREATER_COVER_BONUS'}}">
+                  <i class="fas fa-shield" inert></i>
+                </button>
+              </div>
+            </td>
+            <td class="pv-roll">
+              <div class="pv-roll-line">
+                <span class="roll-total">{{outcome.rollTotal}}</span>
+                <span class="pv-vs">{{localize "SF2E_VISIONER.UI.VS_DC"}}</span>
+                <span class="pv-dc">{{outcome.dc}}</span>
+              </div>
+            </td>
+            <td class="outcome {{outcome.outcomeClass}}">
+              {{{outcomeChip outcome.outcomeClass outcome.outcomeLabel}}}
+            </td>
+            <td class="pv-change">
+              {{{visibilityIcon outcome.oldVisibility}}}
+              {{#if outcome.isOldStateAvsControlled}}
+                <span class="pv-avs" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.AVS_CONTROLLED'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.AVS_CONTROLLED'}}"><i class="fas fa-bolt-auto" inert></i></span>
+              {{/if}}
+              <i class="fas fa-arrow-right pv-arrow" inert></i>
+              <div class="override-icons pv-state-picker" data-token-id="{{outcome.token.id}}">
+                {{#each outcome.availableStates as |state|}}
+                  <button type="button" class="state-icon sf-btn is-quiet is-icon pv-state-option {{#if state.selected}}selected{{/if}} {{#if state.calculatedOutcome}}calculated-outcome{{/if}} {{state.cssClass}}"
+                          data-action="overrideState"
+                          data-state="{{state.value}}" data-token-id="{{outcome.token.id}}"
+                          data-tooltip="{{#if state.calculatedOutcome}}{{localize 'SF2E_VISIONER.UI.AVS_RECOMMENDED' label=state.label}}{{else}}{{state.label}}{{/if}}"
+                          aria-label="{{#if state.calculatedOutcome}}{{localize 'SF2E_VISIONER.UI.AVS_RECOMMENDED' label=state.label}}{{else}}{{state.label}}{{/if}}">
+                    <i class="{{state.icon}}" inert></i>
+                  </button>
+                {{/each}}
+                <input type="hidden" name="override.{{outcome.token.id}}" value="{{outcome.overrideState}}" />
+              </div>
+              {{#if (and outcome.shouldShowOverride outcome.originalNewVisibility)}}
+                <div class="pv-original-change">
+                  <span>{{localize "SF2E_VISIONER.UI.ORIGINAL_CHANGE"}}</span>
+                  {{{visibilityIcon outcome.originalNewVisibility}}}
+                </div>
+              {{/if}}
+            </td>
+            <td class="actions">
+              {{#if (or outcome.hasActionableChange outcome.hasRevertableChange)}}
+                <button type="button" class="row-timer-toggle sf-btn is-quiet is-icon" data-token-id="{{outcome.token.id}}" data-tooltip="{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW'}}" aria-label="{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW'}}">
+                  <i class="fas fa-clock" inert></i>
+                </button>
+                <button type="button" class="row-action-btn apply-change sf-btn is-quiet is-icon" data-action="applyChange" data-token-id="{{outcome.token.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_VISIBILITY_CHANGE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.APPLY_VISIBILITY_CHANGE'}}">
+                  <i class="fas fa-check" inert></i>
+                </button>
+                <button type="button" class="row-action-btn revert-change sf-btn is-quiet is-icon" data-action="revertChange" data-token-id="{{outcome.token.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.REVERT_TO_ORIGINAL'}}" aria-label="{{localize 'SF2E_VISIONER.UI.REVERT_TO_ORIGINAL'}}">
+                  <i class="fas fa-undo" inert></i>
+                </button>
+              {{else}}
+                <span class="no-action">{{localize "SF2E_VISIONER.UI.NO_CHANGE_LABEL"}}</span>
+              {{/if}}
+            </td>
+          </tr>
+        {{else}}
+          <tr><td class="sf-empty">{{#if viewportEmptied}}{{localize "SF2E_VISIONER.UI.NO_PREVIEW_ROWS_VIEWPORT"}}{{else}}{{localize "SF2E_VISIONER.UI.NO_PREVIEW_ROWS"}}{{/if}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  {{!-- Summary and Bulk Actions --}}
+  <footer class="sf-foot">
+    <span class="pv-footer-note">
+      <span class="sneak-preview-dialog-changes-count">{{changesCount}}</span> of <span class="sneak-preview-dialog-total-count">{{totalCount}}</span> observers will have visibility changes.
+    </span>
+    <button type="button" class="bulk-action-btn apply-all sf-btn is-primary" data-action="applyAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_ALL_CHANGES'}}">
+      <i class="fas fa-check-circle" inert></i> {{localize "SF2E_VISIONER.UI.APPLY_ALL"}}
+    </button>
+    <button type="button" class="bulk-action-btn revert-all sf-btn" data-action="revertAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.REVERT_ALL_CHANGES'}}">
+      <i class="fas fa-undo" inert></i> {{localize "SF2E_VISIONER.UI.REVERT_ALL"}}
+    </button>
+  </footer>
+</div>

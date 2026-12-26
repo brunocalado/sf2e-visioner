@@ -1,0 +1,44 @@
+{{!--
+  Cover tab
+--}}
+<div class="tab-panel cover-section {{#if isCoverTab}}active{{/if}}">
+  <div class="tables-content">
+    {{#if hasTargets}}
+      {{#if hasPCs}}
+        <section class="table-section">
+          <div class="table-section-header">
+            <h4 class="vm-section-title sf-label"><i class="fas fa-users" inert></i> {{localize 'SF2E_VISIONER.UI.PLAYER_CHARACTERS'}} <span class="vm-count">{{pcTargets.length}}</span></h4>
+            <div class="bulk-actions-header pv-bulk-group">
+              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <div class="pv-state-picker">
+                {{#each coverStates as |state|}}
+                  <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkPC{{#if (eq state.key "none")}}No{{else}}{{capitalize state.key}}{{/if}}Cover" data-state="{{state.value}}" data-target-type="pc" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='PCs' state=state.label}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='PCs' state=state.label}}"><i class="{{state.icon}}" inert></i></button>
+                {{/each}}
+              </div>
+            </div>
+          </div>
+          {{> "sf2e-visioner.cover-table" tokens=pcTargets sectionType="pc"}}
+        </section>
+      {{/if}}
+
+      {{#if hasNPCs}}
+        <section class="table-section">
+          <div class="table-section-header">
+            <h4 class="vm-section-title sf-label"><i class="fas fa-dragon" inert></i> {{localize 'SF2E_VISIONER.UI.NPCS_LABEL'}} <span class="vm-count">{{npcTargets.length}}</span></h4>
+            <div class="bulk-actions-header pv-bulk-group">
+              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <div class="pv-state-picker">
+                {{#each coverStates as |state|}}
+                  <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkNPC{{#if (eq state.key "none")}}No{{else}}{{capitalize state.key}}{{/if}}Cover" data-state="{{state.value}}" data-target-type="npc" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='NPCs' state=state.label}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='NPCs' state=state.label}}"><i class="{{state.icon}}" inert></i></button>
+                {{/each}}
+              </div>
+            </div>
+          </div>
+          {{> "sf2e-visioner.cover-table" tokens=npcTargets sectionType="npc"}}
+        </section>
+      {{/if}}
+    {{else}}
+      <p class="sf-empty">{{localize 'SF2E_VISIONER.TOKEN_MANAGER.NO_TOKENS'}}</p>
+    {{/if}}
+  </div>
+</div>

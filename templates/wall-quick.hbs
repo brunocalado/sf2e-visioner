@@ -1,0 +1,99 @@
+<form class="pv-wall-quick">
+  <div class="pv-wall-quick-body">
+    <section class="pv-group">
+      <div class="pv-option">
+        <label class="sf-check-row"><input type="checkbox" class="sf-check" name="blocksScent" {{checked blocksScent}} /> <span>{{localize 'SF2E_VISIONER.UI.WALL_BLOCKS_SCENT'}}</span></label>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.UI.WALL_BLOCKS_SCENT_HINT'}}</p>
+      </div>
+      <div class="pv-option">
+        <label class="sf-check-row"><input type="checkbox" class="sf-check" name="ledge" {{checked ledge}} /> <span>{{localize 'SF2E_VISIONER.UI.WALL_LEDGE'}}</span></label>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.UI.WALL_LEDGE_HINT'}}</p>
+      </div>
+      <div class="pv-option pv-ledge-options" {{#unless ledge}}hidden{{/unless}}>
+        <label class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.UI.WALL_LEDGE_ELEVATION'}}</span><input type="number" class="sf-input" name="ledgeElevation" value="{{ledgeElevation}}" placeholder="{{ledgeElevationPlaceholder}}" step="any" /></label>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.UI.WALL_LEDGE_ELEVATION_HINT'}}</p>
+      </div>
+    </section>
+    {{#if isDoor}}
+    <section class="pv-group pv-peek-settings">
+      <h3 class="sf-label">{{localize 'SF2E_VISIONER.PEEK.DOOR_SETTINGS_TITLE'}}</h3>
+      <div class="pv-option">
+        <label class="sf-check-row"><input type="checkbox" class="sf-check" name="peekAllowed" {{checked peekAllowed}} /> <span>{{localize 'SF2E_VISIONER.PEEK.ALLOW_FIELD_LABEL'}}</span></label>
+      </div>
+      <div class="pv-peek-options" {{#unless peekAllowed}}hidden{{/unless}}>
+      <div class="pv-option">
+        <label class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.PEEK.DC_FIELD_LABEL'}}</span><input type="number" class="sf-input" name="peekDC" value="{{peekDC}}" min="0" step="1" /></label>
+      </div>
+      <div class="pv-option">
+        <label class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.SETTINGS.PEEK_SLIT_ANGLE.name'}}</span><input type="number" class="sf-input" name="peekSlitAngle" value="{{peekSlitAngle}}" min="0.01" step="any" required /></label>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.SETTINGS.PEEK_SLIT_ANGLE.hint'}}</p>
+      </div>
+      <div class="pv-option">
+        <label class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.SETTINGS.PEEK_SWEEP_ANGLE.name'}}</span><input type="number" class="sf-input" name="peekSweepAngle" value="{{peekSweepAngle}}" min="0" step="any" required /></label>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.SETTINGS.PEEK_SWEEP_ANGLE.hint'}}</p>
+      </div>
+      <div class="pv-option">
+        <label class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.SETTINGS.PEEK_RANGE.name'}}</span><input type="number" class="sf-input" name="peekRange" value="{{peekRange}}" min="0" step="any" required /></label>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.SETTINGS.PEEK_RANGE.hint'}}</p>
+      </div>
+      </div>
+    </section>
+    <section class="pv-group pv-slow-door-sound-settings">
+      <h3 class="sf-label">{{localize 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_SOUNDS.name'}}</h3>
+      <div class="pv-option"><button type="button" data-action="editDoorSound" class="sf-btn"><i class="fas fa-wave-square" inert></i> Edit angle sound timeline</button></div>
+      <div class="pv-option">
+        <label class="sf-check-row"><input type="checkbox" class="sf-check" name="slowDoorSounds" {{checked slowDoorSounds}} /> <span>{{localize 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_SOUNDS.name'}}</span></label>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_SOUNDS.hint'}}</p>
+      </div>
+      <div class="pv-option">
+        <div class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_SOUND_PATH.name'}}</span><file-picker type="audio" name="slowDoorSoundPath" value="{{slowDoorSoundPath}}"></file-picker></div>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_SOUND_PATH.hint'}}</p>
+      </div>
+      <div class="pv-option">
+        <label class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_SOUND_VOLUME.name'}}</span><input type="number" class="sf-input" name="slowDoorSoundVolume" value="{{slowDoorSoundVolume}}" min="0" max="1" step="0.05" /></label>
+        <p class="sf-hint">{{localize 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_SOUND_VOLUME.hint'}}</p>
+      </div>
+    </section>
+    {{/if}}
+    <section class="pv-group">
+      <div class="pv-option">
+        <div class="sf-field">
+          <span class="sf-label">{{localize 'SF2E_VISIONER.UI.COVER_LABEL'}}</span>
+          <div class="cover-override-buttons pv-state-picker">
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option {{#unless coverOverride}}active{{/unless}}" data-cover-override="auto" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_AUTO_TOOLTIP'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_AUTO_TOOLTIP'}}"><i class="fas fa-bolt-auto" inert></i></button>
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-none {{#if (eq coverOverride 'none')}}active{{/if}}" data-cover-override="none" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_NONE_TOOLTIP'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_NONE_TOOLTIP'}}"><i class="fas fa-shield-slash" inert></i></button>
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-lesser {{#if (eq coverOverride 'lesser')}}active{{/if}}" data-cover-override="lesser" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_LESSER_TOOLTIP'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_LESSER_TOOLTIP'}}"><i class="fa-regular fa-shield" inert></i></button>
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-standard {{#if (eq coverOverride 'standard')}}active{{/if}}" data-cover-override="standard" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_STANDARD_TOOLTIP'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_STANDARD_TOOLTIP'}}"><i class="fas fa-shield-alt" inert></i></button>
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-greater {{#if (eq coverOverride 'greater')}}active{{/if}}" data-cover-override="greater" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_GREATER_TOOLTIP'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_GREATER_TOOLTIP'}}"><i class="fas fa-shield" inert></i></button>
+          </div>
+          <input type="hidden" name="coverOverride" value="{{coverOverride}}">
+        </div>
+        <p class="sf-hint">Set how this wall provides cover in combat.</p>
+      </div>
+    </section>
+    {{#if hiddenWallsEnabled}}
+    <section class="pv-group">
+      <div class="pv-option">
+        <label class="sf-check-row"><input type="checkbox" class="sf-check" name="hiddenWall" {{#if hiddenWall}}checked{{/if}} data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_HIDDEN_TOOLTIP'}}" data-trigger-change="hidden-wall-sections" /> <span>{{localize 'SF2E_VISIONER.UI.HIDDEN_WALL_LABEL'}}</span></label>
+        <p class="sf-hint">Adds a visible indicator for players;</p>
+      </div>
+      <div class="pv-option hidden-wall-section {{#unless hiddenWall}}is-hidden{{/unless}}">
+        <label class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.UI.WALL_IDENTIFIER_LABEL'}}</span><input type="text" class="sf-input" name="identifier" value="{{identifier}}" /></label>
+        <p class="sf-hint">Shown in the Token Manager for observers.</p>
+      </div>
+      <div class="pv-option hidden-wall-section {{#unless hiddenWall}}is-hidden{{/unless}}">
+        <label class="sf-field"><span class="sf-label">{{localize 'SF2E_VISIONER.UI.WALL_STEALTH_DC_LABEL'}}</span><input type="number" class="sf-input" name="dc" value="{{dc}}" min="0" step="1" /></label>
+        <p class="sf-hint">Optional per-wall DC for Seek; blank uses default setting.</p>
+      </div>
+      <div class="pv-option hidden-wall-section {{#unless hiddenWall}}is-hidden{{/unless}}">
+        <label class="sf-field"><span class="sf-label">Connected Walls (Identifiers)</span><input type="text" class="sf-input" name="connected" value="{{connectedCsv}}" placeholder="{{localize 'SF2E_VISIONER.UI.CONNECTED_IDENTIFIERS_PLACEHOLDER'}}" /></label>
+        <p class="sf-hint">List identifiers of other walls linked to this one. Actions that affect this wall will also apply to those walls.</p>
+      </div>
+    </section>
+    {{/if}}
+  </div>
+  <footer class="sf-foot">
+    <button type="button" data-action="close" class="sf-btn"><i class="fas fa-times" inert></i> Close</button>
+    <button type="button" data-action="apply" class="sf-btn is-primary"><i class="fas fa-check" inert></i> Apply</button>
+  </footer>
+</form>

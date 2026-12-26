@@ -1,0 +1,126 @@
+/*!
+ * SF2e Visioner
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+import { MODULE_ID, COVER_STATES } from '../../../../constants.js';
+import { getCoverBetween } from '../../../../utils.js';
+
+function resolveHidingToken(actionData) {
+  return actionData.actorToken || actionData.actor?.token?.object || actionData.actor;
+}
+
+function getRollId(actionData) {
+  return (
+    actionData?.context?._visionerRollId ||
+    actionData?.context?.rollId ||
+    actionData?.message?.flags?.[MODULE_ID]?.rollId ||
+    null
+  );
+}
+
+function buildAutoCoverDisplay({ coverState, isOverride, originalDetectedState, coverSource }) {
+  const coverConfig = COVER_STATES[coverState || 'none'];
+  const actualStealthBonus = coverConfig?.bonusStealth || 0;
+
+  return {
+    state: coverState || 'none',
+    label: game.i18n.localize(coverConfig?.label || 'None'),
+    icon: coverConfig?.icon || 'fas fa-shield',
+    cssClass: coverConfig?.cssClass || '',
+    bonus: actualStealthBonus,
+    canTakeCover: coverState === 'standard' || coverState === 'greater' ? true : undefined,
+    isOverride: isOverride && originalDetectedState !== coverState,
+    source: coverSource,
+    ...(isOverride && {
+      overrideDetails: {
+        originalState: originalDetectedState,
+        originalLabel: game.i18n.localize(COVER_STATES[originalDetectedState]?.label || 'None'),
+        originalIcon: COVER_STATES[originalDetectedState]?.icon || 'fas fa-shield',
+        originalCssClass: COVER_STATES[originalDetectedState]?.cssClass || '',
+        finalState: coverState || 'none',
+        finalLabel: game.i18n.localize(coverConfig?.label || 'None'),
+        finalIcon: coverConfig?.icon || 'fas fa-shield',
+        finalCssClass: coverConfig?.cssClass || '',
+        source: coverSource,
+      },
+    }),
+  };
+}
+
+export async function buildHideAutoCoverData({
+  actionData,
+  subject,
+  autoCoverSystem,
+  stealthCheckUseCase,
+}) {
+  try {
+    const hidingToken = resolveHidingToken(actionData);
+    let coverState = null;
+    let isOverride = false;
+    let coverSource = 'none';
+
+    try {
+      const manualDetected = getCoverBetween(subject, hidingToken);
+      if (manualDetected && manualDetected !== 'none') {
+        coverState = manualDetected;
+        coverSource = 'manual';
+      } else if (autoCoverSystem?.isEnabled?.()) {
+        const autoDetected = stealthCheckUseCase?._detectCover?.(subject, hidingToken);
+        if (autoDetected && autoDetected !== 'none') {
+          coverState = autoDetected;
+          coverSource = 'automatic';
+        }
+      }
+    } catch (e) {
+      console.warn('SF2e Visioner | Cover calculation failed for Hide action:', e);
+    }
+
+    let originalDetectedState = coverState || 'none';
+    try {
+      const rollId = getRollId(actionData);
+      const storedModifier = rollId
+        ? stealthCheckUseCase?.getOriginalCoverModifier?.(rollId)
+        : null;
+
+      if (storedModifier && storedModifier.isOverride) {
+        originalDetectedState = coverState || 'none';
+        coverState = storedModifier.finalState;
+        isOverride = true;
+        coverSource = storedModifier.source || 'dialog';
+      } else {
+        const overrideData = autoCoverSystem?.consumeCoverOverride?.(
+          hidingToken,
+          subject,
+          rollId,
+          false,
+        );
+        if (overrideData) {
+          originalDetectedState = coverState || 'none';
+          coverState = overrideData.state;
+          if (originalDetectedState !== coverState) {
+            isOverride = true;
+            coverSource = overrideData.source;
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('SF2e Visioner | Error checking for cover override:', e);
+    }
+
+    if (!coverState && !isOverride) return undefined;
+
+    return buildAutoCoverDisplay({
+      coverState,
+      isOverride,
+      originalDetectedState,
+      coverSource,
+    });
+  } catch (e) {
+    console.error('SF2e Visioner | Error in cover calculation for Hide action:', e);
+    return undefined;
+  }
+}

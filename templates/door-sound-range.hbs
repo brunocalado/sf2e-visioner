@@ -1,0 +1,13 @@
+<section class="pv-sound-range" data-range data-direction="{{direction}}" data-index="{{index}}" style="--clip-color:{{color}}">
+  <div class="pv-sound-clip-main">
+    <span class="pv-sound-clip-number">{{number}}</span>
+    <div class="pv-sound-range-bounds"><input type="number" class="sf-input" aria-label="From angle" data-field="from" value="{{from}}" min="0" max="90" step="1"><span>→</span><input type="number" class="sf-input" aria-label="To angle" data-field="to" value="{{to}}" min="0" max="90" step="1"><span>°</span></div>
+    <file-picker type="audio" data-field="src" value="{{src}}" aria-label="Audio clip"></file-picker>
+    <button type="button" class="sf-btn is-quiet is-icon" data-action="removeRange" data-tooltip="Remove range" aria-label="Remove range"><i class="fas fa-trash" inert></i></button>
+  </div>
+  <div class="pv-sound-clip-options">
+    <label class="sf-check-row"><i class="fas fa-volume-low" inert></i> Volume <input type="number" class="sf-input" aria-label="Clip volume" data-field="volume" value="{{volume}}" min="0" max="1" step="0.05"></label>
+    <label class="sf-check-row"><input type="checkbox" class="sf-check" data-field="loop" {{checked loop}}> <span>Loop</span></label>
+    <details><summary><i class="fas fa-sliders" inert></i> Trim</summary><div class="pv-sound-trim"><label class="sf-check-row">Start (s) <input type="number" class="sf-input" data-field="start" value="{{start}}" min="0" step="0.1"></label><label class="sf-check-row">End (s) <input type="number" class="sf-input" data-field="end" value="{{end}}" min="0" step="0.1" placeholder="Full clip"></label></div></details>
+  </div>
+</section>

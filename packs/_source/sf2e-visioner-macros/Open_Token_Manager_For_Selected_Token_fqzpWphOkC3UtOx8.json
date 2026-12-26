@@ -1,0 +1,28 @@
+{
+  "name": "Open Token Manager For Selected Token",
+  "type": "script",
+  "_id": "fqzpWphOkC3UtOx8",
+  "author": "6K5NDHq2rzrxbkaI",
+  "img": "icons/svg/cowled.svg",
+  "scope": "global",
+  "command": "(async () => {\n  if (!game.user.isGM) { ui.notifications.warn('Only GMs can open the Token Manager.'); return; }\n  const api = game.modules.get('sf2e-visioner')?.api;\n  if (!api) { ui.notifications.error('SF2e Visioner API not available.'); return; }\n  await api.openTokenManager(); // Uses the currently controlled token\n})();",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "6K5NDHq2rzrxbkaI": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.346",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2",
+    "createdTime": 1754892487928,
+    "modifiedTime": 1754892495174,
+    "lastModifiedBy": "6K5NDHq2rzrxbkaI"
+  },
+  "_key": "!macros!fqzpWphOkC3UtOx8"
+}

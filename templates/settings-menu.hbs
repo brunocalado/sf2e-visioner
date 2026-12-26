@@ -1,0 +1,61 @@
+<form class="sf2e-visioner-settings">
+  <section class="pv-settings-hero">
+    <i class="fa-solid fa-face-hand-peeking" inert></i>
+    <div>
+      <h3 class="pv-actor-name">{{localize "SF2E_VISIONER.UI.SF2E_VISIONER"}}</h3>
+      <p class="pv-actor-note">{{localize "SF2E_VISIONER.UI.CONFIGURE_SETTINGS_BELOW"}}</p>
+    </div>
+  </section>
+
+  <nav class="sf-tabs">
+    {{#each categories as |cat|}}
+      <button type="button" class="{{#if cat.active}}active{{/if}}" data-action="switchGroup" data-key="{{cat.key}}">{{cat.title}}</button>
+    {{/each}}
+  </nav>
+
+  <div class="pv-settings-content">
+    {{#each groups as |group|}}
+      <fieldset class="pv-settings-group">
+        <legend class="sf-label">{{group.title}}</legend>
+        {{#each group.items as |item|}}
+          <div class="pv-form-row pv-option {{#if item.depth}}is-child{{/if}}">
+            {{#if (eq item.inputType "checkbox")}}
+              <label class="sf-check-row">
+                <input type="checkbox" class="sf-check" name="settings.{{item.key}}" {{#if item.value}}checked{{/if}}>
+                <span>{{item.name}}</span>
+              </label>
+            {{else}}
+              <label class="sf-field">
+                <span class="sf-label">{{item.name}}</span>
+                {{#if (eq item.inputType "range")}}
+                  <span class="pv-range-control">
+                    <input type="range" name="settings.{{item.key}}" value="{{item.value}}" min="{{item.min}}" max="{{item.max}}" step="{{item.step}}" data-pv-range>
+                    <output data-pv-range-value>{{item.value}}</output>
+                  </span>
+                {{else if (eq item.inputType "number")}}
+                  <input type="number" class="sf-input" name="settings.{{item.key}}" value="{{item.value}}" min="{{item.min}}" max="{{item.max}}" step="{{item.step}}">
+                {{else if (eq item.inputType "select")}}
+                  <span class="sf-select">
+                    <select name="settings.{{item.key}}">
+                      {{#each item.choices as |opt|}}
+                        <option value="{{opt.value}}" {{#if opt.selected}}selected{{/if}}>{{localize opt.label}}</option>
+                      {{/each}}
+                    </select>
+                    <i class="fa-solid fa-chevron-down" inert></i>
+                  </span>
+                {{else}}
+                  <input type="text" class="sf-input" name="settings.{{item.key}}" value="{{item.value}}">
+                {{/if}}
+              </label>
+            {{/if}}
+            {{#if item.hint}}<p class="sf-hint">{{item.hint}}</p>{{/if}}
+          </div>
+        {{/each}}
+      </fieldset>
+    {{/each}}
+  </div>
+
+  <footer class="sf-foot">
+    <button type="button" class="sf-btn is-primary" data-action="submit">{{localize "Save"}}</button>
+  </footer>
+</form>

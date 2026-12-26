@@ -1,0 +1,510 @@
+/*!
+ * SF2e Visioner
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/*
+ * The tokens, the state colours and what Visioner draws outside its own windows.
+ *
+ * Three decisions behind this file:
+ *
+ * The state colours are global, the interface colours are not. A visibility or cover state is
+ * also drawn on the canvas, in the Token HUD, in chat messages and in Foundry's own Tile and
+ * Token windows, so --visibility-* and --cover-* live on :root. Everything else comes from the
+ * tokens of SF2e Toolkit, which exist only inside .sf2e-toolkit, so that Visioner never
+ * recolours a window of Foundry or of another module. Scoping the states too would leave them
+ * without a colour in those places. An element Visioner adds outside its windows needs both
+ * classes: the toolkit's, or the shared tokens are undefined in it, and the module's, or no rule
+ * here reaches it.
+ *
+ * Only this file is in the manifest. scripts/css-loader.js adds the other stylesheets when a
+ * window opens, so that their rules cost no style recalculation during play.
+ * The price is the cascade: Foundry puts the manifest's stylesheets in a layer, and the added
+ * ones are in none, so any rule of theirs beats the shared components whatever its specificity.
+ * A surface moves to a shared component by deleting its old rule, never by out-specifying it.
+ *
+ * There is no colourblind mode. It would be another set of colours to choose from, in a look
+ * whose rule is that colour is never the only signal. Every state has its own icon and a name,
+ * and on the canvas its own line or pattern, and has to be readable in greyscale.
+ */
+
+/* CSS Custom Properties - Foundry VTT Integration (Global) */
+:root {
+  /* State colours. They live on :root, as literals, because the same state is also drawn on the
+     body, on the Token HUD and in chat messages, where the shared tokens (scoped to
+     .sf2e-toolkit) do not reach. The canvas draws them too: a change here also changes
+     VISIBILITY_CANVAS_COLORS and COVER_CANVAS_COLORS in scripts/constants.js. */
+  --visibility-observed: #63d471;
+  --visibility-concealed: #edeb5f;
+  --visibility-hidden: #ff8fd0;
+  --visibility-undetected: #f27a6d; /* the shared --danger */
+  --visibility-unnoticed: #4f8cff; /* a deep blue: a lighter one, or a purple, reads as the shared accent; 5.4:1 on --bg-card */
+  --visibility-avs: #cdd3de; /* the shared --text-2: AVS is not a degree of visibility */
+
+  /* Cover is one scale: grey for none, then one hue that brightens as the cover grows */
+  --cover-none: #b6bdca; /* the shared --text-3 */
+  --cover-lesser: #6aa3ae;
+  --cover-standard: #3fbdd1;
+  --cover-greater: #7debfa;
+
+  /* Each state's wash, for a fill behind text */
+  --visibility-observed-bg: color-mix(in srgb, var(--visibility-observed) 14%, transparent);
+  --visibility-concealed-bg: color-mix(in srgb, var(--visibility-concealed) 14%, transparent);
+  --visibility-hidden-bg: color-mix(in srgb, var(--visibility-hidden) 14%, transparent);
+  --visibility-undetected-bg: color-mix(in srgb, var(--visibility-undetected) 14%, transparent);
+  --visibility-unnoticed-bg: color-mix(in srgb, var(--visibility-unnoticed) 14%, transparent);
+  --visibility-avs-bg: color-mix(in srgb, var(--visibility-avs) 14%, transparent);
+  --cover-none-bg: color-mix(in srgb, var(--cover-none) 14%, transparent);
+  --cover-lesser-bg: color-mix(in srgb, var(--cover-lesser) 14%, transparent);
+  --cover-standard-bg: color-mix(in srgb, var(--cover-standard) 14%, transparent);
+  --cover-greater-bg: color-mix(in srgb, var(--cover-greater) 14%, transparent);
+
+  /* No interface colour belongs here. This one is read by the system's list of items, whose level
+     numbers would change colour without it. */
+  --color-text-light-primary: #ffffff;
+}
+
+/* The window itself. Some dialogs carry the module class on the content element, not the window */
+.sf2e-visioner .window-header {
+  background: var(--bg-panel);
+  color: var(--text-1);
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.sf2e-visioner .window-content,
+.window-content.sf2e-visioner {
+  background: var(--bg-app);
+  color: var(--text-2);
+}
+
+.sf2e-visioner {
+  /* Visibility state indicators */
+  .visibility-observed {
+    color: var(--visibility-observed);
+  }
+
+  .visibility-concealed {
+    color: var(--visibility-concealed);
+  }
+
+  .visibility-hidden {
+    color: var(--visibility-hidden);
+  }
+
+  .visibility-undetected {
+    color: var(--visibility-undetected);
+  }
+
+  .visibility-unnoticed {
+    color: var(--visibility-unnoticed);
+  }
+
+  /* Cover state indicators */
+  .cover-none {
+    color: var(--cover-none);
+  }
+
+  .cover-lesser {
+    color: var(--cover-lesser);
+  }
+
+  .cover-standard {
+    color: var(--cover-standard);
+  }
+
+  .cover-greater {
+    color: var(--cover-greater);
+  }
+
+  /* The options of one choice, side by side */
+  .pv-state-picker { display: inline-flex; align-items: center; gap: 2px; }
+
+  /* Quick panel: a palette of small buttons */
+  .sf2e-visioner-quick-panel {
+    display: grid;
+    gap: 12px;
+
+    .qp-row { display: flex; justify-content: space-between; gap: 8px 20px; }
+    .qp-group { display: grid; align-content: start; justify-items: center; gap: 6px; }
+    .qp-group > .sf-label { margin: 0; border: 0; }
+    .qp-readout { display: flex; align-items: center; gap: 6px; height: 12px; color: var(--text-2); font-size: 12px; }
+    .qp-count { color: var(--text-1); font-family: var(--font-data); font-size: 14px; }
+    .qp-mode { color: var(--text-1); font-size: 14px; }
+    .sf-btn.is-icon.is-small { width: 28px; padding: 0; }
+  }
+
+  /* The bar for a long run of updates */
+  .visioner-progress { display: grid; gap: 8px; }
+  .visioner-progress-text { display: flex; justify-content: space-between; color: var(--text-1); font-size: 14px; }
+  .visioner-progress-text .label { color: var(--text-2); font-family: var(--font-data); }
+
+  /* A visibility or cover state is an icon and its name; the state's colour is on the icon and
+     a wash behind it. .pv-state-chip shows a state, .pv-state-option is a button that picks one. */
+  .pv-state-chip,
+  .pv-state-option,
+  .pv-state-badge,
+  .pvhe-state-name,
+  .state-indicator {
+    &.visibility-avs { --pv-state: var(--visibility-avs); --pv-state-wash: var(--visibility-avs-bg); }
+    &.visibility-observed { --pv-state: var(--visibility-observed); --pv-state-wash: var(--visibility-observed-bg); }
+    &.visibility-concealed { --pv-state: var(--visibility-concealed); --pv-state-wash: var(--visibility-concealed-bg); }
+    &.visibility-hidden { --pv-state: var(--visibility-hidden); --pv-state-wash: var(--visibility-hidden-bg); }
+    &.visibility-undetected { --pv-state: var(--visibility-undetected); --pv-state-wash: var(--visibility-undetected-bg); }
+    &.visibility-unnoticed { --pv-state: var(--visibility-unnoticed); --pv-state-wash: var(--visibility-unnoticed-bg); }
+    &.cover-none { --pv-state: var(--cover-none); --pv-state-wash: var(--cover-none-bg); }
+    &.cover-lesser { --pv-state: var(--cover-lesser); --pv-state-wash: var(--cover-lesser-bg); }
+    &.cover-standard { --pv-state: var(--cover-standard); --pv-state-wash: var(--cover-standard-bg); }
+    &.cover-greater { --pv-state: var(--cover-greater); --pv-state-wash: var(--cover-greater-bg); }
+  }
+
+  .sf-state.pv-state-chip {
+    background: var(--pv-state-wash);
+    color: var(--text-1);
+
+    > i { color: var(--pv-state); }
+  }
+
+  .sf-btn.pv-state-option {
+    color: var(--text-1);
+
+    i { color: var(--pv-state); font-size: 14px; }
+
+    /* What the module worked out, while another state is picked over it */
+    &.calculated-outcome { --sf-line: var(--border-strong); --sf-fill: var(--bg-card); }
+  }
+
+  /* Picked. The fill is opaque because the line layer lies under all of it. The hover is
+     restated: a quiet button drops its line and fill to neutral there. */
+  .sf-btn.pv-state-option.selected,
+  .sf-btn.pv-state-option.active,
+  .sf-btn.row-timer-toggle.active {
+    &,
+    &:hover:not(:disabled) {
+      --sf-line: var(--accent);
+      --sf-fill: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg-card);
+    }
+  }
+
+  /* A requirement the token meets, or not */
+  .sf-btn.position-requirement-btn.position-check i { color: var(--good); }
+
+  .sf-state.pv-movement.ok > i { color: var(--good); }
+  .sf-state.pv-movement.warn { border-color: var(--warning); }
+  .sf-state.pv-movement.warn > i { color: var(--warning); }
+
+  /* The list marks the rows of the tokens selected on the canvas; the accent stays for picked options. */
+  .sf-row.row-hover { background: var(--bg-callout); box-shadow: inset 3px 0 0 var(--text-2); }
+
+  .sf-row.is-applied .pv-name { color: var(--text-3); }
+} /* End .sf2e-visioner scope */
+
+/* What Visioner hangs on the page, outside any window: tooltips, badges, indicators, notices.
+   Each root carries the module class itself, never the page or the chat log. */
+.sf2e-visioner.pv-float,
+.sf2e-visioner .pv-float,
+#sf2e-visioner-floating-qp {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  color: var(--text-1);
+  font-family: var(--font-text);
+}
+
+/* A state or a sense beside a token on the map: one icon, with the state's colour on it alone */
+.sf2e-visioner .pv-state-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sf2e-visioner-tooltip-badge-width, 24px);
+  height: var(--sf2e-visioner-tooltip-badge-height, 20px);
+
+  > i {
+    color: var(--pv-state, var(--text-2));
+    font-size: var(--sf2e-visioner-tooltip-icon-size, 14px);
+    line-height: 1;
+  }
+
+  > .pv-badge-manual {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    color: var(--text-2);
+    font-size: calc(var(--sf2e-visioner-tooltip-icon-size, 14px) * 0.5);
+  }
+
+  > .pv-badge-suppressed {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    z-index: 16;
+    display: grid;
+    place-items: center;
+    width: var(--pv-suppressed-size);
+    height: var(--pv-suppressed-size);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    color: var(--text-1);
+    pointer-events: auto;
+
+    > i { font-size: calc(var(--pv-suppressed-size) * 0.7); line-height: 1; }
+  }
+}
+
+.sf2e-visioner .pv-factor-tooltip {
+  padding: 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+
+  > * { margin: 2px 0; }
+}
+
+/* The manager's button beside the map, for a GM who turned off the one in the Token HUD.
+   It is dragged by its left and top. */
+.sf2e-visioner-floating-button.pv-float {
+  position: fixed;
+  top: 50%;
+  left: 10px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  cursor: move;
+  user-select: none;
+
+  &:hover { background: var(--bg-raised); }
+  &.dragging { cursor: grabbing; }
+}
+
+/* The minimized quick panel. It hangs on the body and is dragged by its left and top. */
+#sf2e-visioner-floating-qp {
+  position: fixed;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+#sf2e-visioner-gm-observer-indicator {
+  position: fixed;
+  top: 4.25rem;
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: auto;
+  min-height: 2rem;
+  height: auto;
+  margin: 0;
+  padding: 0.35rem 0.8rem;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: none;
+  transition: none;
+  user-select: none;
+  will-change: transform;
+}
+
+#sf2e-visioner-gm-observer-indicator.dragging {
+  cursor: grabbing;
+}
+
+#sf2e-visioner-gm-observer-indicator:hover,
+#sf2e-visioner-gm-observer-indicator:focus-visible {
+  background: var(--bg-raised);
+}
+
+@media (max-width: 700px) {
+  #sf2e-visioner-gm-observer-indicator {
+    top: 3.65rem;
+  }
+}
+
+/* The cover controls in Foundry's Tile Config, where the shared tokens do not exist: the state
+   colours reach it from :root, and the grey of "automatic" is written here. */
+.sf2e-visioner-tile-cover-settings .form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sf2e-visioner-tile-cover-settings .cover-override-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  margin-top: 4px;
+}
+
+.sf2e-visioner-tile-cover-settings .visioner-icon-btn {
+  --pvv-tile-cover-color: #9ca3af;
+  --pvv-tile-cover-bg: rgba(156, 163, 175, 0.14);
+  flex: 0 0 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  min-width: 42px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  color: var(--pvv-tile-cover-color);
+  background: var(--pvv-tile-cover-bg);
+  border: 1px solid var(--pvv-tile-cover-color);
+  border-radius: 6px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.sf2e-visioner-tile-cover-settings .visioner-icon-btn[data-cover-override='none'] {
+  --pvv-tile-cover-color: var(--cover-none);
+  --pvv-tile-cover-bg: var(--cover-none-bg);
+}
+
+.sf2e-visioner-tile-cover-settings .visioner-icon-btn[data-cover-override='lesser'] {
+  --pvv-tile-cover-color: var(--cover-lesser);
+  --pvv-tile-cover-bg: var(--cover-lesser-bg);
+}
+
+.sf2e-visioner-tile-cover-settings .visioner-icon-btn[data-cover-override='standard'] {
+  --pvv-tile-cover-color: var(--cover-standard);
+  --pvv-tile-cover-bg: var(--cover-standard-bg);
+}
+
+.sf2e-visioner-tile-cover-settings .visioner-icon-btn[data-cover-override='greater'] {
+  --pvv-tile-cover-color: var(--cover-greater);
+  --pvv-tile-cover-bg: var(--cover-greater-bg);
+}
+
+.sf2e-visioner-tile-cover-settings .visioner-icon-btn i {
+  color: inherit;
+  font-size: 1.1rem;
+}
+
+.sf2e-visioner-tile-cover-settings .visioner-icon-btn:hover {
+  filter: brightness(1.25);
+  transform: translateY(-1px);
+}
+
+.sf2e-visioner-tile-cover-settings .visioner-icon-btn.active {
+  outline: 2px solid var(--pvv-tile-cover-color);
+  outline-offset: 1px;
+  box-shadow: 0 0 8px var(--pvv-tile-cover-color);
+}
+
+.sf2e-visioner-tile-cover-settings .notes {
+  margin: 2px 0 0;
+}
+
+/* It keeps a secret combatant from the players, so it beats an inline or unlayered display too */
+.sf2e-visioner-stealth-tracker-hidden {
+  display: none !important;
+}
+
+.sf2e-visioner-stealth-tracker-masked img,
+.sf2e-visioner-stealth-tracker-masked .token-image,
+.sf2e-visioner-stealth-tracker-masked .combatant-image {
+  visibility: hidden;
+}
+
+.sf2e-visioner-stealth-initiative-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  color: var(--visibility-unnoticed);
+  font-size: 0.72em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.sf2e-visioner-stealth-initiative-marker i {
+  color: var(--visibility-unnoticed);
+}
+
+.sf2e-visioner-module-conflict-banner.pv-float {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  z-index: 100000;
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  width: max-content;
+  max-width: min(720px, calc(100vw - 32px));
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--warning);
+  font-size: 14px;
+  line-height: 1.35;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  > i { flex: none; color: var(--warning); font-size: 20px; }
+  > button { flex: none; pointer-events: auto; }
+  > button:disabled { cursor: wait; }
+}
+
+/* GM warning state: at least one player peek method is globally blocked. The button is in
+   Foundry's own toolbar, where the shared tokens do not exist. */
+#scene-controls
+  [data-tool='sf2e-visioner-block-player-peek'].sf2e-visioner-peek-locked,
+#scene-controls
+  [data-action='sf2e-visioner-block-player-peek'].sf2e-visioner-peek-locked {
+  color: #fff;
+  background: #a61b1b;
+  border-color: #ff6b6b;
+  box-shadow:
+    0 0 0 1px #ff6b6b,
+    0 0 8px rgb(255 50 50 / 70%);
+}
+
+#scene-controls
+  [data-tool='sf2e-visioner-block-player-peek'].sf2e-visioner-peek-locked:hover,
+#scene-controls
+  [data-action='sf2e-visioner-block-player-peek'].sf2e-visioner-peek-locked:hover {
+  background: #c62828;
+}
+
+#scene-controls .sf2e-visioner-peek-locked i {
+  color: #fff;
+}
+
+.sf2e-visioner-hover-explain.pv-float {
+  position: fixed;
+  z-index: var(--z-index-tooltip, 9999);
+  max-width: 240px;
+  margin-left: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  pointer-events: none;
+
+  &[hidden] { display: none; }
+  header { margin-bottom: 2px; color: var(--text-2); }
+  ul { margin: 2px 0 0; padding-left: 14px; }
+  ul.pvhe-observers { padding-left: 0; list-style: none; }
+  li + li { margin-top: 2px; }
+  li small { display: block; color: var(--text-2); font-size: 12px; }
+  .pvhe-state-name { color: var(--text-1); font-weight: 600; white-space: nowrap; }
+  .pvhe-state-name > i { margin-right: 4px; color: var(--pv-state); }
+  .pvhe-detail { color: var(--text-2); }
+  footer { margin-top: 3px; color: var(--text-2); }
+}

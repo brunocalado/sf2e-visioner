@@ -1,0 +1,115 @@
+<form class="sf2e-visioner-wall-manager pv-manager">
+  <div class="pv-toolbar">
+    <label class="sf-search">
+      <i class="fa-solid fa-magnifying-glass" inert></i>
+      <input type="search" id="wall-search" class="sf-input" placeholder="{{localize 'SF2E_VISIONER.UI.SEARCH_WALL_PLACEHOLDER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SEARCH_WALL_PLACEHOLDER'}}" />
+    </label>
+    <div class="pv-filter">
+      <span class="pv-filter-name">{{localize 'SF2E_VISIONER.UI.TYPE'}}</span>
+      <label class="sf-select">
+        <select id="wall-type-filter" aria-label="{{localize 'SF2E_VISIONER.UI.TYPE'}}">
+          <option value="">{{localize 'SF2E_VISIONER.UI.ALL_TYPES'}}</option>
+          <option value="0">{{localize 'SF2E_VISIONER.UI.WALLS'}}</option>
+          <option value="1">{{localize 'SF2E_VISIONER.UI.DOORS'}}</option>
+          <option value="2">{{localize 'SF2E_VISIONER.UI.SECRET_DOORS'}}</option>
+        </select>
+        <i class="fa-solid fa-chevron-down" inert></i>
+      </label>
+    </div>
+    <div class="pv-filter">
+      <span class="pv-filter-name">{{localize 'SF2E_VISIONER.UI.HIDDEN_HEADER'}}</span>
+      <label class="sf-select">
+        <select id="hidden-filter" aria-label="{{localize 'SF2E_VISIONER.UI.HIDDEN_HEADER'}}">
+          <option value="">{{localize 'SF2E_VISIONER.UI.ALL'}}</option>
+          <option value="true">{{localize 'SF2E_VISIONER.UI.HIDDEN_ONLY'}}</option>
+          <option value="false">{{localize 'SF2E_VISIONER.UI.NON_HIDDEN_ONLY'}}</option>
+        </select>
+        <i class="fa-solid fa-chevron-down" inert></i>
+      </label>
+    </div>
+    <div class="pv-filter">
+      <span class="pv-filter-name">{{localize 'SF2E_VISIONER.UI.COVER'}}</span>
+      <label class="sf-select">
+        <select id="cover-filter" aria-label="{{localize 'SF2E_VISIONER.UI.COVER'}}">
+          <option value="">{{localize 'SF2E_VISIONER.UI.ALL_COVER_TYPES'}}</option>
+          <option value="auto">{{localize 'SF2E_VISIONER.UI.AUTO_DETECTION'}}</option>
+          <option value="none">{{localize 'SF2E_VISIONER.UI.NO_COVER_OPTION'}}</option>
+          <option value="lesser">{{localize 'SF2E_VISIONER.UI.LESSER_MAX'}}</option>
+          <option value="standard">{{localize 'SF2E_VISIONER.UI.STANDARD_MAX'}}</option>
+          <option value="greater">{{localize 'SF2E_VISIONER.UI.GREATER_MAX'}}</option>
+        </select>
+        <i class="fa-solid fa-chevron-down" inert></i>
+      </label>
+    </div>
+    <button type="button" id="clear-filters" class="sf-btn"><i class="fas fa-times" inert></i> Clear</button>
+  </div>
+
+  <div class="pv-bulk">
+    <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+    <div class="pv-bulk-group">
+      <span class="sf-label">{{localize 'SF2E_VISIONER.UI.HIDDEN_HEADER'}}</span>
+      <div class="pv-state-picker">
+        <button type="button" class="sf-btn is-quiet is-icon" data-action="bulkHiddenOn" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_HIDDEN_BULK'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_HIDDEN_BULK'}}"><i class="fas fa-eye-slash" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon" data-action="bulkHiddenOff" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_NON_HIDDEN_BULK'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_NON_HIDDEN_BULK'}}"><i class="fas fa-eye" inert></i></button>
+      </div>
+    </div>
+    <div class="pv-bulk-group">
+      <span class="sf-label">{{localize 'SF2E_VISIONER.UI.COVER'}}</span>
+      <div class="pv-state-picker">
+        <button type="button" class="sf-btn is-quiet is-icon pv-state-option" data-action="bulkCoverAuto" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AUTO_COVER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AUTO_COVER'}}"><i class="fas fa-bolt-auto" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-none" data-action="bulkCoverNone" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_NO_COVER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_NO_COVER'}}"><i class="fas fa-shield-slash" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-lesser" data-action="bulkCoverLesser" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_LESSER_COVER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_LESSER_COVER'}}"><i class="fa-regular fa-shield" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-standard" data-action="bulkCoverStandard" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_STANDARD_COVER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_STANDARD_COVER'}}"><i class="fas fa-shield-alt" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-greater" data-action="bulkCoverGreater" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_GREATER_COVER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_GREATER_COVER'}}"><i class="fas fa-shield" inert></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pv-results">
+    <table class="pv-results-table wall-manager-table">
+      <thead>
+        <tr class="sf-row-head">
+          <th>{{localize 'SF2E_VISIONER.UI.TYPE'}}</th>
+          <th>{{localize 'SF2E_VISIONER.UI.IDENTIFIER'}}</th>
+          <th>{{localize 'SF2E_VISIONER.UI.HIDDEN_HEADER'}}</th>
+          <th>{{localize 'SF2E_VISIONER.UI.COVER'}}</th>
+          <th>{{localize 'SF2E_VISIONER.UI.STEALTH_DC'}}</th>
+          <th>{{localize 'SF2E_VISIONER.UI.SELECT'}}</th>
+          <th>{{localize 'SF2E_VISIONER.UI.WALL_ID'}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each rows as |w|}}
+          <tr class="sf-row" data-wall-id="{{w.id}}">
+            <td class="wall-type-container">
+              <button type="button" class="wall-type-button sf-btn is-quiet is-icon" data-wall-id="{{w.id}}" data-current-type="{{w.doorType}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_TYPE_CYCLE_TOOLTIP'}}">
+                <img src="{{w.img}}" alt="{{#if (eq w.doorType 2)}}Secret Door{{else if (eq w.doorType 1)}}Door{{else}}Wall{{/if}}" />
+              </button>
+              <input type="hidden" name="wall.{{w.id}}.doorType" value="{{w.doorType}}" />
+            </td>
+            <td><input type="text" class="sf-input" name="wall.{{w.id}}.identifier" value="{{w.identifier}}" placeholder="{{localize 'SF2E_VISIONER.UI.WALL_IDENTIFIER_PLACEHOLDER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.IDENTIFIER'}}" /></td>
+            <td><input type="checkbox" class="sf-check" name="wall.{{w.id}}.hiddenWall" {{#if w.hiddenWall}}checked{{/if}} data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_HIDDEN_TOOLTIP'}}" aria-label="{{localize 'SF2E_VISIONER.UI.HIDDEN_HEADER'}}" /></td>
+            <td>
+              <div class="cover-override-buttons pv-state-picker">
+                <button type="button" class="sf-btn is-quiet is-icon pv-state-option {{#unless w.coverOverride}}active{{/unless}}" data-action="setCoverOverride" data-wall-id="{{w.id}}" data-cover-override="auto" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_AUTO_SHORT'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_AUTO_SHORT'}}"><i class="fas fa-bolt-auto" inert></i></button>
+                <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-none {{#if (eq w.coverOverride 'none')}}active{{/if}}" data-action="setCoverOverride" data-wall-id="{{w.id}}" data-cover-override="none" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_NONE_SHORT'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_NONE_SHORT'}}"><i class="fas fa-shield-slash" inert></i></button>
+                <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-lesser {{#if (eq w.coverOverride 'lesser')}}active{{/if}}" data-action="setCoverOverride" data-wall-id="{{w.id}}" data-cover-override="lesser" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_LESSER_SHORT'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_LESSER_SHORT'}}"><i class="fa-regular fa-shield" inert></i></button>
+                <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-standard {{#if (eq w.coverOverride 'standard')}}active{{/if}}" data-action="setCoverOverride" data-wall-id="{{w.id}}" data-cover-override="standard" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_STANDARD_SHORT'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_STANDARD_SHORT'}}"><i class="fas fa-shield-alt" inert></i></button>
+                <button type="button" class="sf-btn is-quiet is-icon pv-state-option cover-greater {{#if (eq w.coverOverride 'greater')}}active{{/if}}" data-action="setCoverOverride" data-wall-id="{{w.id}}" data-cover-override="greater" data-tooltip="{{localize 'SF2E_VISIONER.UI.WALL_COVER_GREATER_SHORT'}}" aria-label="{{localize 'SF2E_VISIONER.UI.WALL_COVER_GREATER_SHORT'}}"><i class="fas fa-shield" inert></i></button>
+              </div>
+            </td>
+            <td><input type="number" class="sf-input" min="0" step="1" name="wall.{{w.id}}.dc" value="{{w.dc}}" placeholder="{{localize 'SF2E_VISIONER.UI.WALL_DC_PLACEHOLDER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.STEALTH_DC'}}" /></td>
+            <td><button type="button" class="sf-btn is-quiet is-icon" data-action="selectWall" data-wall-id="{{w.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.SELECT_WALL_AND_PAN'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SELECT_WALL_AND_PAN'}}"><i class="fas fa-crosshairs" inert></i></button></td>
+            <td class="pv-id">{{w.id}}</td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="sf-foot">
+    <span class="pv-counts pv-footer-note">Total: <b id="wall-count-total">{{rows.length}}</b> Showing: <b id="wall-count-visible">{{rows.length}}</b></span>
+    <button type="button" class="sf-btn" data-action="close"><i class="fas fa-times" inert></i> Close</button>
+    <button type="button" class="sf-btn is-primary" data-action="apply"><i class="fas fa-check" inert></i> Apply</button>
+  </footer>
+</form>

@@ -1,0 +1,81 @@
+{
+  "id": "sf2e-visioner",
+  "title": "SF2e Visioner",
+  "description": "<p>Advanced per-token visibility and cover management for Starfinder 2e. SF2e Visioner allows GMs to set different visibility states (observed, concealed, hidden, undetected) and cover states (none, lesser, standard, greater) for each token from each observer's perspective, with encounter-start unnoticed awareness support, automatic condition integration, and mechanical effects.</p>",
+  "authors": [
+    {
+      "name": "Mestre Digital",
+      "url": "http://youtube.com/@mestredigital",
+      "flags": {}
+    }
+  ],
+  "version": "0.0.1",
+  "compatibility": {
+    "minimum": "14.371",
+    "verified": "14.371"
+  },
+  "esmodules": ["scripts/main.js"],
+  "styles": [
+    {
+      "src": "styles/base.css"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json",
+      "flags": {}
+    }
+  ],
+  "packs": [
+    {
+      "name": "sf2e-visioner-macros",
+      "label": "SF2e Visioner Macros",
+      "path": "packs/sf2e-visioner-macros",
+      "type": "Macro",
+      "system": "sf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "documentTypes": {
+    "RegionBehavior": {
+      "Sf2eVisionerVisibility": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.VISIBILITY.label"},
+      "Sf2eVisionerConcealment": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.CONCEALMENT.label"},
+      "Sf2eVisionerCover": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.COVER.label"},
+      "Sf2eVisionerSenseSuppression": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.SENSE_SUPPRESSION.label"},
+      "Sf2eVisionerDaylightOpening": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.DAYLIGHT_OPENING.label"}
+    }
+  },
+  "socket": true,
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "hbs", "json"],
+      "paths": ["styles", "templates", "lang"]
+    }
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "sf2e-toolkit",
+        "type": "module"
+      }
+    ],
+    "systems": [
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "1.7.2",
+          "verified": "1.7.2"
+        }
+      }
+    ]
+  },
+  "url": "#{URL}#",
+  "manifest": "#{MANIFEST}#",
+  "download": "#{DOWNLOAD}#"
+}

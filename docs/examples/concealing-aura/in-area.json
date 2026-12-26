@@ -1,0 +1,80 @@
+{
+  "name": "Effect: Concealing Aura (In Area)",
+  "type": "effect",
+  "img": "icons/magic/nature/leaf-glow-maple-orange.webp",
+  "system": {
+    "slug": "concealing-aura-within",
+    "description": {
+      "value": "<p>A cloud surrounds the creature in a 20-foot emanation for 1 minute. Creatures inside are concealed, and creatures outside are concealed to those inside. The creature at the center sees through it.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "value": 1,
+      "unit": "minutes",
+      "expiry": "turn-start",
+      "sustained": false
+    },
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "overrideVisibility",
+            "direction": "to",
+            "observers": "all",
+            "fromStates": ["observed"],
+            "toState": "concealed",
+            "source": "concealing-aura-within",
+            "sourceTags": ["concealing-aura"]
+          }
+        ],
+        "priority": 100
+      },
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "overrideVisibility",
+            "direction": "from",
+            "observers": "all",
+            "source": "concealing-aura-within-concealed",
+            "sourceTags": ["concealing-aura"],
+            "fromStates": ["observed"],
+            "toState": "concealed"
+          }
+        ],
+        "priority": 100
+      }
+    ],
+    "publication": {
+      "title": "",
+      "authors": "",
+      "license": "ORC",
+      "remaster": false
+    },
+    "traits": {
+      "otherTags": [],
+      "value": []
+    },
+    "_migration": {
+      "version": null,
+      "previous": null
+    },
+    "level": {
+      "value": 1
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "unidentified": false,
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "badge": null,
+    "fromSpell": false,
+    "context": null
+  },
+  "effects": [],
+  "flags": {}
+}

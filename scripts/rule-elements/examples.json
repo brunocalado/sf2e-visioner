@@ -1,0 +1,257 @@
+{
+  "blur": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.BLUR.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.BLUR.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "overrideVisibility",
+            "state": "concealed",
+            "direction": "from",
+            "observers": "all",
+            "source": "blur-spell"
+          },
+          {
+            "type": "modifyActionQualification",
+            "qualifications": {
+              "hide": {
+                "qualifiesOnConcealment": false
+              },
+              "sneak": {
+                "end": {
+                  "qualifiesOnConcealment": false
+                }
+              }
+            },
+            "source": "blur-spell"
+          }
+        ],
+        "priority": 100
+      }
+    ]
+  },
+  "revealingLight": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.REVEALING_LIGHT.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.REVEALING_LIGHT.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "conditionalState",
+            "condition": "invisible",
+            "thenState": "concealed",
+            "stateType": "visibility",
+            "direction": "from",
+            "observers": "all",
+            "source": "revealing-light"
+          },
+          {
+            "type": "overrideVisibility",
+            "fromStates": ["concealed"],
+            "toState": "observed",
+            "direction": "from",
+            "observers": "all",
+            "source": "revealing-light"
+          }
+        ],
+        "priority": 110
+      }
+    ]
+  },
+  "cloudedFocus": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.CLOUDED_FOCUS.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.CLOUDED_FOCUS.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "modifyDetectionModes",
+            "modeModifications": {
+              "hearing": {
+                "range": 20
+              },
+              "all": {
+                "maxRange": 20
+              }
+            },
+            "source": "clouded-focus"
+          },
+          {
+            "type": "modifySenses",
+            "senseModifications": {
+              "all": {
+                "maxRange": 20,
+                "precision": "precise"
+              }
+            },
+            "source": "clouded-focus"
+          }
+        ],
+        "priority": 100
+      }
+    ]
+  },
+  "thousandVisions": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.THOUSAND_VISIONS.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.THOUSAND_VISIONS.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "modifyActionQualification",
+            "qualifications": {
+              "seek": {
+                "ignoreConcealment": true,
+                "customMessage": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.MESSAGES.THOUSAND_VISIONS_ACTIVE"
+              }
+            },
+            "range": 30,
+            "source": "thousand-visions"
+          },
+          {
+            "type": "modifySenses",
+            "senseModifications": {
+              "all": {
+                "maxRange": 30,
+                "beyondIsImprecise": true
+              }
+            },
+            "source": "thousand-visions"
+          }
+        ],
+        "priority": 100
+      }
+    ]
+  },
+  "darkvisionConditional": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.DARKVISION_CONDITIONAL.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.DARKVISION_CONDITIONAL.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "predicate": ["lighting:dim", "lighting:darkness"],
+        "operations": [
+          {
+            "type": "modifySenses",
+            "senseModifications": {
+              "darkvision": {
+                "range": 60,
+                "precision": "precise"
+              }
+            },
+            "source": "darkvision-conditional"
+          }
+        ],
+        "priority": 100
+      }
+    ]
+  },
+  "heavyPrecipitation": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.HEAVY_PRECIPITATION.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.HEAVY_PRECIPITATION.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "distanceBasedVisibility",
+            "direction": "to",
+            "observers": "all",
+            "distanceBands": [
+              {
+                "minDistance": 0,
+                "maxDistance": 30,
+                "state": "observed"
+              },
+              {
+                "minDistance": 30,
+                "maxDistance": null,
+                "state": "concealed"
+              }
+            ],
+            "source": "heavy-precipitation"
+          }
+        ],
+        "priority": 100
+      }
+    ]
+  },
+  "thickFog": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.THICK_FOG.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.THICK_FOG.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "distanceBasedVisibility",
+            "direction": "to",
+            "observers": "all",
+            "distanceBands": [
+              {
+                "minDistance": 0,
+                "maxDistance": 10,
+                "state": "observed"
+              },
+              {
+                "minDistance": 10,
+                "maxDistance": 20,
+                "state": "concealed"
+              },
+              {
+                "minDistance": 20,
+                "maxDistance": null,
+                "state": "hidden"
+              }
+            ],
+            "source": "thick-fog"
+          }
+        ],
+        "priority": 100
+      }
+    ]
+  },
+  "mirrorImage": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.MIRROR_IMAGE.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.MIRROR_IMAGE.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "offGuardSuppression",
+            "suppressedStates": ["concealed", "hidden", "undetected"],
+            "source": "mirror-image"
+          }
+        ],
+        "priority": 100
+      }
+    ]
+  },
+  "coverIgnoring": {
+    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.COVER_IGNORING.NAME",
+    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.COVER_IGNORING.DESCRIPTION",
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "adjustCover",
+            "mode": "step",
+            "steps": -1,
+            "direction": "from",
+            "observers": "all",
+            "scope": "while-active",
+            "source": "cover-ignoring-effect"
+          }
+        ],
+        "priority": 120
+      }
+    ]
+  }
+}

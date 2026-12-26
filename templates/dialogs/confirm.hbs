@@ -1,0 +1,15 @@
+<div class="visioner-confirm" tabindex="0">
+  <div class="pv-dialog-body">
+    <div class="sf-callout {{#unless isInfo}}is-warning{{/unless}}">
+      <i class="{{icon}}" inert></i>
+      <div class="pv-confirm-copy">{{{content}}}</div>
+    </div>
+  </div>
+  <footer class="sf-foot">
+    <button type="button" class="sf-btn" data-action="no">{{no}}</button>
+    {{#if extra}}
+    <button type="button" class="sf-btn" data-action="extra"><i class="{{extra.icon}}" inert></i> {{extra.label}}</button>
+    {{/if}}
+    <button type="button" class="sf-btn is-primary" data-action="yes" autofocus>{{yes}}</button>
+  </footer>
+</div>

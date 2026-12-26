@@ -1,0 +1,1045 @@
+/*!
+ * SF2e Visioner
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/*
+ * Dialog Layout Styles - Simplified for maximum compatibility
+ * All styles scoped to .sf2e-visioner to avoid conflicts
+ */
+
+@import url('shared-ui-components.css');
+
+/* ===== Action previews ===== */
+/* Only where things sit. Frame, buttons, fields, chips and rows are the shared components of
+   SF2e Toolkit, and a colour set here would beat them: this sheet is outside every layer. */
+.sf2e-visioner .pv-preview {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.sf2e-visioner .pv-actor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sf2e-visioner .pv-actor-image {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.sf2e-visioner .pv-actor-text {
+  min-width: 0;
+}
+
+.sf2e-visioner .pv-actor-name {
+  margin: 0;
+  border: 0;
+  color: var(--text-1);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.sf2e-visioner .pv-actor-note {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.sf2e-visioner .pv-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sf2e-visioner .pv-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.sf2e-visioner .pv-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.sf2e-visioner .pv-bulk-group,
+.sf2e-visioner .pv-bulk-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf2e-visioner .pv-bulk-label {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.sf2e-visioner .pv-results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* A table by meaning, a list of shared rows by layout: each row is a grid over --sf-cols. */
+.sf2e-visioner .pv-results-table {
+  display: block;
+  margin: 0;
+  /* core clips every table, which would pin the sticky header to it instead of the scroller */
+  overflow: visible;
+  background: none;
+  border: 0;
+}
+
+.sf2e-visioner .pv-results-table > thead,
+.sf2e-visioner .pv-results-table > tbody {
+  display: block;
+  background: none;
+  border: 0;
+}
+
+.sf2e-visioner .pv-results-table > thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.sf2e-visioner .pv-results-table .sf-row,
+.sf2e-visioner .pv-results-table .sf-row-head {
+  gap: 8px;
+  padding-inline: 10px;
+}
+
+.sf2e-visioner .pv-results-table .sf-row-head {
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.sf2e-visioner .pv-results-table > tbody > tr:not(.sf-row) {
+  display: block;
+  padding: 10px;
+}
+
+.sf2e-visioner .pv-results-table th,
+.sf2e-visioner .pv-results-table td:where(:not(.sf-empty)) {
+  display: block;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.sf2e-visioner .seek-results-table { --sf-cols: 40px minmax(70px, 1fr) 64px 84px 142px 264px 88px; }
+.sf2e-visioner .seek-results-table.no-detected-by { --sf-cols: 40px minmax(70px, 1fr) 84px 142px 264px 88px; }
+.sf2e-visioner .hide-results-table { --sf-cols: 40px minmax(70px, 1fr) 52px 100px 84px 142px 264px 88px; }
+.sf2e-visioner .sneak-results-table { --sf-cols: 40px minmax(70px, 1fr) 48px 48px 88px 84px 142px 264px 88px; }
+.sf2e-visioner .create-a-diversion-results-table { --sf-cols: 40px minmax(70px, 1fr) 84px 142px 264px 88px; }
+.sf2e-visioner .take-cover-results-table { --sf-cols: 40px minmax(70px, 1fr) 270px 88px; }
+.sf2e-visioner .point-out-results-table { --sf-cols: 40px minmax(70px, 1fr) 250px 88px; }
+.sf2e-visioner .consequences-results-table { --sf-cols: 40px minmax(70px, 1fr) 290px 88px; }
+
+/* A row holds up to a dozen controls, so its chips and icon buttons are the narrow size. */
+.sf2e-visioner .pv-results-table .sf-state {
+  gap: 5px;
+  padding: 0 9px 0 7px;
+  font-size: 13px;
+}
+
+.sf2e-visioner .pv-results-table .sf-btn.is-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.sf2e-visioner .pv-results-table .token-img-wrapper,
+.sf2e-visioner .pv-results-table .token-image img {
+  width: 32px;
+  height: 32px;
+}
+
+.sf2e-visioner .pv-results-table .pv-name {
+  overflow-wrap: anywhere;
+}
+
+.sf2e-visioner .pv-results-table .pv-dc,
+.sf2e-visioner .pv-results-table .pv-id {
+  font-family: var(--font-data);
+  font-size: 14px;
+}
+
+.sf2e-visioner .pv-results-table .pv-id {
+  color: var(--text-2);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.sf2e-visioner .pv-roll-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+}
+
+.sf2e-visioner .pv-roll .roll-total,
+.sf2e-visioner .pv-roll .pv-dc {
+  font-family: var(--font-data);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sf2e-visioner .pv-roll .pv-vs,
+.sf2e-visioner .pv-results-table .pv-sub,
+.sf2e-visioner .pv-results-table .no-action,
+.sf2e-visioner .pv-original-change {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.sf2e-visioner .pv-roll .pv-sub {
+  font-family: var(--font-data);
+}
+
+.sf2e-visioner .pv-results-table .outcome .sf-tag {
+  margin-top: 4px;
+}
+
+.sf2e-visioner .pv-results-table .pv-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.sf2e-visioner .pv-arrow,
+.sf2e-visioner .pv-avs,
+.sf2e-visioner .no-position-data {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.sf2e-visioner .pv-original-change {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 6px;
+}
+
+.sf2e-visioner .pv-results-table .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+/* A row timer that is set shows its length beside the clock. */
+.sf2e-visioner .pv-results-table .sf-btn.row-timer-toggle:has(.row-timer-label) {
+  width: auto;
+  padding: 0 6px;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.sf2e-visioner .pv-cover-change,
+.sf2e-visioner .pv-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* What a window says beside its closing buttons */
+.sf2e-visioner .pv-footer-note {
+  align-self: center;
+  margin-right: auto;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+/* The shared strip reaches the window's edges by undoing the content's padding. These windows
+   have none, because their body scrolls or is divided edge to edge. */
+.sf2e-visioner:is(.pv-dialog, .sf2e-visioner-wall-quick, .pv-door-sound-editor, .token-visibility-manager) .sf-foot {
+  margin: auto 0 0;
+}
+
+/* Name column word wrapping */
+.token-name strong {
+  white-space: normal;
+  word-wrap: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto; /* Allows hyphenation for very long words */
+}
+
+/* Token image clickable styling */
+.token-image img {
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== Wall manager, hazard and loot manager ===== */
+.sf2e-visioner .pv-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.sf2e-visioner .pv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.sf2e-visioner .pv-toolbar .sf-search {
+  flex: 1 1 180px;
+}
+
+.sf2e-visioner .pv-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.sf2e-visioner .wall-manager-table { --sf-cols: 32px minmax(90px, 1fr) 56px 148px 64px 48px 136px; }
+.sf2e-visioner .hazard-loot-section-loot .hazard-loot-table { --sf-cols: 32px minmax(90px, 1fr) 150px 64px 56px 60px 136px; }
+.sf2e-visioner .hazard-loot-section-hazards .hazard-loot-table { --sf-cols: 32px minmax(90px, 1fr) 150px 48px 148px 60px 136px; }
+
+.sf2e-visioner .pv-manager .pv-results-table .sf-input {
+  width: 100%;
+}
+
+.sf2e-visioner .wall-type-button > img {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  pointer-events: none;
+}
+
+.sf2e-visioner .hazard-loot-token-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.sf2e-visioner .hazard-loot-rank-btn,
+.sf2e-visioner .hazard-loot-party-dc {
+  font-family: var(--font-data);
+}
+
+.sf2e-visioner .pv-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.sf2e-visioner .pv-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  border: 0;
+}
+
+.sf2e-visioner .pv-count,
+.sf2e-visioner .pv-counts > b {
+  color: var(--text-1);
+  font-family: var(--font-data);
+  font-weight: 500;
+}
+
+/* ===== Wall quick settings, door sound editor ===== */
+.sf2e-visioner.sf2e-visioner-wall-quick .window-content {
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.sf2e-visioner .pv-wall-quick {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.sf2e-visioner .pv-wall-quick-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sf2e-visioner .pv-wall-quick [hidden] {
+  display: none;
+}
+
+.sf2e-visioner .pv-group,
+.sf2e-visioner .pv-peek-options {
+  display: grid;
+  gap: 14px;
+}
+
+.sf2e-visioner .pv-group {
+  padding: 16px;
+}
+
+.sf2e-visioner .pv-group + .pv-group {
+  border-top: 1px solid var(--border-divider);
+}
+
+.sf2e-visioner .pv-group > .sf-label {
+  margin: 0;
+  border: 0;
+}
+
+.sf2e-visioner .pv-option {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.sf2e-visioner .pv-option > .sf-field {
+  width: 100%;
+}
+
+.sf2e-visioner .pv-option > .sf-hint {
+  margin: 0;
+}
+
+/* The hint starts under the option's name, past the toggle and its gap */
+.sf2e-visioner .pv-option > .sf-check-row + .sf-hint {
+  padding-left: 36px;
+}
+
+.sf2e-visioner.pv-door-sound-editor .window-content {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  container-type: inline-size;
+}
+
+.sf2e-visioner .pv-sound-editor-form {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.sf2e-visioner .pv-sound-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 16px 12px;
+}
+
+.sf2e-visioner .pv-sound-editor-header h2 {
+  margin: 0;
+  border: 0;
+  color: var(--text-1);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sf2e-visioner .pv-sound-editor-form .sf-hint {
+  margin: 4px 0 0;
+}
+
+.sf2e-visioner .pv-sound-preview {
+  display: grid;
+  gap: 8px;
+  margin: 0 16px 16px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sf2e-visioner .pv-sound-preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sf2e-visioner .pv-sound-preview-heading > div {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sf2e-visioner .pv-sound-preview-heading output {
+  color: var(--text-1);
+  font-family: var(--font-data);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* One segment for each clip, as wide as its share of the swing. --clip-color comes with the
+   clip and is repeated on its row below. */
+.sf2e-visioner .pv-sound-angle-track {
+  position: relative;
+  height: 28px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.sf2e-visioner .pv-sound-angle-track > button {
+  position: absolute;
+  inset: 0 auto 0 var(--segment-left);
+  width: var(--segment-width);
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-raised);
+  border: 0;
+  border-right: 1px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: inset 0 -3px 0 var(--clip-color);
+  color: var(--text-1);
+  font-family: var(--font-data);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.sf2e-visioner .pv-sound-angle-track > button:hover {
+  background: var(--border-strong);
+}
+
+.sf2e-visioner .pv-sound-angle-track > button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.sf2e-visioner .pv-sound-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--text-1);
+  pointer-events: none;
+}
+
+.sf2e-visioner .pv-sound-preview input[type='range'] {
+  --range-track-color: var(--bg-app);
+  --range-track-border-color: var(--border-strong);
+  --range-thumb-background-color: var(--text-1);
+  --range-thumb-border-color: var(--text-1);
+  height: 18px;
+  margin: 0;
+}
+
+.sf2e-visioner .pv-sound-ruler {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-data);
+  font-size: 12px;
+}
+
+.sf2e-visioner .pv-sound-editor-body {
+  min-height: 0;
+  padding: 0 16px 16px;
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+}
+
+.sf2e-visioner .pv-sound-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sf2e-visioner .pv-sound-section-heading > h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  border: 0;
+}
+
+.sf2e-visioner .pv-sound-span {
+  color: var(--text-1);
+  letter-spacing: 0;
+}
+
+.sf2e-visioner .pv-sound-clip-list {
+  display: grid;
+  gap: 8px;
+}
+
+.sf2e-visioner .pv-sound-range {
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 3px 0 0 var(--clip-color);
+}
+
+.sf2e-visioner .pv-sound-clip-main {
+  display: grid;
+  grid-template-columns: 22px 136px minmax(0, 1fr) 32px;
+  gap: 8px;
+  align-items: center;
+}
+
+.sf2e-visioner .pv-sound-clip-number {
+  color: var(--text-1);
+  font-family: var(--font-data);
+  font-size: 13px;
+  text-align: center;
+}
+
+.sf2e-visioner .pv-sound-range-bounds {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sf2e-visioner .pv-sound-range-bounds .sf-input,
+.sf2e-visioner .pv-sound-clip-options .sf-input {
+  width: 52px;
+  padding: 0 6px;
+  text-align: center;
+}
+
+/* Core builds what is inside a file picker, so its input cannot carry .sf-input. */
+.sf2e-visioner :is(.pv-wall-quick, .pv-sound-editor-form) file-picker {
+  background: none;
+}
+
+.sf2e-visioner :is(.pv-wall-quick, .pv-sound-editor-form) file-picker input {
+  height: 32px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-1);
+}
+
+.sf2e-visioner :is(.pv-wall-quick, .pv-sound-editor-form) file-picker input::placeholder {
+  color: var(--text-3);
+}
+
+.sf2e-visioner :is(.pv-wall-quick, .pv-sound-editor-form) file-picker button {
+  background: none;
+  color: var(--text-2);
+}
+
+.sf2e-visioner .pv-sound-clip-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 18px;
+  margin-top: 8px;
+  padding-left: 30px;
+}
+
+.sf2e-visioner .pv-sound-clip-options > .sf-check-row {
+  min-height: 32px;
+}
+
+.sf2e-visioner .pv-sound-clip-options summary {
+  font-size: 14px;
+  line-height: 32px;
+}
+
+.sf2e-visioner .pv-sound-trim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.sf2e-visioner .pv-sound-trim .sf-input {
+  width: 84px;
+}
+
+.sf2e-visioner .pv-sound-toggle {
+  margin: 16px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-divider);
+}
+
+.sf2e-visioner .pv-sound-toggle .sf-hint {
+  padding-left: 36px;
+}
+
+.sf2e-visioner .pv-sound-editor-body > .sf-callout {
+  margin-top: 16px;
+}
+
+@container (max-width: 510px) {
+  .sf2e-visioner .pv-sound-editor-header .sf-hint {
+    display: none;
+  }
+
+  .sf2e-visioner .pv-sound-clip-main {
+    grid-template-columns: 22px minmax(0, 1fr) 32px;
+  }
+
+  .sf2e-visioner .pv-sound-clip-main file-picker {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .sf2e-visioner .pv-sound-clip-options {
+    padding-left: 0;
+  }
+}
+
+/* ===== Settings window and small dialogs ===== */
+.sf2e-visioner.pv-dialog .window-content {
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.sf2e-visioner .pv-dialog-body {
+  display: grid;
+  gap: 14px;
+  padding: var(--space-4);
+  color: var(--text-1);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.sf2e-visioner .pv-dialog-body :is(p, ol) {
+  margin: 0;
+}
+
+/* A number field and what it counts, or a short sentence with fields in it */
+.sf2e-visioner .pv-inline-fields {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.sf2e-visioner .pv-inline-fields > .sf-select {
+  flex: 0 1 auto;
+  min-width: 80px;
+}
+
+/* A button that explains itself: an icon, a name and a line under it */
+.sf2e-visioner .pv-choice {
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  padding: 10px 14px;
+  text-align: left;
+  white-space: normal;
+}
+
+.sf2e-visioner .pv-choice > i {
+  flex: 0 0 20px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.sf2e-visioner .pv-choice-copy {
+  display: grid;
+  gap: 2px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.sf2e-visioner .pv-choice-copy > span {
+  color: var(--text-2);
+}
+
+/* The card is the control on screen; its radio stays reachable by keyboard */
+.sf2e-visioner .pv-choice > input[type='radio'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.sf2e-visioner .pv-choice:has(> input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sf2e-visioner .sf-btn:is(.template-option, .preset-btn).selected,
+.sf2e-visioner .sf-btn:is(.template-option, .preset-btn).selected:hover:not(:disabled) {
+  --sf-line: var(--accent);
+  --sf-fill: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg-card);
+}
+
+/* Settings */
+.sf2e-visioner form.sf2e-visioner-settings {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.sf2e-visioner .pv-settings-hero {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.sf2e-visioner .pv-settings-hero > i {
+  color: var(--text-2);
+  font-size: 22px;
+}
+
+.sf2e-visioner .sf2e-visioner-settings > .sf-tabs {
+  flex: 0 0 auto;
+}
+
+.sf2e-visioner .pv-settings-content {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.sf2e-visioner .pv-settings-group {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Floated, a legend leaves the fieldset's border and becomes the first row of its grid */
+.sf2e-visioner .pv-settings-group > legend {
+  float: left;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--border-divider);
+  color: var(--text-1);
+}
+
+.sf2e-visioner .pv-form-row.is-child {
+  padding-left: 36px;
+}
+
+.sf2e-visioner .pv-form-row > .sf-check-row {
+  color: var(--text-1);
+}
+
+.sf2e-visioner .pv-range-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 12px;
+}
+
+.sf2e-visioner .pv-range-control > input[type='range'] {
+  --range-track-color: var(--bg-app);
+  --range-track-border-color: var(--border-strong);
+  --range-thumb-background-color: var(--text-1);
+  --range-thumb-border-color: var(--text-1);
+  width: 100%;
+  height: 18px;
+  margin: 0;
+}
+
+.sf2e-visioner .pv-range-control > output {
+  color: var(--text-1);
+  font-family: var(--font-data);
+  font-size: 14px;
+  text-align: right;
+}
+
+/* Confirmation */
+.sf2e-visioner .visioner-confirm {
+  outline: none;
+}
+
+.sf2e-visioner .pv-confirm-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.sf2e-visioner .pv-door-approval-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf2e-visioner .pv-door-approval-pan-link {
+  font-family: var(--font-data);
+}
+
+/* Wall and light simplification */
+.sf2e-visioner .pv-simplify-preview {
+  font-weight: 600;
+}
+
+/* Timed override */
+.sf2e-visioner .pv-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 8px;
+}
+
+.sf2e-visioner .custom-duration-section.active :is(.sf-input, select) {
+  border-color: var(--accent);
+}
+
+.sf2e-visioner .turn-timing-section[hidden] {
+  display: none;
+}
+
+/* Choosing the token to follow */
+.sf2e-visioner .pv-token-picks {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sf2e-visioner .pv-token-pick {
+  --sf-cols: 40px minmax(0, 1fr) 32px;
+}
+
+.sf2e-visioner .pv-token-pick > img {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.sf2e-visioner .pv-token-pick > i {
+  color: var(--text-2);
+  font-size: 20px;
+  text-align: center;
+}
+
+.sf2e-visioner .pv-token-pick > .pv-name {
+  overflow-wrap: anywhere;
+}
+
+.sf2e-visioner .pv-token-pick-id {
+  color: var(--text-2);
+  font-family: var(--font-data);
+  font-size: 12px;
+}
+
+/* Quick cover: the four levels sit in the middle of a small window */
+.sf2e-visioner.pv-cover-quick-override .pv-state-picker {
+  justify-self: center;
+}
+
+/* ===== Override validation ===== */
+.sf2e-visioner .override-validation-modern {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.sf2e-visioner .pv-override-intro {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--text-1);
+  font-size: 15px;
+}
+
+.sf2e-visioner .pv-override-intro > .fa-info-circle {
+  color: var(--text-2);
+}
+
+.sf2e-visioner .pv-override-tables {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid var(--border-divider);
+}
+
+.sf2e-visioner .override-validation-modern .pv-results-table { --sf-cols: 40px minmax(90px, 1fr) 176px 370px 64px; }
+.sf2e-visioner .unified-table .pv-results-table { --sf-cols: minmax(90px, 1fr) minmax(90px, 1fr) 176px 370px 64px; }
+
+.sf2e-visioner .override-validation-modern .pv-results-table img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  cursor: var(--cursor-pointer);
+}
+
+.sf2e-visioner .token-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf2e-visioner .token-info > img {
+  flex: 0 0 32px;
+}
+
+.sf2e-visioner .override-validation-modern .source,
+.sf2e-visioner .status-icons {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+/* Until a row is answered it shows the change; after that, the answer */
+.sf2e-visioner .token-row:not(.is-settled) .status-description,
+.sf2e-visioner .token-row.is-settled :is(.status-icons, .sf-btn) {
+  display: none;
+}

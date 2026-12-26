@@ -1,0 +1,58 @@
+<div>
+  <div class="pv-dialog-body">
+    <p>{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.DESCRIPTION"}}</p>
+
+    <div class="sf-field">
+      <span class="sf-label">{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.TEMPLATE_TYPE"}}</span>
+      <label class="sf-btn pv-choice template-option" data-template-type="circle">
+        <input type="radio" name="templateType" value="circle" checked>
+        <i class="fas fa-circle" inert></i>
+        <span class="pv-choice-copy">
+          <strong>{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.BURST"}}</strong>
+          <span>{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.BURST_DESC"}}</span>
+        </span>
+      </label>
+      <label class="sf-btn pv-choice template-option" data-template-type="cone">
+        <input type="radio" name="templateType" value="cone">
+        <i class="fas fa-triangle" inert></i>
+        <span class="pv-choice-copy">
+          <strong>{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.CONE"}}</strong>
+          <span>{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.CONE_DESC"}}</span>
+        </span>
+      </label>
+      <label class="sf-btn pv-choice template-option" data-template-type="ray">
+        <input type="radio" name="templateType" value="ray">
+        <i class="fas fa-grip-lines" inert></i>
+        <span class="pv-choice-copy">
+          <strong>{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.LINE"}}</strong>
+          <span>{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.LINE_DESC"}}</span>
+        </span>
+      </label>
+    </div>
+
+    <label class="sf-field">
+      <span class="sf-label" id="template-size-label-text">{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.RADIUS"}}</span>
+      <span class="pv-inline-fields">
+        <input type="number" class="sf-input" name="radius" id="template-radius" value="15" min="1" max="1000" step="1">
+        <span>{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.FEET"}}</span>
+      </span>
+    </label>
+
+    {{#if hasLevels}}
+    <div class="sf-field">
+      <span class="sf-label">{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.LEVELS"}}</span>
+      {{#each levels}}
+      <label class="sf-check-row">
+        <input type="checkbox" class="sf-check" name="templateLevels" value="{{this.id}}" {{#if this.selected}}checked{{/if}}>
+        <span>{{this.name}}</span>
+      </label>
+      {{/each}}
+      <p class="sf-hint">{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.LEVELS_HINT"}}</p>
+    </div>
+    {{/if}}
+  </div>
+  <footer class="sf-foot">
+    <button type="button" class="sf-btn" data-action="cancel">{{localize "Cancel"}}</button>
+    <button type="submit" class="sf-btn is-primary seek-template-submit">{{localize "SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.CREATE"}}</button>
+  </footer>
+</div>

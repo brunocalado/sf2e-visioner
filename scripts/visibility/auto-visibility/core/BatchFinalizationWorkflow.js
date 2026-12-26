@@ -1,0 +1,94 @@
+/*!
+ * SF2e Visioner
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+import { MODULE_ID } from '../../../constants.js';
+import {
+  buildFallbackTelemetryPayload,
+  buildFollowUpBatchPlan,
+} from './BatchFinalizationPolicy.js';
+
+export class BatchFinalizationWorkflow {
+  #stopTelemetry;
+  #setProcessingBatch;
+  #callHook;
+  #scheduleTask;
+  #processBatch;
+  #clearPendingTokens;
+  #clearPendingMovementSessionData;
+
+  constructor({
+    stopTelemetry = () => {},
+    setProcessingBatch = () => {},
+    callHook = () => {},
+    scheduleTask = (task) => setTimeout(task, 0),
+    processBatch = () => {},
+    clearPendingTokens = () => {},
+    clearPendingMovementSessionData = () => {},
+  } = {}) {
+    this.#stopTelemetry = stopTelemetry;
+    this.#setProcessingBatch = setProcessingBatch;
+    this.#callHook = callHook;
+    this.#scheduleTask = scheduleTask;
+    this.#processBatch = processBatch;
+    this.#clearPendingTokens = clearPendingTokens;
+    this.#clearPendingMovementSessionData = clearPendingMovementSessionData;
+  }
+
+  run({
+    telemetryStopped = false,
+    fallbackTelemetryContext = {},
+    changedTokens = new Set(),
+    pendingTokens = new Set(),
+    isTokenMoving = false,
+    pendingMovementSessionData = null,
+  } = {}) {
+    let fallbackTelemetryStopped = false;
+
+    if (!telemetryStopped) {
+      try {
+        this.#stopTelemetry(buildFallbackTelemetryPayload(fallbackTelemetryContext));
+        fallbackTelemetryStopped = true;
+      } catch {
+        /* noop */
+      }
+    }
+
+    this.#setProcessingBatch(false);
+
+    try {
+      this.#callHook(`${MODULE_ID}.batchComplete`, changedTokens);
+    } catch {
+      /* noop */
+    }
+
+    let followUpScheduled = false;
+    try {
+      const followUpPlan = buildFollowUpBatchPlan({
+        pendingTokens,
+        isTokenMoving,
+        pendingMovementSessionData,
+      });
+
+      if (followUpPlan.shouldSchedule) {
+        this.#clearPendingTokens();
+        this.#clearPendingMovementSessionData();
+        followUpScheduled = true;
+        this.#scheduleTask(() => {
+          this.#processBatch(followUpPlan.tokens, followUpPlan.options);
+          if (followUpPlan.shouldCallMovementComplete) {
+            this.#callHook(`${MODULE_ID}.tokenMovementComplete`, followUpPlan.tokens);
+          }
+        });
+      }
+    } catch {
+      /* noop */
+    }
+
+    return { fallbackTelemetryStopped, followUpScheduled };
+  }
+}

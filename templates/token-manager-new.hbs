@@ -1,0 +1,19 @@
+{{!--
+  Token manager: observer-info (who, mode, tabs, filters), one panel per tab, footer buttons.
+--}}
+{{#if error}}
+  <div class="sf-callout is-warning"><i class="fa-solid fa-triangle-exclamation" inert></i><span>{{error}}</span></div>
+{{else}}
+  <div class="visioner-token-manager">
+    {{> "sf2e-visioner.observer-info"}}
+
+    <div class="visioner-tab-content">
+      {{> "sf2e-visioner.visibility-tab"}}
+      {{#unless hideCoverTab}}
+        {{> "sf2e-visioner.cover-tab"}}
+      {{/unless}}
+    </div>
+
+    {{> "sf2e-visioner.action-buttons"}}
+  </div>
+{{/if}}

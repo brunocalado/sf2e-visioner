@@ -1,0 +1,84 @@
+{
+  "name": "Effect: Concealing Aura (Source)",
+  "type": "effect",
+  "img": "icons/magic/nature/leaf-arrowheads-glow-green.webp",
+  "system": {
+    "slug": "concealing-aura-source",
+    "description": {
+      "value": "<p>A cloud surrounds the creature in a 20-foot emanation for 1 minute. Creatures inside are concealed, and creatures outside are concealed to those inside. The creature at the center sees through it.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "value": 1,
+      "unit": "minutes",
+      "expiry": "turn-start",
+      "sustained": false
+    },
+    "rules": [
+      {
+        "key": "SF2eVisionerEffect",
+        "operations": [
+          {
+            "type": "overrideVisibility",
+            "direction": "from",
+            "observers": "all",
+            "fromStates": ["observed"],
+            "toState": "concealed",
+            "source": "concealing-aura-source",
+            "sourceTags": ["concealing-aura"]
+          },
+          {
+            "type": "ignoreVisibilitySources",
+            "sourceTags": ["concealing-aura"],
+            "fromStates": ["concealed"]
+          }
+        ],
+        "priority": 100
+      },
+      {
+        "key": "Aura",
+        "slug": "concealing-aura",
+        "radius": 20,
+        "effects": [
+          {
+            "uuid": "Item.REPLACE_WITH_IN_AREA_EFFECT_ID",
+            "affects": "all",
+            "events": ["enter"],
+            "includesSelf": false,
+            "removeOnExit": true
+          }
+        ]
+      }
+    ],
+    "publication": {
+      "title": "",
+      "authors": "",
+      "license": "ORC",
+      "remaster": false
+    },
+    "traits": {
+      "otherTags": [],
+      "value": []
+    },
+    "_migration": {
+      "version": null,
+      "previous": null
+    },
+    "level": {
+      "value": 1
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "unidentified": false,
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "badge": null,
+    "fromSpell": false,
+    "context": null
+  },
+  "effects": [],
+  "flags": {}
+}

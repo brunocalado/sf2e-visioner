@@ -1,0 +1,167 @@
+<form class="sf2e-visioner-hazard-loot-manager pv-manager">
+  <div class="pv-toolbar">
+    <label class="sf-search">
+      <i class="fa-solid fa-magnifying-glass" inert></i>
+      <input type="search" id="hazard-loot-search" class="sf-input" placeholder="Search hazards and loot" aria-label="Search hazards and loot" />
+    </label>
+    <div class="pv-filter">
+      <span class="pv-filter-name">Type</span>
+      <label class="sf-select">
+        <select id="hazard-loot-type-filter" aria-label="Type">
+          <option value="">All Types</option>
+          <option value="loot">Loot</option>
+          <option value="hazard">Hazards</option>
+        </select>
+        <i class="fa-solid fa-chevron-down" inert></i>
+      </label>
+    </div>
+    <div class="pv-filter">
+      <span class="pv-filter-name">Visibility</span>
+      <label class="sf-select">
+        <select id="hazard-loot-visibility-filter" aria-label="Visibility">
+          <option value="">All</option>
+          <option value="observed">Observed</option>
+          <option value="undetected">Undetected</option>
+          <option value="mixed">Mixed</option>
+        </select>
+        <i class="fa-solid fa-chevron-down" inert></i>
+      </label>
+    </div>
+    <button type="button" class="sf-btn is-quiet is-icon" id="hazard-loot-clear-filters" data-tooltip="Clear filters" aria-label="Clear filters"><i class="fas fa-times" inert></i></button>
+  </div>
+
+  <div class="pv-results">
+    <section class="hazard-loot-section hazard-loot-section-loot">
+      <div class="pv-section-header">
+        <h3 class="sf-label pv-section-title"><i class="fas fa-box-open" inert></i> Loot <span class="pv-count">{{lootRows.length}}</span></h3>
+        <div class="pv-bulk-group">
+          <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+          <div class="pv-state-picker">
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option visibility-undetected" data-action="bulkUndetected" data-tooltip="Set visible loot Undetected for all current and future player characters" aria-label="Set visible loot Undetected for all current and future player characters"><i class="fas fa-ghost" inert></i></button>
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkObserved" data-tooltip="Set visible loot Observed and clear prep defaults for all player characters" aria-label="Set visible loot Observed and clear prep defaults for all player characters"><i class="fas fa-eye" inert></i></button>
+            <button type="button" class="sf-btn is-quiet is-icon" data-action="setPartyDC" data-party-dc="{{partyDC}}" data-tooltip="Set visible loot to party level DC {{partyDC}} (level {{partyLevel}})" aria-label="Set visible loot to party level DC {{partyDC}} (level {{partyLevel}})"><i class="fas fa-table-list" inert></i></button>
+          </div>
+        </div>
+      </div>
+      <table class="pv-results-table hazard-loot-table">
+        <thead>
+          <tr class="sf-row-head">
+            <th>Type</th>
+            <th>Name</th>
+            <th>Visibility</th>
+            <th>Stealth DC</th>
+            <th>Party DC</th>
+            <th>Actions</th>
+            <th>Token ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each lootRows as |row|}}
+            <tr class="sf-row" data-token-id="{{row.id}}" data-token-name="{{row.name}}" data-token-type="{{row.type}}" data-visibility="{{row.visibility}}">
+              <td><img class="hazard-loot-token-icon" src="{{row.img}}" alt="{{row.typeLabel}}" data-tooltip="{{row.typeLabel}}" /></td>
+              <td>
+                <div class="pv-name">{{row.name}}</div>
+                <div class="pv-sub">{{row.typeLabel}}{{#if row.actorLevel}} level {{row.actorLevel}}{{/if}}</div>
+              </td>
+              <td>
+                <div class="pv-state-picker">
+                  <input type="hidden" name="token.{{row.id}}.visibility" value="{{row.visibility}}" />
+                  <button type="button" class="hazard-loot-state-btn sf-btn is-quiet is-icon pv-state-option visibility-observed {{#if (eq row.visibility "observed")}}active{{/if}}" data-state="observed" data-tooltip="Observed for all player characters; clears prep default" aria-label="Set observed"><i class="fas fa-eye" inert></i></button>
+                  <button type="button" class="hazard-loot-state-btn sf-btn is-quiet is-icon pv-state-option visibility-undetected {{#if (eq row.visibility "undetected")}}active{{/if}}" data-state="undetected" data-tooltip="Undetected by all current and future player characters" aria-label="Set undetected"><i class="fas fa-ghost" inert></i></button>
+                  {{#if (eq row.visibility "mixed")}}
+                    <span class="hazard-loot-mixed-indicator sf-state is-dashed" data-tooltip="Mixed visibility across player characters"><i class="fas fa-circle-half-stroke" inert></i>Mixed</span>
+                  {{/if}}
+                </div>
+              </td>
+              <td><input type="number" min="0" step="1" class="sf-input" name="token.{{row.id}}.dc" value="{{row.stealthDC}}" placeholder="DC" aria-label="Stealth DC" /></td>
+              <td><button type="button" class="sf-btn is-small hazard-loot-party-dc" data-action="setPartyDC" data-party-dc="{{row.partyDC}}" data-tooltip="Use party level DC {{row.partyDC}}">{{row.partyDC}}</button></td>
+              <td>
+                <div class="pv-state-picker">
+                  <button type="button" class="sf-btn is-quiet is-icon" data-action="openSheet" data-token-id="{{row.id}}" data-tooltip="Open sheet" aria-label="Open sheet"><i class="fas fa-file-lines" inert></i></button>
+                  <button type="button" class="sf-btn is-quiet is-icon" data-action="selectToken" data-token-id="{{row.id}}" data-tooltip="Select and pan" aria-label="Select and pan"><i class="fas fa-crosshairs" inert></i></button>
+                </div>
+              </td>
+              <td class="pv-id">{{row.id}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="hazard-loot-section hazard-loot-section-hazards">
+      <div class="pv-section-header">
+        <h3 class="sf-label pv-section-title"><i class="fas fa-exclamation-triangle" inert></i> Hazards <span class="pv-count">{{hazardRows.length}}</span></h3>
+        <div class="pv-bulk-group">
+          <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+          <div class="pv-state-picker">
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option visibility-undetected" data-action="bulkUndetected" data-tooltip="Set visible hazards Undetected for all current and future player characters" aria-label="Set visible hazards Undetected for all current and future player characters"><i class="fas fa-ghost" inert></i></button>
+            <button type="button" class="sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkObserved" data-tooltip="Set visible hazards Observed and clear prep defaults for all player characters" aria-label="Set visible hazards Observed and clear prep defaults for all player characters"><i class="fas fa-eye" inert></i></button>
+          </div>
+        </div>
+      </div>
+      <table class="pv-results-table hazard-loot-table">
+        <thead>
+          <tr class="sf-row-head">
+            <th>Type</th>
+            <th>Name</th>
+            <th>Visibility</th>
+            <th>Sheet DC</th>
+            <th>Proficiency</th>
+            <th>Actions</th>
+            <th>Token ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each hazardRows as |row|}}
+            <tr class="sf-row" data-token-id="{{row.id}}" data-token-name="{{row.name}}" data-token-type="{{row.type}}" data-visibility="{{row.visibility}}">
+              <td><img class="hazard-loot-token-icon" src="{{row.img}}" alt="{{row.typeLabel}}" data-tooltip="{{row.typeLabel}}" /></td>
+              <td>
+                <div class="pv-name">{{row.name}}</div>
+                <div class="pv-sub">{{row.typeLabel}}{{#if row.actorLevel}} level {{row.actorLevel}}{{/if}}</div>
+              </td>
+              <td>
+                <div class="pv-state-picker">
+                  <input type="hidden" name="token.{{row.id}}.visibility" value="{{row.visibility}}" />
+                  <button type="button" class="hazard-loot-state-btn sf-btn is-quiet is-icon pv-state-option visibility-observed {{#if (eq row.visibility "observed")}}active{{/if}}" data-state="observed" data-tooltip="Observed for all player characters; clears prep default" aria-label="Set observed"><i class="fas fa-eye" inert></i></button>
+                  <button type="button" class="hazard-loot-state-btn sf-btn is-quiet is-icon pv-state-option visibility-undetected {{#if (eq row.visibility "undetected")}}active{{/if}}" data-state="undetected" data-tooltip="Undetected by all current and future player characters" aria-label="Set undetected"><i class="fas fa-ghost" inert></i></button>
+                  {{#if (eq row.visibility "mixed")}}
+                    <span class="hazard-loot-mixed-indicator sf-state is-dashed" data-tooltip="Mixed visibility across player characters"><i class="fas fa-circle-half-stroke" inert></i>Mixed</span>
+                  {{/if}}
+                </div>
+              </td>
+              <td class="pv-dc">{{row.stealthDC}}</td>
+              <td>
+                <div class="pv-state-picker">
+                  <input type="hidden" name="token.{{row.id}}.minPerceptionRank" value="{{row.minPerceptionRank}}" />
+                  {{#each ../proficiencyRanks as |rank|}}
+                    <button type="button" class="hazard-loot-rank-btn sf-btn is-quiet is-icon pv-state-option {{#if (eq ../minPerceptionRank rank.rank)}}active{{/if}}" data-rank="{{rank.rank}}" data-tooltip="{{rank.label}}" aria-label="Set minimum proficiency {{rank.label}}">{{rank.shortLabel}}</button>
+                  {{/each}}
+                </div>
+              </td>
+              <td>
+                <div class="pv-state-picker">
+                  <button type="button" class="sf-btn is-quiet is-icon" data-action="openSheet" data-token-id="{{row.id}}" data-tooltip="Open sheet" aria-label="Open sheet"><i class="fas fa-file-lines" inert></i></button>
+                  <button type="button" class="sf-btn is-quiet is-icon" data-action="selectToken" data-token-id="{{row.id}}" data-tooltip="Select and pan" aria-label="Select and pan"><i class="fas fa-crosshairs" inert></i></button>
+                </div>
+              </td>
+              <td class="pv-id">{{row.id}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <footer class="sf-foot">
+    <span class="pv-counts pv-footer-note">
+      Total: <b id="hazard-loot-count-total">{{rows.length}}</b>
+      Showing: <b id="hazard-loot-count-visible">{{rows.length}}</b>
+      Loot: <b>{{lootRows.length}}</b>
+      Hazards: <b>{{hazardRows.length}}</b>
+      Party level: <b>{{partyLevel}}</b>
+      Party DC: <b>{{partyDC}}</b>
+    </span>
+    <button type="button" class="sf-btn" data-action="close"><i class="fas fa-times" inert></i> Close</button>
+    <button type="button" class="sf-btn is-primary" data-action="apply"><i class="fas fa-check" inert></i> Apply</button>
+  </footer>
+</form>

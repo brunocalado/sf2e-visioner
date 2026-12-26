@@ -1,0 +1,84 @@
+{{!--
+  Who the manager is about, the mode and tab switches, the filters, and what each icon means.
+--}}
+<header class="observer-info">
+  <div class="pv-actor">
+    <img class="pv-actor-image" src="{{observer.img}}" alt="" />
+    <div class="pv-actor-text">
+      <h3 class="observer-name pv-actor-name">{{observer.name}}</h3>
+      <p class="pv-actor-note">
+        {{~#if isCoverTab~}}
+          {{~#if isObserverMode~}}
+            How much cover other tokens have against {{observer.name}}
+          {{~else~}}
+            How much cover {{observer.name}} has against other tokens
+          {{~/if~}}
+        {{~else~}}
+          {{~#if isObserverMode~}}
+            How {{observer.name}} sees other placeables
+          {{~else~}}
+            How other placeables see {{observer.name}}
+          {{~/if~}}
+        {{~/if~}}
+      </p>
+    </div>
+  </div>
+
+  <div class="vm-tabs">
+    <nav class="sf-tabs" role="tablist">
+      <button type="button" role="tab" class="{{#if isVisibilityTab}}active{{/if}}" aria-selected="{{#if isVisibilityTab}}true{{else}}false{{/if}}" data-action="toggleTab" data-tab="visibility">
+        <i class="fas fa-eye" inert></i> {{localize 'SF2E_VISIONER.TOKEN_MANAGER.VISIBILITY_TAB'}}
+      </button>
+      {{#unless hideCoverTab}}
+        <button type="button" role="tab" class="{{#if isCoverTab}}active{{/if}}" aria-selected="{{#if isCoverTab}}true{{else}}false{{/if}}" data-action="toggleTab" data-tab="cover">
+          <i class="fas fa-shield-alt" inert></i> {{localize 'SF2E_VISIONER.TOKEN_MANAGER.COVER_TAB'}}
+        </button>
+      {{/unless}}
+    </nav>
+    <nav class="sf-tabs vm-mode" role="tablist" data-tooltip="{{localize 'SF2E_VISIONER.UI.TOGGLE_MODE_TOOLTIP'}}">
+      {{#unless (or lootObserver hazardObserver)}}
+        <button type="button" role="tab" aria-selected="{{#if isObserverMode}}true{{else}}false{{/if}}" data-action="toggleMode" data-mode="observer">
+          <i class="fas fa-eye" inert></i> {{localize 'SF2E_VISIONER.UI.OBSERVER_HEADER'}}
+        </button>
+      {{/unless}}
+      <button type="button" role="tab" aria-selected="{{#if isTargetMode}}true{{else}}false{{/if}}" data-action="toggleMode" data-mode="target" {{#if (or lootObserver hazardObserver)}}disabled{{/if}}>
+        <i class="fas fa-user-secret" inert></i> {{localize 'SF2E_VISIONER.UI.TARGET_HEADER'}}
+      </button>
+    </nav>
+  </div>
+
+  <div class="pv-filters">
+    {{#if showEncounterFilter}}
+    <label class="sf-check-row" data-tooltip="{{localize 'SF2E_VISIONER.UI.ENCOUNTER_FILTER_TOOLTIP'}}">
+      <input type="checkbox" class="sf-check" {{#if encounterOnly}}checked{{/if}} data-action="toggleEncounterFilter" />
+      <span>{{localize 'SF2E_VISIONER.UI.ENCOUNTER_FILTER_TEXT'}}</span>
+    </label>
+    {{/if}}
+    <label class="sf-check-row" data-tooltip="{{localize 'SF2E_VISIONER.UI.IGNORE_ALLIES_TOOLTIP'}}">
+      <input type="checkbox" class="sf-check" {{#if ignoreAllies}}checked{{/if}} data-action="toggleIgnoreAllies" />
+      <span>{{localize 'SF2E_VISIONER.UI.IGNORE_ALLIES'}}</span>
+    </label>
+    <label class="sf-check-row" data-tooltip="{{localize 'SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN_TOOLTIP'}}">
+      <input type="checkbox" class="sf-check" {{#if hideFoundryHidden}}checked{{/if}} data-action="toggleHideFoundryHidden" />
+      <span>{{localize 'SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN'}}</span>
+    </label>
+    {{#if isObserverMode}}{{#if isVisibilityTab}}
+    <label class="sf-check-row" data-tooltip="{{localize 'SF2E_VISIONER.UI.IGNORE_WALLS'}}">
+      <input type="checkbox" class="sf-check" {{#if ignoreWalls}}checked{{/if}} data-action="toggleIgnoreWalls" />
+      <span>{{localize 'SF2E_VISIONER.UI.IGNORE_WALLS'}}</span>
+    </label>
+    {{/if}}{{/if}}
+  </div>
+
+  <div class="vm-legend">
+    {{#if isVisibilityTab}}
+      {{#each visibilityStates as |state|}}
+        <span class="vm-legend-item pv-state-chip {{state.cssClass}}"><i class="{{state.icon}}" inert></i>{{state.label}}</span>
+      {{/each}}
+    {{else}}
+      {{#each coverStates as |state|}}
+        <span class="vm-legend-item pv-state-chip {{state.cssClass}}" data-tooltip="{{state.label}}{{#if state.bonusAC}} (+{{state.bonusAC}} AC{{#if state.bonusReflex}}, +{{state.bonusReflex}} Reflex{{/if}}{{#if state.bonusStealth}}, +{{state.bonusStealth}} Stealth{{/if}}){{/if}}"><i class="{{state.icon}}" inert></i>{{state.label}}</span>
+      {{/each}}
+    {{/if}}
+  </div>
+</header>

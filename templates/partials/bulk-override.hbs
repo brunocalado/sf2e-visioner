@@ -1,0 +1,17 @@
+{{!-- Bulk Override Visibility Bar Partial --}}
+<div class="bulk-override-bar pv-bulk-group" data-component="bulk-override">
+  <span class="pv-bulk-label">
+    <i class="fas fa-layer-group" inert></i>
+    <span>{{#if bulkOverrideLabel}}{{bulkOverrideLabel}}{{else}}{{localize 'SF2E_VISIONER.UI.BULK_SET_VISIBILITY'}}{{/if}}</span>
+  </span>
+  <div class="pv-state-picker">
+    {{#each bulkOverrideStates as |state|}}
+      <button type="button" class="bulk-override-state-btn sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkOverrideSet" data-state="{{state.value}}" data-tooltip="{{state.label}}" aria-label="{{state.label}}">
+        <i class="{{state.icon}}" inert></i>
+      </button>
+    {{/each}}
+  </div>
+  <button type="button" class="bulk-override-clear-btn sf-btn is-quiet is-icon" data-action="bulkOverrideClear" data-tooltip="{{localize 'SF2E_VISIONER.UI.CLEAR_BULK_OVERRIDES'}}" aria-label="{{localize 'SF2E_VISIONER.UI.CLEAR_BULK_OVERRIDES'}}">
+    <i class="fas fa-times-circle" inert></i>
+  </button>
+</div>

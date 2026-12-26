@@ -1,0 +1,162 @@
+{{!-- What every table shows for an override after its tokens: source, change, actions --}}
+{{#*inline "override-cells"}}
+  <td class="source">
+    <span class="sf-tag"><i class="fas {{badgeIcon}}" inert></i>{{badgeLabel}}</span>
+    {{#if stealthPositionBypassLabel}}
+      {{#unless hideBypass}}
+        <span class="sf-tag" data-tooltip="{{stealthPositionBypassTooltip}}"><i class="{{stealthPositionBypassIcon}}" inert></i>{{stealthPositionBypassLabel}}</span>
+      {{/unless}}
+    {{/if}}
+  </td>
+  <td class="status">
+    <div class="status-icons" role="group" aria-label="State change">
+      {{#unless (eq prevVisibility.key statusVisibility.key)}}
+        <div class="pv-change">
+          {{{stateChip prevVisibility}}}
+          <i class="fas fa-arrow-right pv-arrow" inert></i>
+          {{{stateChip statusVisibility}}}
+        </div>
+      {{/unless}}
+      {{#unless (eq prevCover.key statusCover.key)}}
+        <div class="pv-change">
+          {{{stateChip prevCover}}}
+          <i class="fas fa-arrow-right pv-arrow" inert></i>
+          {{{stateChip statusCover}}}
+        </div>
+      {{/unless}}
+    </div>
+    <span class="status-description sf-state" data-tooltip="{{reason}}"><i class="fas fa-info-circle" inert></i><span></span></span>
+  </td>
+  <td class="actions">
+    <button type="button" class="sf-btn is-quiet is-icon btn-clear" data-override-id="{{id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.ACCEPT_THIS_CHANGE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.ACCEPT_THIS_CHANGE'}}">
+      <i class="fas fa-check" inert></i>
+    </button>
+    <button type="button" class="sf-btn is-quiet is-icon btn-keep" data-override-id="{{id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.REJECT_THIS_CHANGE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.REJECT_THIS_CHANGE'}}">
+      <i class="fas fa-times" inert></i>
+    </button>
+  </td>
+{{/inline}}
+
+<div class="override-validation-modern" data-ui="override-v2">
+  <p class="pv-override-intro">
+    <span>
+      {{#if isTurnChange}}
+        Turn changed. Review <strong>{{overrideCount}}</strong> proposed AVS change{{#unless (eq overrideCount 1)}}s{{/unless}} for combat tokens.
+      {{else}}
+        Review <strong>{{overrideCount}}</strong> proposed AVS change{{#unless (eq overrideCount 1)}}s{{/unless}}.
+      {{/if}}
+    </span>
+    {{#unless isTurnChange}}
+      {{#if targetHeader.stealthPositionBypassLabel}}
+        <span class="sf-tag" data-tooltip="{{targetHeader.stealthPositionBypassTooltip}}"><i class="{{targetHeader.stealthPositionBypassIcon}}" inert></i>{{targetHeader.stealthPositionBypassLabel}}</span>
+      {{/if}}
+    {{/unless}}
+    <i class="fas fa-info-circle" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.AVS_CHANGE_INFO_TOOLTIP'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.AVS_CHANGE_INFO_TOOLTIP'}}"></i>
+  </p>
+
+  <div class="pv-override-tables">
+  {{#if isTurnChange}}
+    {{#if unifiedOverrides.length}}
+    <section class="unified-table">
+      <header class="pv-section-header">
+        <h4 class="pv-section-title sf-label">Override Relationships</h4>
+      </header>
+      <table class="pv-results-table">
+        <thead>
+          <tr class="sf-row-head">
+            <th data-tooltip="The token doing the observing">Observer</th>
+            <th data-tooltip="The token being observed">Target</th>
+            <th>{{localize "SF2E_VISIONER.UI.SOURCE"}}</th>
+            <th>{{localize "SF2E_VISIONER.UI.STATUS"}}</th>
+            <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each unifiedOverrides}}
+            <tr class="sf-row token-row" data-override-id="{{id}}" data-token-id="{{targetId}}">
+              <td>
+                <div class="token-info" data-token-id="{{observerId}}">
+                  <img src="{{observerImg}}" alt="" />
+                  <span class="pv-name">{{observerName}}</span>
+                </div>
+              </td>
+              <td>
+                <div class="token-info" data-token-id="{{targetId}}">
+                  <img src="{{targetImg}}" alt="" />
+                  <span class="pv-name">{{targetName}}</span>
+                </div>
+              </td>
+              {{> override-cells}}
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+    {{/if}}
+  {{else}}
+    {{#if observerOrientedOverrides.length}}
+    <section class="observer-table">
+      <header class="pv-section-header">
+        <h4 class="pv-section-title sf-label">{{localize "SF2E_VISIONER.UI.CHANGES_AS_OBSERVER"}}</h4>
+        <button type="button" class="sf-btn is-small btn-clear-observer" data-tooltip="{{localize 'SF2E_VISIONER.UI.ACCEPT_ALL_CHANGES_IN_TABLE'}}"><i class="fas fa-check" inert></i> Accept</button>
+      </header>
+      <table class="pv-results-table">
+        <thead>
+          <tr class="sf-row-head">
+            <th></th>
+            <th>{{localize "SF2E_VISIONER.UI.TARGET_HEADER"}}</th>
+            <th>{{localize "SF2E_VISIONER.UI.SOURCE"}}</th>
+            <th>{{localize "SF2E_VISIONER.UI.STATUS"}}</th>
+            <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each observerOrientedOverrides}}
+            <tr class="sf-row token-row" data-override-id="{{id}}" data-token-id="{{targetId}}">
+              <td class="target-img" data-token-id="{{targetId}}"><img src="{{targetImg}}" alt="" /></td>
+              <td class="pv-name">{{targetName}}</td>
+              {{> override-cells}}
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+    {{/if}}
+
+    {{#if targetOrientedOverrides.length}}
+    <section class="target-table">
+      <header class="pv-section-header">
+        <h4 class="pv-section-title sf-label">{{localize "SF2E_VISIONER.UI.CHANGES_AS_TARGET"}}</h4>
+        <button type="button" class="sf-btn is-small btn-clear-target" data-tooltip="{{localize 'SF2E_VISIONER.UI.ACCEPT_ALL_CHANGES_IN_TABLE'}}"><i class="fas fa-check" inert></i> Accept</button>
+      </header>
+      <table class="pv-results-table">
+        <thead>
+          <tr class="sf-row-head">
+            <th></th>
+            <th>{{localize "SF2E_VISIONER.UI.OBSERVER_HEADER"}}</th>
+            <th>{{localize "SF2E_VISIONER.UI.SOURCE"}}</th>
+            <th>{{localize "SF2E_VISIONER.UI.STATUS"}}</th>
+            <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each targetOrientedOverrides}}
+            <tr class="sf-row token-row" data-override-id="{{id}}" data-token-id="{{observerId}}">
+              <td class="observer-img" data-token-id="{{observerId}}"><img src="{{observerImg}}" alt="" /></td>
+              <td class="pv-name">{{observerName}}</td>
+              {{> override-cells hideBypass=../targetHeader.stealthPositionBypassLabel}}
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+    {{/if}}
+  {{/if}}
+  </div>
+
+  <footer class="sf-foot">
+    <span class="pv-footer-note">{{localize "SF2E_VISIONER.UI.BULK_ACTION_INFO"}}</span>
+    <button type="button" class="sf-btn btn-keep-all" data-tooltip="{{localize 'SF2E_VISIONER.UI.REJECT_ALL_CHANGES'}}">Reject All</button>
+    <button type="button" class="sf-btn is-primary btn-clear-all" data-tooltip="{{localize 'SF2E_VISIONER.UI.ACCEPT_ALL_CHANGES'}}">Accept All</button>
+  </footer>
+</div>

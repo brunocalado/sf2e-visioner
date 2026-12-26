@@ -1,0 +1,28 @@
+# Development files that stay on this machine
+plans/
+mockups/
+artifacts/
+.claude/
+CLAUDE.md
+.claudeignore
+.vscode/
+tests/
+coverage/
+.husky/
+.prettierignore
+.prettierrc.json
+eslint.config.mjs
+docs/pending.md
+pf2e/
+.bmad-core
+web-bundles/
+.playwright-cli/
+.playwright-mcp/
+.serena/
+output/
+
+node_modules/
+
+# Compendium packs are built from packs/_source by `npm run pack`
+packs/*
+!packs/_source/

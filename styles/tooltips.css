@@ -1,0 +1,22 @@
+/*!
+ * SF2e Visioner
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/*
+ * The list of a token's senses in the Seek results: only where things sit.
+ * The surface is .pv-float in base.css.
+ */
+
+.senses-tooltip-content.sf2e-visioner {
+  /* A wide panel, but never wider than the page */
+  width: clamp(420px, 60vw, 640px);
+  max-width: 640px;
+  padding: 12px 14px;
+  font-size: 12px;
+
+  h4 { margin: 0 0 8px; font-size: 13px; }
+}

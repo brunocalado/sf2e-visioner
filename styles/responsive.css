@@ -1,0 +1,21 @@
+/*!
+ * SF2e Visioner
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/*
+ * Reduced motion inside Visioner's own surfaces. The !important reaches every transition and
+ * animation, inline ones included.
+ */
+
+.sf2e-visioner {
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+} /* End .sf2e-visioner scope */

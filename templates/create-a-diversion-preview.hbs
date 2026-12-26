@@ -1,0 +1,137 @@
+{{!--
+  ApplicationV2 template for Create a Diversion Results Preview Dialog
+--}}
+
+<div class="create-a-diversion-preview-content pv-preview">
+  {{!-- Diverting token --}}
+  <div class="pv-actor">
+    <img class="pv-actor-image" src="{{divertingToken.image}}" alt="{{divertingToken.name}}" data-tooltip="{{divertingToken.name}}" />
+    <div class="pv-actor-text">
+      <h3 class="pv-actor-name">{{divertingToken.name}}</h3>
+      <p class="pv-actor-note">Create a Diversion action results</p>
+      <p class="pv-actor-note">{{#if inCombat}}{{localize "SF2E_VISIONER.CREATE_A_DIVERSION_AUTOMATION.DURATION_NOTE"}}{{else}}{{localize "SF2E_VISIONER.CREATE_A_DIVERSION_AUTOMATION.DURATION_NOTE_NO_COMBAT"}}{{/if}}</p>
+    </div>
+  </div>
+
+  {{!-- Filters --}}
+  <div class="pv-filters">
+    {{#if showEncounterFilter}}
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if encounterOnly}}checked{{/if}} data-action="toggleEncounterFilter" data-tooltip="{{localize 'SF2E_VISIONER.UI.ENCOUNTER_FILTER_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.ENCOUNTER_FILTER_TEXT"}}</span>
+    </label>
+    {{/if}}
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if hideFoundryHidden}}checked{{/if}} data-action="toggleHideFoundryHidden" data-tooltip="{{localize 'SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN"}}</span>
+    </label>
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if ignoreAllies}}checked{{/if}} data-action="toggleIgnoreAllies" data-tooltip="{{localize 'SF2E_VISIONER.UI.IGNORE_ALLIES_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.IGNORE_ALLIES"}}</span>
+    </label>
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if showOnlyChanges}}checked{{/if}} data-action="toggleShowOnlyChanges" data-tooltip="{{localize 'SF2E_VISIONER.UI.SHOW_ONLY_CHANGES_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.SHOW_ONLY_CHANGES"}}</span>
+    </label>
+    <label class="sf-check-row">
+      <input type="checkbox" class="sf-check" {{#if filterByDetection}}checked{{/if}} data-action="toggleFilterByDetection" data-tooltip="{{localize 'SF2E_VISIONER.UI.FILTER_BY_DETECTION_TOOLTIP'}}" />
+      <span>{{localize "SF2E_VISIONER.UI.FILTER_BY_DETECTION_LABEL"}}</span>
+    </label>
+  </div>
+
+  {{#if bulkOverrideStates}}
+  <div class="pv-bulk">
+    {{> "sf2e-visioner.bulk-override"}}
+  </div>
+  {{/if}}
+
+  {{!-- Results Table --}}
+  <div class="pv-results">
+    <table class="pv-results-table create-a-diversion-results-table">
+      <thead>
+        <tr class="sf-row-head">
+          <th>{{localize "SF2E_VISIONER.UI.TOKEN"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.NAME"}}</th>
+          <th>{{localize "SF2E_VISIONER.CREATE_A_DIVERSION_AUTOMATION.ROLL_VS_DC"}}</th>
+          <th>{{localize "SF2E_VISIONER.CREATE_A_DIVERSION_AUTOMATION.OUTCOME"}}</th>
+          <th>{{localize "SF2E_VISIONER.CREATE_A_DIVERSION_AUTOMATION.VISIBILITY_CHANGE"}}</th>
+          <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each outcomes as |outcome|}}
+          <tr class="sf-row" data-token-id="{{outcome.observer.id}}">
+            <td class="token-image">
+              <span class="token-img-wrapper">
+                <img src="{{outcome.tokenImage}}" alt="" data-tooltip="{{outcome.observer.name}}" />
+                {{#if outcome.observer.document.hidden}}
+                  <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
+                {{/if}}
+              </span>
+            </td>
+            <td class="pv-name">
+              <strong data-tooltip="{{outcome.observer.name}}">{{outcome.observer.name}}</strong>
+            </td>
+            <td class="pv-roll">
+              <div class="pv-roll-line">
+                <span class="roll-total">{{outcome.rollTotal}}</span>
+                <span class="pv-vs">{{localize "SF2E_VISIONER.UI.VS_DC"}}</span>
+                <span class="pv-dc">{{outcome.dc}}</span>
+              </div>
+              <div class="pv-sub">({{../marginText outcome}})</div>
+            </td>
+            <td class="outcome {{outcome.outcomeClass}}">
+              {{{outcomeChip outcome.outcomeClass outcome.outcomeLabel}}}
+            </td>
+            <td class="pv-change">
+              {{{visibilityIcon outcome.currentVisibility}}}
+              <i class="fas fa-arrow-right pv-arrow" inert></i>
+              <div class="override-icons pv-state-picker" data-token-id="{{outcome.observer.id}}">
+                {{#each outcome.availableStates}}
+                  <button type="button"
+                          class="state-icon sf-btn is-quiet is-icon pv-state-option {{#if selected}}selected{{/if}} {{#if calculatedOutcome}}calculated-outcome{{/if}} {{cssClass}}"
+                          data-state="{{key}}"
+                          data-token-id="{{../outcome.observer.id}}"
+                          data-tooltip="{{label}}" aria-label="{{label}}">
+                    <i class="{{icon}}" inert></i>
+                  </button>
+                {{/each}}
+                <input type="hidden" name="override.{{outcome.observer.id}}" value="{{outcome.overrideState}}" />
+              </div>
+            </td>
+            <td class="actions">
+              {{#if outcome.hasActionableChange}}
+                <button type="button" class="row-timer-toggle sf-btn is-quiet is-icon" data-token-id="{{outcome.observer.id}}" data-tooltip="{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW'}}" aria-label="{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW'}}">
+                  <i class="fas fa-clock" inert></i>
+                </button>
+                <button type="button" class="row-action-btn apply-change sf-btn is-quiet is-icon" data-action="applyChange" data-token-id="{{outcome.observer.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_VISIBILITY_CHANGE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.APPLY_VISIBILITY_CHANGE'}}">
+                  <i class="fas fa-check" inert></i>
+                </button>
+                <button type="button" class="row-action-btn revert-change sf-btn is-quiet is-icon" data-action="revertChange" data-token-id="{{outcome.observer.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.REVERT_TO_ORIGINAL'}}" aria-label="{{localize 'SF2E_VISIONER.UI.REVERT_TO_ORIGINAL'}}">
+                  <i class="fas fa-undo" inert></i>
+                </button>
+              {{else}}
+                <span class="no-action">{{localize "SF2E_VISIONER.UI.NO_CHANGE_LABEL"}}</span>
+              {{/if}}
+            </td>
+          </tr>
+        {{else}}
+          <tr><td class="sf-empty">{{#if viewportEmptied}}{{localize "SF2E_VISIONER.UI.NO_PREVIEW_ROWS_VIEWPORT"}}{{else}}{{localize "SF2E_VISIONER.UI.NO_PREVIEW_ROWS"}}{{/if}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  {{!-- Bulk Actions --}}
+  <footer class="sf-foot">
+    <span class="pv-footer-note">
+      <span class="create-a-diversion-preview-dialog-changes-count">{{changesCount}}</span> of <span class="create-a-diversion-preview-dialog-total-count">{{totalCount}}</span> observers will have visibility changes.
+    </span>
+    <button type="button" class="bulk-action-btn apply-all sf-btn is-primary" data-action="applyAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_ALL_CHANGES'}}">
+      <i class="fas fa-check-circle" inert></i> {{localize "SF2E_VISIONER.UI.APPLY_ALL"}}
+    </button>
+    <button type="button" class="bulk-action-btn revert-all sf-btn" data-action="revertAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.REVERT_ALL_CHANGES'}}" disabled>
+      <i class="fas fa-undo" inert></i> {{localize "SF2E_VISIONER.UI.REVERT_ALL"}}
+    </button>
+  </footer>
+</div>

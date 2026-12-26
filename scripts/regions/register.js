@@ -1,0 +1,57 @@
+/*!
+ * SF2e Visioner
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/**
+ * Register region behaviors using multiple approaches to ensure it works
+ */
+
+import { ConcealmentRegionBehavior } from './ConcealmentRegionBehavior.js';
+import { CoverRegionBehavior } from './CoverRegionBehavior.js';
+import { SenseSuppressionRegionBehavior } from './SenseSuppressionRegionBehavior.js';
+import { VisibilityRegionBehavior } from './VisibilityRegionBehavior.js';
+import { DaylightOpeningRegionBehavior } from './DaylightOpeningRegionBehavior.js';
+
+import { MODULE_ID } from '../constants.js';
+
+const visibilityBehaviorKey = `${MODULE_ID}.Sf2eVisionerVisibility`;
+const concealmentBehaviorKey = `${MODULE_ID}.Sf2eVisionerConcealment`;
+const coverBehaviorKey = `${MODULE_ID}.Sf2eVisionerCover`;
+const senseSuppressionBehaviorKey = `${MODULE_ID}.Sf2eVisionerSenseSuppression`;
+const daylightOpeningBehaviorKey = `${MODULE_ID}.Sf2eVisionerDaylightOpening`;
+
+function registerBehavior() {
+  if (typeof CONFIG !== 'undefined' && CONFIG.RegionBehavior) {
+    CONFIG.RegionBehavior.dataModels[visibilityBehaviorKey] = VisibilityRegionBehavior;
+    CONFIG.RegionBehavior.typeLabels[visibilityBehaviorKey] = 'SF2E_VISIONER.REGION_BEHAVIOR.TYPES.VISIBILITY.label';
+    CONFIG.RegionBehavior.typeIcons[visibilityBehaviorKey] = 'fa-solid fa-eye';
+
+    CONFIG.RegionBehavior.dataModels[concealmentBehaviorKey] = ConcealmentRegionBehavior;
+    CONFIG.RegionBehavior.typeLabels[concealmentBehaviorKey] = 'SF2E_VISIONER.REGION_BEHAVIOR.TYPES.CONCEALMENT.label';
+    CONFIG.RegionBehavior.typeIcons[concealmentBehaviorKey] = 'fa-solid fa-cloud';
+
+    CONFIG.RegionBehavior.dataModels[coverBehaviorKey] = CoverRegionBehavior;
+    CONFIG.RegionBehavior.typeLabels[coverBehaviorKey] = 'SF2E_VISIONER.REGION_BEHAVIOR.TYPES.COVER.label';
+    CONFIG.RegionBehavior.typeIcons[coverBehaviorKey] = 'fa-solid fa-shield-halved';
+
+    CONFIG.RegionBehavior.dataModels[senseSuppressionBehaviorKey] = SenseSuppressionRegionBehavior;
+    CONFIG.RegionBehavior.typeLabels[senseSuppressionBehaviorKey] = 'SF2E_VISIONER.REGION_BEHAVIOR.TYPES.SENSE_SUPPRESSION.label';
+    CONFIG.RegionBehavior.typeIcons[senseSuppressionBehaviorKey] = 'fa-solid fa-ban';
+
+    CONFIG.RegionBehavior.dataModels[daylightOpeningBehaviorKey] = DaylightOpeningRegionBehavior;
+    CONFIG.RegionBehavior.typeLabels[daylightOpeningBehaviorKey] = 'SF2E_VISIONER.REGION_BEHAVIOR.TYPES.DAYLIGHT_OPENING.label';
+    CONFIG.RegionBehavior.typeIcons[daylightOpeningBehaviorKey] = 'fa-solid fa-sun';
+  }
+}
+
+// Region data models must exist before Scene documents prepare their behaviors.
+if (typeof Hooks !== 'undefined' && Hooks.once) {
+  Hooks.once('init', () => registerBehavior());
+} else {
+  // Fallback for environments where Hooks isn't available yet
+  registerBehavior();
+}

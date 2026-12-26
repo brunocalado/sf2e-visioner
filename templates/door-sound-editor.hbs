@@ -1,0 +1,40 @@
+<form class="pv-sound-editor-form" onsubmit="return false;">
+  <header class="pv-sound-editor-header">
+    <div><h2>Sound follows movement</h2><p class="sf-hint">Place clips along the swing. Preview without moving the door.</p></div>
+    <label class="sf-check-row"><input type="checkbox" class="sf-check" name="enabled" {{checked enabled}}> <span>Timeline</span></label>
+  </header>
+  <section class="pv-sound-preview">
+    <div class="pv-sound-preview-heading">
+      <div><span class="sf-label">Local preview</span> <span data-preview-status>Opening</span></div>
+      <output data-preview-angle>0°</output>
+      <button type="button" class="sf-btn is-quiet is-icon" data-action="stopPreview" data-tooltip="Stop preview" aria-label="Stop preview"><i class="fas fa-stop" inert></i></button>
+    </div>
+    <div class="pv-sound-angle-track" data-angle-track aria-label="Opening audio ranges">
+      {{#each opening}}<button type="button" data-action="seekAngle" data-angle-value="{{from}}" style="--segment-left:{{left}}%;--segment-width:{{width}}%;--clip-color:{{color}}" title="{{from}}–{{to}}° · {{clipLabel}}">{{number}}</button>{{/each}}
+      <span class="pv-sound-playhead" data-playhead></span>
+    </div>
+    <input type="range" data-angle min="0" max="90" step="1" value="0" aria-label="Preview door angle">
+    <div class="pv-sound-ruler"><span>0° Closed</span><span>45°</span><span>Open 90°</span></div>
+  </section>
+  <main class="pv-sound-editor-body">
+    <div class="pv-sound-section-heading"><h3 class="sf-label"><i class="fas fa-arrow-right" inert></i> Opening <span class="pv-sound-span">0 → 90°</span></h3><button type="button" class="sf-btn is-small" data-action="addOpening"><i class="fas fa-plus" inert></i> Range</button></div>
+    <div class="pv-sound-clip-list">
+    {{#each opening}}{{> "modules/sf2e-visioner/templates/door-sound-range.hbs" direction="opening" index=@index}}{{/each}}
+    </div>
+    <div class="pv-sound-toggle">
+      <label class="sf-check-row"><input type="checkbox" class="sf-check" name="separateClosing" {{checked separateClosing}}> <span>Separate closing audio</span></label>
+      <p class="sf-hint">Otherwise reuse opening clips</p>
+    </div>
+    <section data-closing>
+      <div class="pv-sound-section-heading"><h3 class="sf-label"><i class="fas fa-arrow-left" inert></i> Closing <span class="pv-sound-span">90 → 0°</span></h3><button type="button" class="sf-btn is-small" data-action="addClosing"><i class="fas fa-plus" inert></i> Range</button></div>
+      <div class="pv-sound-clip-list">
+      {{#each closing}}{{> "modules/sf2e-visioner/templates/door-sound-range.hbs" direction="closing" index=@index}}{{/each}}
+      </div>
+    </section>
+    <div class="sf-callout"><i class="fa-solid fa-circle-info" inert></i><span>Gaps stay silent. Loops sustain while scrolling; stopping fades out. Enable Slow Door Sounds on this door for live playback.</span></div>
+  </main>
+  <footer class="sf-foot">
+    <span class="pv-footer-note"><i class="fas fa-headphones" inert></i> Preview is heard only by you</span>
+    <button type="button" class="sf-btn is-primary" data-action="save"><i class="fas fa-check" inert></i> Save timeline</button>
+  </footer>
+</form>

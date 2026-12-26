@@ -1,0 +1,29 @@
+<div>
+  <div class="pv-dialog-body" tabindex="0">
+    <p>{{localize "SF2E_VISIONER.WALL_SIMPLIFY.DESCRIPTION"}}</p>
+    <div class="pv-option">
+      <label class="sf-field">
+        <span class="sf-label">{{localize "SF2E_VISIONER.WALL_SIMPLIFY.TOLERANCE"}}</span>
+        <input type="number" class="sf-input" name="tolerance" min="0" step="1" value="{{tolerance}}" />
+      </label>
+      <p class="sf-hint">{{localize "SF2E_VISIONER.WALL_SIMPLIFY.TOLERANCE_HINT"}}</p>
+    </div>
+    <p class="pv-simplify-preview" data-role="preview">
+      {{localize "SF2E_VISIONER.WALL_SIMPLIFY.PREVIEW" before=before after=after removed=removed}}
+    </p>
+    <p class="sf-hint">{{localize "SF2E_VISIONER.WALL_SIMPLIFY.SKIPPED"}}</p>
+    {{#if hasBackup}}
+    <div class="sf-callout">
+      <i class="fas fa-clock-rotate-left" inert></i>
+      <span>{{localize "SF2E_VISIONER.WALL_SIMPLIFY.BACKUP_AVAILABLE" count=backupCount}}</span>
+    </div>
+    {{/if}}
+  </div>
+  <footer class="sf-foot">
+    <button type="button" class="sf-btn" data-action="no">{{localize "SF2E_VISIONER.WALL_SIMPLIFY.CANCEL"}}</button>
+    {{#if hasBackup}}
+    <button type="button" class="sf-btn" data-action="undo"><i class="fas fa-undo" inert></i> {{localize "SF2E_VISIONER.WALL_SIMPLIFY.UNDO"}}</button>
+    {{/if}}
+    <button type="button" class="sf-btn is-primary" data-action="apply" {{#unless canApply}}disabled{{/unless}}>{{localize "SF2E_VISIONER.WALL_SIMPLIFY.APPLY"}}</button>
+  </footer>
+</div>
