@@ -1,0 +1,99 @@
+name: Release
+
+# Every push to main builds the package and checks it. It is published only when module.json
+# carries a version that has no GitHub release yet and CHANGELOG.md has a section for that version:
+# renaming "# Unreleased" to "# <version>" is what releases. While the changes are still under
+# "# Unreleased", a push publishes nothing.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency: release
+
+env:
+  REPO_URL: https://github.com/${{ github.repository }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check for a version to publish
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(jq -r .version module.json)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          awk -v v="$VERSION" '{ sub(/\r$/, "") } $0 == "# " v { f = 1; next } /^# / && f { exit } f' CHANGELOG.md > notes.md
+          PUBLISH=false
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::notice::Release $VERSION already exists; nothing to publish."
+          elif [ -n "$(tr -d '[:space:]' < notes.md)" ]; then
+            PUBLISH=true
+          elif grep -qE '^# Unreleased\s*$' CHANGELOG.md; then
+            echo "::notice::The changes are still under \"# Unreleased\"; nothing to publish. Rename it to \"# $VERSION\" to release."
+          else
+            echo "::error::CHANGELOG.md has no \"# $VERSION\" section, or it is empty."
+            exit 1
+          fi
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+
+      # Only modules with compendiums have a package.json and packs/_source. The install scripts
+      # are skipped because building the packs needs none of them.
+      - name: Build compendium packs
+        run: |
+          if [ "$(jq '.packs // [] | length' module.json)" -gt 0 ]; then
+            npm ci --ignore-scripts --no-audit --no-fund
+            npm run pack
+          fi
+
+      - name: Build module.json and module.zip
+        run: |
+          jq --arg url "$REPO_URL" \
+             --arg manifest "$REPO_URL/releases/latest/download/module.json" \
+             --arg download "$REPO_URL/releases/download/$VERSION/module.zip" \
+             '.url = $url | .manifest = $manifest | .download = $download' module.json > module.json.tmp
+          mv module.json.tmp module.json
+          # Files go at the zip root, with no wrapper folder: hosts with their own extractor don't
+          # search subfolders for module.json the way Foundry's installer does.
+          # The list serves all the modules, so what this one doesn't have is left out.
+          FILES=()
+          for path in module.json LICENSE ORC-NOTICE.md docs/ASSETS.md \
+                      scripts styles templates lang packs assets fonts models sounds; do
+            if [ -e "$path" ]; then FILES+=("$path"); fi
+          done
+          zip -qr module.zip "${FILES[@]}" -x 'packs/_source/*'
+
+      # Foundry refuses or half-loads a module whose manifest names a file that isn't there.
+      - name: Check that the package has every file the manifest names
+        run: |
+          unzip -Z1 module.zip > contents.txt
+          jq -r '((.esmodules // []) + (.scripts // []))[],
+                 ((.styles // [])[] | if type == "object" then .src else . end),
+                 ((.languages // [])[].path),
+                 ((.packs // [])[].path + "/CURRENT")' module.json > needed.txt
+          MISSING=$(grep -vxFf contents.txt needed.txt || true)
+          if [ -n "$MISSING" ]; then
+            echo "::error::Missing from module.zip:" $MISSING
+            exit 1
+          fi
+
+      # RELEASE_TOKEN is a token of the maintainer: with the default one, the release would appear
+      # as made by github-actions[bot].
+      - name: Create GitHub release
+        if: steps.check.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The RELEASE_TOKEN secret is missing. Add it under Settings > Secrets and variables > Actions, then re-run this job."
+            exit 1
+          fi
+          gh release create "$VERSION" module.json module.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$VERSION" --notes-file notes.md
