@@ -63,7 +63,8 @@ jobs:
           # search subfolders for module.json the way Foundry's installer does.
           # The list serves all the modules, so what this one doesn't have is left out.
           FILES=()
-          for path in module.json LICENSE ORC-NOTICE.md docs/ASSETS.md \
+          # README.md goes along because it holds the ORC, Paizo and fork notices.
+          for path in module.json README.md LICENSE LICENSE-* ORC-NOTICE.md docs/ASSETS.md \
                       scripts styles templates lang packs assets fonts models sounds; do
             if [ -e "$path" ]; then FILES+=("$path"); fi
           done
