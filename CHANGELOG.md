@@ -1,4 +1,4 @@
-# Unreleased
+# 0.0.1
 
 - [Fixed] While a creature's turn marker was still loading or being drawn again, refreshing its token logged an error and left the token half drawn.
 - [Fixed] With SF2e Starship Battle, starships and hazards in the sensor dock no longer get or give automatic cover, which came from the walls of the deck and from the ships beside them.
