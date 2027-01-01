@@ -1,6 +1,6 @@
-# Unreleased
+# 0.0.2
 
-- [Breaking][Changed] The module is now SF2e Sightlines, with the id sf2e-sightlines. Install it as a new module and uninstall SF2e Visioner: visibility, cover, settings and regions stored by the old one are not read.
+- [Breaking][Changed] The module is now SF2e Sightlines, with the id sf2e-sightlines. Install it as a new module and uninstall SF2e Visioner: visibility, cover, settings and regions stored by the old one are not read. Updating SF2e Visioner does not work: Foundry reports that the id differs.
 - [Breaking][Changed] The SF2eVisionerEffect rule element is now SF2eSightlinesEffect, and the API global is game.sf2eSightlines. Effects and macros that use the old names need the new ones.
 
 # 0.0.1
