@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,10 +39,10 @@ export async function takeCoverHandler({ actorTokenId, messageId = null } = {}, 
     if (!actorToken?.actor || !ownsToken(user, actorToken)) return;
     if (messageId && !ownMessage(user, messageId)) return;
 
-    const { openVisionerTakeCoverPreview } = await import(
+    const { openSightlinesTakeCoverPreview } = await import(
       '../chat/services/preview/take-cover-preview.js'
     );
-    await openVisionerTakeCoverPreview(actorToken, {
+    await openSightlinesTakeCoverPreview(actorToken, {
       source: 'player-request',
       messageId,
       requestedByUserId: user.id,
@@ -132,7 +132,7 @@ export async function pointOutHandler({ pointerTokenId, targetTokenId, messageId
     // Update GM panel actions if already rendered
     try {
       const panel = document.querySelector(
-        `.sf2e-visioner-automation-panel[data-message-id="${msg.id}"]`,
+        `.sf2e-sightlines-automation-panel[data-message-id="${msg.id}"]`,
       );
       if (panel) {
         const actions = panel.querySelector('.automation-actions');
@@ -140,15 +140,15 @@ export async function pointOutHandler({ pointerTokenId, targetTokenId, messageId
           if (hasTargets) {
             actions.innerHTML = `
               <button type="button" 
-                      class="visioner-btn visioner-btn-point-out" 
+                      class="sightlines-btn sightlines-btn-point-out" 
                       data-action="open-point-out-results"
-                      data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.PREVIEW_POINT_OUT_CHANGES')}">
+                      data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.PREVIEW_POINT_OUT_CHANGES')}">
                 <i class="fas fa-hand-point-right"></i> Open Point Out Results
               </button>
               <button type="button"
-                      class="visioner-btn visioner-btn-point-out apply-now"
+                      class="sightlines-btn sightlines-btn-point-out apply-now"
                       data-action="apply-now-point-out"
-                      data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.APPLY_WITHOUT_DIALOG')}">
+                      data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_WITHOUT_DIALOG')}">
                 <i class="fas fa-check-double"></i> Apply Changes
               </button>
             `;
@@ -259,19 +259,19 @@ export async function seekTemplateHandler({
     // If the automation panel is already injected for this message on the GM, swap its action to "Open Seek Results"
     try {
       const panel = document.querySelector(
-        `.sf2e-visioner-automation-panel[data-message-id="${msg.id}"]`,
+        `.sf2e-sightlines-automation-panel[data-message-id="${msg.id}"]`,
       );
       if (panel) {
         const actions = panel.querySelector('.automation-actions');
         if (actions) {
           if (hasTargets) {
-            const label = game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.OPEN_RESULTS');
+            const label = game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.OPEN_RESULTS');
             const tooltip = game.i18n.localize(
-              'SF2E_VISIONER.SEEK_AUTOMATION.OPEN_RESULTS_TOOLTIP',
+              'SF2E_SIGHTLINES.SEEK_AUTOMATION.OPEN_RESULTS_TOOLTIP',
             );
             actions.innerHTML = `
               <button type="button" 
-                      class="visioner-btn visioner-btn-seek" 
+                      class="sightlines-btn sightlines-btn-seek" 
                       data-action="open-seek-results"
                       data-tooltip="${tooltip}">
                 <i class="fas fa-search"></i> ${label}
@@ -427,7 +427,7 @@ export function schedulePeekRevealRefresh(userId, payload) {
     }
     if (hookFn) {
       try {
-        globalThis.Hooks?.off?.('sf2eVisionerAvsBatchComplete', hookFn);
+        globalThis.Hooks?.off?.('sf2eSightlinesAvsBatchComplete', hookFn);
       } catch (_) {}
     }
     clearPending();
@@ -444,7 +444,7 @@ export function schedulePeekRevealRefresh(userId, payload) {
     }
     if (hookFn) {
       try {
-        globalThis.Hooks?.off?.('sf2eVisionerAvsBatchComplete', hookFn);
+        globalThis.Hooks?.off?.('sf2eSightlinesAvsBatchComplete', hookFn);
       } catch (_) {}
     }
   };
@@ -456,7 +456,7 @@ export function schedulePeekRevealRefresh(userId, payload) {
           return;
         send();
       };
-      globalThis.Hooks.once('sf2eVisionerAvsBatchComplete', hookFn);
+      globalThis.Hooks.once('sf2eSightlinesAvsBatchComplete', hookFn);
     }
   } catch (_) {}
   if (typeof setTimeout === 'function') fallbackTimer = setTimeout(send, 75);
@@ -536,19 +536,19 @@ export async function doorPeekApprovalHandler(
 }
 
 export async function confirmDoorPeekApproval({ user, token, wallId }) {
-  const { VisionerConfirmDialog } = await import('../ui/dialogs/ConfirmDialog.js');
+  const { SightlinesConfirmDialog } = await import('../ui/dialogs/ConfirmDialog.js');
   const wall = globalThis.canvas?.walls?.get?.(wallId);
-  return VisionerConfirmDialog.confirm({
+  return SightlinesConfirmDialog.confirm({
     title:
-      globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.APPROVAL_TITLE') ?? 'Approve Door Peek',
+      globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.APPROVAL_TITLE') ?? 'Approve Door Peek',
     content: buildDoorPeekApprovalContent({
       userName: user.name,
       tokenName: token.name ?? token.document?.name ?? token.actor?.name ?? token.id,
       doorName: wall?.document?.name || wall?.name || wallId,
       wallId,
     }),
-    yes: globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.APPROVE') ?? 'Approve',
-    no: globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.DENY') ?? 'Deny',
+    yes: globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.APPROVE') ?? 'Approve',
+    no: globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.DENY') ?? 'Deny',
     variant: 'info',
     icon: 'fas fa-eye',
     onRender: (root) => bindDoorPeekApprovalPanLink(root),
@@ -557,7 +557,7 @@ export async function confirmDoorPeekApproval({ user, token, wallId }) {
 
 export function buildDoorPeekApprovalContent({ userName, tokenName, doorName, wallId } = {}) {
   const panLabel =
-    globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.PAN_TO_DOOR') ?? 'Pan to door';
+    globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.PAN_TO_DOOR') ?? 'Pan to door';
   const doorText = doorName || wallId;
   const wallIdText = String(wallId ?? '');
   return `

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ async function clearSystemCondition(actor, state) {
     else if (actor?.toggleCondition) await actor.toggleCondition(state, { active: false });
     else if (actor?.decreaseCondition) await actor.decreaseCondition(state);
   } catch {
-    /* PF2e condition cleanup is best effort after Visioner sync */
+    /* PF2e condition cleanup is best effort after Sightlines sync */
   }
 }
 

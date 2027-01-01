@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -13,8 +13,8 @@ import {
     shouldBypassAvsForGmVision,
 } from '../services/gm-vision-bypass.js';
 
-const ELEMENT_ID = 'sf2e-visioner-avs-gm-vision-warning';
-const STYLE_ID = 'sf2e-visioner-avs-gm-vision-warning-styles';
+const ELEMENT_ID = 'sf2e-sightlines-avs-gm-vision-warning';
+const STYLE_ID = 'sf2e-sightlines-avs-gm-vision-warning-styles';
 
 export { isGmVisionModeActive };
 
@@ -23,12 +23,12 @@ function suppressionEnabled() {
 }
 
 function warningState() {
-    globalThis.sf2eVisioner = globalThis.sf2eVisioner || {};
-    globalThis.sf2eVisioner._avsGmVisionWarning = globalThis.sf2eVisioner._avsGmVisionWarning || {
+    globalThis.sf2eSightlines = globalThis.sf2eSightlines || {};
+    globalThis.sf2eSightlines._avsGmVisionWarning = globalThis.sf2eSightlines._avsGmVisionWarning || {
         registered: false,
         dismissed: false,
     };
-    return globalThis.sf2eVisioner._avsGmVisionWarning;
+    return globalThis.sf2eSightlines._avsGmVisionWarning;
 }
 
 function normalizeSettingId(setting) {
@@ -127,7 +127,7 @@ function ensureElement() {
     close.className = 'close sf-btn is-quiet is-icon is-small';
     close.type = 'button';
     close.textContent = '×';
-    const closeLabel = game.i18n.localize('SF2E_VISIONER.AVS_GM_VISION_WARNING.CLOSE');
+    const closeLabel = game.i18n.localize('SF2E_SIGHTLINES.AVS_GM_VISION_WARNING.CLOSE');
     close.setAttribute('aria-label', closeLabel);
     close.setAttribute('title', closeLabel);
     close.addEventListener('click', () => {
@@ -140,11 +140,11 @@ function ensureElement() {
     const icon = document.createElement('i');
     icon.className = 'fa-solid fa-triangle-exclamation';
     icon.inert = true;
-    title.append(icon, game.i18n.localize('SF2E_VISIONER.AVS_GM_VISION_WARNING.TITLE'));
+    title.append(icon, game.i18n.localize('SF2E_SIGHTLINES.AVS_GM_VISION_WARNING.TITLE'));
 
     const body = document.createElement('div');
     body.className = 'body';
-    body.textContent = game.i18n.localize('SF2E_VISIONER.AVS_GM_VISION_WARNING.BODY');
+    body.textContent = game.i18n.localize('SF2E_SIGHTLINES.AVS_GM_VISION_WARNING.BODY');
 
     const options = document.createElement('div');
     options.className = 'options';
@@ -172,7 +172,7 @@ function ensureElement() {
     });
 
     const labelText = document.createElement('span');
-    labelText.textContent = game.i18n.localize('SF2E_VISIONER.AVS_GM_VISION_WARNING.DONT_SHOW_AGAIN');
+    labelText.textContent = game.i18n.localize('SF2E_SIGHTLINES.AVS_GM_VISION_WARNING.DONT_SHOW_AGAIN');
 
     dontShow.appendChild(checkbox);
     dontShow.appendChild(labelText);
@@ -193,8 +193,8 @@ export function updateAvsGmVisionWarning() {
     clearGmVisionBypassCache();
     if (shouldBypassAvsForGmVision()) {
         void import('../services/visual-effects.js')
-            .then(({ clearVisionerTokenVisibilityEffects }) =>
-                clearVisionerTokenVisibilityEffects(),
+            .then(({ clearSightlinesTokenVisibilityEffects }) =>
+                clearSightlinesTokenVisibilityEffects(),
             )
             .catch(() => { });
     }

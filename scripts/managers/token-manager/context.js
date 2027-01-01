@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Context builder for VisionerTokenManager template
+ * Context builder for SightlinesTokenManager template
  */
 
 import { extractPerceptionDC, extractStealthDC } from '../../chat/services/infra/shared-utils.js';
@@ -110,7 +110,7 @@ function getTimerBadgeData(observerId, targetId) {
     }
 
     const display = TimedOverrideManager.getRemainingTimeDisplay(timerData);
-    const tooltip = game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.ACTIVE_TIMER');
+    const tooltip = game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.ACTIVE_TIMER');
 
     return {
       hasActiveTimer: true,
@@ -155,7 +155,7 @@ export async function buildContext(app, options) {
   const context = BaseApp ? await BaseApp.prototype._prepareContext.call(app, options) : {};
 
   if (!app.observer) {
-    context.error = game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.NO_OBSERVER_SELECTED');
+    context.error = game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.NO_OBSERVER_SELECTED');
     return context;
   }
 
@@ -234,7 +234,7 @@ export async function buildContext(app, options) {
       return !isTokenDefeated(token);
     });
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to filter defeated tokens:', error);
+    console.warn('SF2e Sightlines | Failed to filter defeated tokens:', error);
     // Continue without filtering if import fails
   }
 
@@ -667,7 +667,7 @@ export async function buildContext(app, options) {
         const d = w.document;
         const idf = d?.getFlag?.(MODULE_ID, 'wallIdentifier');
         const doorType = Number(d?.door) || 0;
-        const fallback = `${game.i18n?.localize?.('SF2E_VISIONER.WALL.VISIBLE_TO_YOU') || isDoor ? 'Hidden Door' : 'Hidden Wall'} ${++autoIndex}`;
+        const fallback = `${game.i18n?.localize?.('SF2E_SIGHTLINES.WALL.VISIBLE_TO_YOU') || isDoor ? 'Hidden Door' : 'Hidden Wall'} ${++autoIndex}`;
         const currentState = wallMap?.[d.id] || 'hidden';
         const states = ['hidden', 'observed'].map((key) =>
           buildVisibilityStateContext(key, { selected: currentState === key }),
@@ -804,8 +804,8 @@ export async function buildContext(app, options) {
       const actorName = game.actors?.get(turnInfo.actorId)?.name || 'Unknown';
       const timingKey =
         turnInfo.timing === 'end'
-          ? 'SF2E_VISIONER.TIMED_OVERRIDE.END_OF_TURN'
-          : 'SF2E_VISIONER.TIMED_OVERRIDE.START_OF_TURN';
+          ? 'SF2E_SIGHTLINES.TIMED_OVERRIDE.END_OF_TURN'
+          : 'SF2E_SIGHTLINES.TIMED_OVERRIDE.START_OF_TURN';
       const timingLabel = game.i18n.localize(timingKey);
       turnTimingDisplay = `(${timingLabel} ${actorName})`;
     }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -135,7 +135,7 @@ function removeSystemHiddenIndicators(tokens, { forceTokenVisible = false } = {}
   }
 }
 
-export function clearVisionerTokenVisibilityEffects(
+export function clearSightlinesTokenVisibilityEffects(
   tokens = globalThis.canvas?.tokens?.placeables || [],
   { forceTokenVisible = true } = {},
 ) {
@@ -350,7 +350,7 @@ export async function updateSystemHiddenTokenHighlights(
     }
 
     if (shouldBypassAvsForGmVision()) {
-      clearVisionerTokenVisibilityEffects(tokens);
+      clearSightlinesTokenVisibilityEffects(tokens);
       return;
     }
 
@@ -455,13 +455,13 @@ export async function updateSystemHiddenTokenHighlights(
           });
         } catch (error) {
           console.warn(
-            `SF2e Visioner | Error creating system-hidden indicator for token ${token.document.id}:`,
+            `SF2e Sightlines | Error creating system-hidden indicator for token ${token.document.id}:`,
             error,
           );
         }
       }
     }
   } catch (error) {
-    console.warn(`SF2e Visioner | Error in updateSystemHiddenTokenHighlights:`, error);
+    console.warn(`SF2e Sightlines | Error in updateSystemHiddenTokenHighlights:`, error);
   }
 }

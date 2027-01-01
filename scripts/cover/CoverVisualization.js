@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -260,7 +260,7 @@ export class CoverVisualization {
         }
       } catch (error) {
         // Silently fail if mouse position detection fails
-        console.error('SF2e Visioner: Could not detect mouse position for token detection');
+        console.error('SF2e Sightlines: Could not detect mouse position for token detection');
       }
     }
 
@@ -279,7 +279,7 @@ export class CoverVisualization {
         }
       } catch (error) {
         // Silently fail if mouse position detection fails
-        console.error('SF2e Visioner: Could not validate mouse position for token detection');
+        console.error('SF2e Sightlines: Could not validate mouse position for token detection');
       }
     }
   }
@@ -396,7 +396,7 @@ export class CoverVisualization {
       }
     } catch (error) {
       // Silently fail if mouse position detection fails
-      console.error('SF2e Visioner: Could not validate hover state');
+      console.error('SF2e Sightlines: Could not validate hover state');
     }
   }
 
@@ -505,7 +505,7 @@ export class CoverVisualization {
       // If no controlled tokens, default to not visible for players
       return false;
     } catch (error) {
-      console.warn('SF2e Visioner: Error checking grid position visibility:', error);
+      console.warn('SF2e Sightlines: Error checking grid position visibility:', error);
       // More conservative - if we can't determine visibility, hide it
       return false;
     }
@@ -719,7 +719,7 @@ export class CoverVisualization {
       } catch (error) {
         // If visibility check fails, proceed with normal blocking logic
         console.warn(
-          'SF2e Visioner: Error checking token visibility for cover visualization:',
+          'SF2e Sightlines: Error checking token visibility for cover visualization:',
           error,
         );
       }

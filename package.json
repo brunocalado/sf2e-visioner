@@ -1,5 +1,5 @@
 {
-  "name": "sf2e-visioner",
+  "name": "sf2e-sightlines",
   "version": "0.0.1",
   "description": "Advanced per-token visibility and cover management for Starfinder 2e",
   "main": "scripts/main.js",

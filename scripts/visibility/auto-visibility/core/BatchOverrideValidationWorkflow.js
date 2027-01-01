@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,7 +48,7 @@ export class BatchOverrideValidationWorkflow {
       await this.#overrideValidationManager.processQueuedValidations();
       return { queued: true, tokenId };
     } catch (error) {
-      this.#warn('SF2e Visioner | Error processing override validation in batch:', error);
+      this.#warn('SF2e Sightlines | Error processing override validation in batch:', error);
       return { queued: false, tokenId, error };
     }
   }

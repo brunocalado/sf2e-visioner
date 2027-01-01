@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -807,7 +807,7 @@ export class BatchProcessor {
             hasOverride2 = true;
           }
         } catch (overrideError) {
-          console.warn('SF2e Visioner | Failed to check visibility overrides:', overrideError);
+          console.warn('SF2e Sightlines | Failed to check visibility overrides:', overrideError);
         }
         if (hasOverride1) {
           const replacement = applyVisibilityReplacement(

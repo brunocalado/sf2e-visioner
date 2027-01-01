@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -103,7 +103,7 @@ export async function applyNowSneak(actionData, button) {
       }
     }
   } catch (error) {
-    console.error('SF2e Visioner | Error in applyNowSneak:', error);
+    console.error('SF2e Sightlines | Error in applyNowSneak:', error);
   }
 
   if (appliedCount > 0) await cleanupSneakState(actionData);

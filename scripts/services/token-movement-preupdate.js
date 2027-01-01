@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -111,7 +111,7 @@ export function handlePreUpdateTokenMovement(
 
   // Freeze+settle contract: record the move so `_canDetect` becomes move-aware
   // (core drives live rendering); start the live soundwave loop. No per-frame
-  // visioner visibility recompute — the persisted state re-derives at move-end.
+  // sightlines visibility recompute — the persisted state re-derives at move-end.
   const movementRecorded = recordPendingMovement(tokenDoc, changes, getControlledTokens(), {
     userId,
     hookOptions: options,

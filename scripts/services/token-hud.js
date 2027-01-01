@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Token HUD integration for SF2e Visioner
+ * Token HUD integration for SF2e Sightlines
  * Based on the approach from pf2e-flatcheck-helper
  */
 
@@ -53,17 +53,17 @@ function renderSearchExplorationButton(app, html) {
 
   const column = getHudLeftColumn(html);
   if (!column) {
-    console.warn('SF2e Visioner: Could not find left column in token HUD');
+    console.warn('SF2e Sightlines: Could not find left column in token HUD');
     return;
   }
 
-  const existing = column.querySelector('[data-action="sf2e-visioner-search-exploration"]');
+  const existing = column.querySelector('[data-action="sf2e-sightlines-search-exploration"]');
   if (existing) existing.remove();
 
   const buttonElement = document.createElement('div');
   buttonElement.className = 'control-icon';
   buttonElement.style.display = 'flex';
-  buttonElement.setAttribute('data-action', 'sf2e-visioner-search-exploration');
+  buttonElement.setAttribute('data-action', 'sf2e-sightlines-search-exploration');
   buttonElement.setAttribute(
     'data-tooltip',
     'Roll Search exploration for PCs searching this area',
@@ -77,7 +77,7 @@ function renderSearchExplorationButton(app, html) {
     try {
       await runSearchExplorationForTarget(token);
     } catch (error) {
-      console.error('SF2e Visioner: Error rolling Search exploration:', error);
+      console.error('SF2e Sightlines: Error rolling Search exploration:', error);
     }
   });
 
@@ -100,19 +100,19 @@ function renderVisibilityButton(app, html) {
 
   const column = getHudLeftColumn(html);
   if (!column) {
-    console.warn('SF2e Visioner: Could not find left column in token HUD');
+    console.warn('SF2e Sightlines: Could not find left column in token HUD');
     return;
   }
 
   // Remove any existing instance first
-  const existing = column.querySelector('[data-action="sf2e-visioner-visibility"]');
+  const existing = column.querySelector('[data-action="sf2e-sightlines-visibility"]');
   if (existing) existing.remove();
 
   // Create the button element
   const buttonElement = document.createElement('div');
   buttonElement.className = 'control-icon';
   buttonElement.style.display = 'flex';
-  buttonElement.setAttribute('data-action', 'sf2e-visioner-visibility');
+  buttonElement.setAttribute('data-action', 'sf2e-sightlines-visibility');
   buttonElement.setAttribute(
     'data-tooltip',
     'Visibility Manager (Left: Target Mode | Right: Observer Mode)',
@@ -127,7 +127,7 @@ function renderVisibilityButton(app, html) {
     try {
       await openVisibilityManagerWithMode(token, 'target');
     } catch (error) {
-      console.error('SF2e Visioner: Error opening visibility manager in target mode:', error);
+      console.error('SF2e Sightlines: Error opening visibility manager in target mode:', error);
     }
   });
 
@@ -138,7 +138,7 @@ function renderVisibilityButton(app, html) {
     try {
       await openVisibilityManagerWithMode(token, 'observer');
     } catch (error) {
-      console.error('SF2e Visioner: Error opening visibility manager in observer mode:', error);
+      console.error('SF2e Sightlines: Error opening visibility manager in observer mode:', error);
     }
   });
 

@@ -5,7 +5,7 @@
   "author": "6K5NDHq2rzrxbkaI",
   "img": "icons/svg/cancel.svg",
   "scope": "global",
-  "command": "(async () => {\n  if (!game.user.isGM) { ui.notifications.warn('Only GMs can run this.'); return; }\n  const api = game.modules.get('sf2e-visioner')?.api;\n  if (!api?.clearAllSceneData) { ui.notifications.error('SF2e Visioner API not available.'); return; }\n  await api.clearAllSceneData();\n})();",
+  "command": "(async () => {\n  if (!game.user.isGM) { ui.notifications.warn('Only GMs can run this.'); return; }\n  const api = game.modules.get('sf2e-sightlines')?.api;\n  if (!api?.clearAllSceneData) { ui.notifications.error('SF2e Sightlines API not available.'); return; }\n  await api.clearAllSceneData();\n})();",
   "folder": null,
   "sort": 0,
   "ownership": {

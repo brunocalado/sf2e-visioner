@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -95,6 +95,6 @@ export async function enrichSneakOutcomesWithStartStates(
       outcome.changed = outcome.newVisibility !== outcome.currentVisibility;
     }
   } catch (error) {
-    console.warn('SF2e Visioner | Error enriching outcomes with start states:', error);
+    console.warn('SF2e Sightlines | Error enriching outcomes with start states:', error);
   }
 }

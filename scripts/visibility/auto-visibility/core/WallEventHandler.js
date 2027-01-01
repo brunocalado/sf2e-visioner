@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -83,7 +83,7 @@ export class WallEventHandler {
                 const { updateWallVisuals } = await import('../../../services/visual-effects.js');
                 await updateWallVisuals();
             } catch (error) {
-                console.warn('[SF2e Visioner] Failed to update wall visuals:', error);
+                console.warn('[SF2e Sightlines] Failed to update wall visuals:', error);
             } finally {
                 this.visualUpdateTimeout = null;
             }
@@ -140,7 +140,7 @@ export class WallEventHandler {
             const { cleanupDeletedWallVisuals } = await import('../../../services/visual-effects.js');
             await cleanupDeletedWallVisuals(document);
         } catch (error) {
-            console.warn('[SF2e Visioner] Failed to cleanup deleted wall visuals:', error);
+            console.warn('[SF2e Sightlines] Failed to cleanup deleted wall visuals:', error);
         }
     }
 }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Utility functions for SF2e Visioner Token Manager
+ * Utility functions for SF2e Sightlines Token Manager
  */
 
 import { shouldFilterAlly } from './chat/services/infra/shared-utils.js';

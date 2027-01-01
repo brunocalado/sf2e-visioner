@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,9 +23,9 @@ function getActionsContainer(row) {
 
 function buildActionButtonsHtml({ tokenId, wallId }) {
   const idAttr = wallId ? `data-wall-id="${wallId}"` : `data-token-id="${tokenId}"`;
-  const timerLabel = game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW');
-  const applyLabel = game.i18n.localize('SF2E_VISIONER.UI.APPLY_VISIBILITY_CHANGE');
-  const revertLabel = game.i18n.localize('SF2E_VISIONER.UI.REVERT_TO_ORIGINAL');
+  const timerLabel = game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.SET_DURATION_FOR_ROW');
+  const applyLabel = game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_VISIBILITY_CHANGE');
+  const revertLabel = game.i18n.localize('SF2E_SIGHTLINES.UI.REVERT_TO_ORIGINAL');
   const timerBtn =
     wallId || !tokenId
       ? ''
@@ -60,7 +60,7 @@ function renderRowActions(app, row, tokenId, hasActionableChange, opts = {}) {
     return;
   }
 
-  container.innerHTML = `<span class="no-action">${game.i18n.localize('SF2E_VISIONER.UI.NO_CHANGE_LABEL')}</span>`;
+  container.innerHTML = `<span class="no-action">${game.i18n.localize('SF2E_SIGHTLINES.UI.NO_CHANGE_LABEL')}</span>`;
 }
 
 function updateChangedOutcomes(app) {

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,11 +33,11 @@ async function defaultRefreshAvsAfterTokenMapSync(tokenIds) {
   return refreshAvsAfterTokenMapSync(tokenIds);
 }
 
-async function defaultCleanupDeletedVisionerRuleElements(item, tokens, log) {
-  const { cleanupDeletedVisionerRuleElements } = await import(
+async function defaultCleanupDeletedSightlinesRuleElements(item, tokens, log) {
+  const { cleanupDeletedSightlinesRuleElements } = await import(
     '../rule-elements/deleted-item-cleanup.js'
   );
-  return cleanupDeletedVisionerRuleElements(item, tokens, log);
+  return cleanupDeletedSightlinesRuleElements(item, tokens, log);
 }
 
 async function defaultGetLogger(name) {
@@ -45,8 +45,8 @@ async function defaultGetLogger(name) {
   return getLogger(name);
 }
 
-function hasVisionerRules(item) {
-  return (item?.system?.rules || []).some((rule) => rule.key === 'SF2eVisionerEffect');
+function hasSightlinesRules(item) {
+  return (item?.system?.rules || []).some((rule) => rule.key === 'SF2eSightlinesEffect');
 }
 
 async function syncCoverMaps(item, { syncCoverMapsForDeletedCoverEffect, refreshAvsAfterTokenMapSync, warn }) {
@@ -57,7 +57,7 @@ async function syncCoverMaps(item, { syncCoverMapsForDeletedCoverEffect, refresh
       return true;
     }
   } catch (error) {
-    warn('SF2e Visioner | cover effect removal cleanup failed:', error);
+    warn('SF2e Sightlines | cover effect removal cleanup failed:', error);
   }
 
   return false;
@@ -98,15 +98,15 @@ async function clearSneakActiveState(item, tokens, { error }) {
       await token.document.unsetFlag(MODULE_ID, 'sneak-active');
       cleared += 1;
     } catch {
-      error(`SF2e Visioner | Failed to clear sneak-active flag for ${token.name}`);
+      error(`SF2e Sightlines | Failed to clear sneak-active flag for ${token.name}`);
     }
   }
 
   return cleared;
 }
 
-async function cleanupVisionerRuleElements(item, tokens, { cleanupDeletedVisionerRuleElements, getLogger }) {
-  if (!hasVisionerRules(item)) {
+async function cleanupSightlinesRuleElements(item, tokens, { cleanupDeletedSightlinesRuleElements, getLogger }) {
+  if (!hasSightlinesRules(item)) {
     return false;
   }
 
@@ -118,7 +118,7 @@ async function cleanupVisionerRuleElements(item, tokens, { cleanupDeletedVisione
     tokenCount: tokens.length,
     ruleElementCount: item.system?.rules?.length || 0,
   }));
-  await cleanupDeletedVisionerRuleElements(item, tokens, log);
+  await cleanupDeletedSightlinesRuleElements(item, tokens, log);
   return true;
 }
 
@@ -131,7 +131,7 @@ export async function cleanupDeletedEffectItem(
     isAvsEnabled = isDefaultAvsEnabled,
     syncCoverMapsForDeletedCoverEffect = defaultSyncCoverMapsForDeletedCoverEffect,
     refreshAvsAfterTokenMapSync = defaultRefreshAvsAfterTokenMapSync,
-    cleanupDeletedVisionerRuleElements = defaultCleanupDeletedVisionerRuleElements,
+    cleanupDeletedSightlinesRuleElements = defaultCleanupDeletedSightlinesRuleElements,
     getLogger = defaultGetLogger,
     warn = console.warn,
     error = console.error,
@@ -158,8 +158,8 @@ export async function cleanupDeletedEffectItem(
       ? await clearSneakActiveState(item, tokens, { error })
       : 0;
 
-    const ruleElementsCleaned = await cleanupVisionerRuleElements(item, tokens, {
-      cleanupDeletedVisionerRuleElements,
+    const ruleElementsCleaned = await cleanupSightlinesRuleElements(item, tokens, {
+      cleanupDeletedSightlinesRuleElements,
       getLogger,
     });
 
@@ -172,7 +172,7 @@ export async function cleanupDeletedEffectItem(
       tokenCount: tokens.length,
     };
   } catch (caughtError) {
-    warn('SF2e Visioner | deleteItem cleanup failed:', caughtError);
+    warn('SF2e Sightlines | deleteItem cleanup failed:', caughtError);
     return { skipped: true, reason: 'error' };
   }
 }

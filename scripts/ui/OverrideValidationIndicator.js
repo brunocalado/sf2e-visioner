@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -290,7 +290,7 @@ class OverrideValidationIndicator {
     if (!this._el) this.#createElement();
     this.#updateBadge();
     this.#updateTurnChangeBadge();
-    this._el.classList.add('sf2e-visioner-override-indicator--visible');
+    this._el.classList.add('sf2e-sightlines-override-indicator--visible');
     this._el.classList.remove('pulse');
     this._lastShowAt = Date.now();
     this._lastCount = overrides.length;
@@ -322,7 +322,7 @@ class OverrideValidationIndicator {
 
     this.#ensureStyles();
     const queuePosition = this._overrideStack.size > 1
-      ? ` (${game.i18n.format('SF2E_VISIONER.OVERRIDE_INDICATOR.QUEUE_POSITION', { current: currentIndex + 1, total: entries.length })})`
+      ? ` (${game.i18n.format('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.QUEUE_POSITION', { current: currentIndex + 1, total: entries.length })})`
       : '';
 
     const nextEntry = entries.length > 1
@@ -349,7 +349,7 @@ class OverrideValidationIndicator {
     this.#updateBadge();
     this.#updateQueueBadge();
     this.#updateTurnChangeBadge();
-    this._el.classList.add('sf2e-visioner-override-indicator--visible');
+    this._el.classList.add('sf2e-sightlines-override-indicator--visible');
     this._el.classList.remove('pulse');
     this._lastShowAt = Date.now();
     this._lastCount = filtered.length;
@@ -487,7 +487,7 @@ class OverrideValidationIndicator {
     if (this._overrideStack.size > 0 && !force) {
       this.#showStackedIndicator();
     } else {
-      this._el.classList.remove('sf2e-visioner-override-indicator--visible');
+      this._el.classList.remove('sf2e-sightlines-override-indicator--visible');
       this._el.classList.remove('pulse');
       this.#hideTooltip();
       this._lastCount = 0;
@@ -592,7 +592,7 @@ class OverrideValidationIndicator {
       await dialog.render(true);
       // Keep indicator visible; user can minimize dialog back
     } catch (e) {
-      console.error('SF2e Visioner | Failed to open OverrideValidationDialog from indicator:', e);
+      console.error('SF2e Sightlines | Failed to open OverrideValidationDialog from indicator:', e);
     }
   }
 
@@ -618,7 +618,7 @@ class OverrideValidationIndicator {
         });
       }
       ui.notifications?.info?.(
-        game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.AVS_ACCEPTED_PLURAL', {
+        game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_ACCEPTED_PLURAL', {
           count: overrides.length,
           plural: overrides.length === 1 ? '' : 's',
         }),
@@ -631,12 +631,12 @@ class OverrideValidationIndicator {
         try { apiModule.api.refreshEveryonesPerception(); } catch { /* noop */ }
         try { scheduleCanvasPerceptionUpdate({ refreshVision: true }); } catch { /* noop */ }
       } catch (e) {
-        console.warn('SF2e Visioner | Post-clear AVS refresh failed:', e);
+        console.warn('SF2e Sightlines | Post-clear AVS refresh failed:', e);
       }
 
       return { accepted: overrides.length };
     } catch (e) {
-      console.error('SF2e Visioner | Failed to clear overrides from indicator:', e);
+      console.error('SF2e Sightlines | Failed to clear overrides from indicator:', e);
       return { accepted: 0, error: e };
     } finally {
       this._suppressValidationShows = Math.max(0, this._suppressValidationShows - 1);
@@ -648,7 +648,7 @@ class OverrideValidationIndicator {
     // The token on the button is answered; the others in the queue are still to be asked
     this.reject(this._data.overrides);
     ui.notifications?.info?.(
-      game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.AVS_REJECTED_ALL'),
+      game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_REJECTED_ALL'),
     );
   }
 
@@ -666,7 +666,7 @@ class OverrideValidationIndicator {
     this.#ensureStyles();
 
     const el = document.createElement('div');
-    el.className = `sf2e-visioner-override-indicator ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
+    el.className = `sf2e-sightlines-override-indicator ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
     el.innerHTML = `
       <div class="indicator-icon"><i class="fas fa-bolt-auto"></i></div>
       <div class="indicator-badge"></div>
@@ -676,7 +676,7 @@ class OverrideValidationIndicator {
 
     // Restore position
     try {
-      const saved = localStorage.getItem('sf2e-visioner-override-indicator-pos');
+      const saved = localStorage.getItem('sf2e-sightlines-override-indicator-pos');
       if (saved) {
         const pos = JSON.parse(saved);
         if (pos?.left) el.style.left = pos.left;
@@ -760,7 +760,7 @@ class OverrideValidationIndicator {
     if (this._drag.moved) {
       try {
         localStorage.setItem(
-          'sf2e-visioner-override-indicator-pos',
+          'sf2e-sightlines-override-indicator-pos',
           JSON.stringify({ left: this._el.style.left, top: this._el.style.top })
         );
       } catch { }
@@ -774,7 +774,7 @@ class OverrideValidationIndicator {
     if (!this._data?.overrides?.length) return;
     if (this._tooltipEl?.isConnected) return;
     const tip = document.createElement('div');
-    tip.className = `sf2e-visioner-override-tooltip ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
+    tip.className = `sf2e-sightlines-override-tooltip ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
     this._tooltipEl = tip;
     this.#renderTooltipContents();
 
@@ -837,7 +837,7 @@ class OverrideValidationIndicator {
     };
 
     addHighlight(observer, {
-      key: '_sf2eVisionerObserverHoverBorder',
+      key: '_sf2eSightlinesObserverHoverBorder',
       color: OBSERVER_HIGHLIGHT,
       width: 3,
       alpha: 0.95,
@@ -845,7 +845,7 @@ class OverrideValidationIndicator {
       radius: 8,
     });
     addHighlight(target, {
-      key: '_sf2eVisionerTargetHoverBorder',
+      key: '_sf2eSightlinesTargetHoverBorder',
       color: TARGET_HIGHLIGHT,
       width: 3,
       alpha: 0.95,
@@ -861,11 +861,11 @@ class OverrideValidationIndicator {
       } catch { /* best-effort hover label */ }
     };
     addLabel(observer, 'OBSERVER · SEES', {
-      key: '_sf2eVisionerObserverHoverLabel',
+      key: '_sf2eSightlinesObserverHoverLabel',
       borderColor: OBSERVER_HIGHLIGHT,
     });
     addLabel(target, `TARGET · ${stateLabel}`.toUpperCase(), {
-      key: '_sf2eVisionerTargetHoverLabel',
+      key: '_sf2eSightlinesTargetHoverLabel',
       borderColor: TARGET_HIGHLIGHT,
       position: observer && observer === target ? 'bottom' : 'top',
     });
@@ -909,7 +909,7 @@ class OverrideValidationIndicator {
             this.hide(true);
           }
         } catch (e) {
-          console.warn('SF2e Visioner | Failed to accept row override:', e);
+          console.warn('SF2e Sightlines | Failed to accept row override:', e);
         }
       });
     });
@@ -949,7 +949,7 @@ class OverrideValidationIndicator {
       const cfg =
         key === 'auto'
           ? AUTO_COVER_DISPLAY
-          : COVER_STATES?.[key] || { icon: 'fas fa-shield', label: game.i18n.localize('SF2E_VISIONER.TOKEN_MANAGER.COVER_STATE'), cssClass: 'cover-none' };
+          : COVER_STATES?.[key] || { icon: 'fas fa-shield', label: game.i18n.localize('SF2E_SIGHTLINES.TOKEN_MANAGER.COVER_STATE'), cssClass: 'cover-none' };
       const label = game?.i18n?.localize?.(cfg.label) || cfg.label || '';
       const cls = cfg.cssClass || `cover-${key}`;
       if (options.autoCalculated && key !== 'auto') {
@@ -1023,7 +1023,7 @@ class OverrideValidationIndicator {
       const isDeferred = /deferred/i.test(o.source || '');
       const deferredBadge = isDeferred ? ` <span class="tip-deferred" data-tooltip="Applied from deferred Seek"><i class="fas fa-clock"></i></span>` : '';
       return `
-        <div class="tip-row" data-observer-id="${o.observerId || ''}" data-target-id="${o.targetId || ''}" data-state-label="${escapeAttr(canvasStateLabel)}" data-tooltip="${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.ROW_RIGHT_CLICK')}">
+        <div class="tip-row" data-observer-id="${o.observerId || ''}" data-target-id="${o.targetId || ''}" data-state-label="${escapeAttr(canvasStateLabel)}" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.ROW_RIGHT_CLICK')}">
           <div class="who">${o.observerName} <i class="fas fa-arrow-right"></i> ${o.targetName}</div>
           ${showVisChange ? `<div class="state-pair vis">${mkVis(prevVis)} <i class="fas fa-arrow-right"></i> ${mkVis(curVis)}${deferredBadge}</div>` : ''}
           ${showControlRelease ? `<div class="state-pair vis">${mkVis(prevVis)} <i class="fas fa-arrow-right"></i> ${mkVis(curVis)} ${mkAvsControl()}</div>` : ''}
@@ -1065,24 +1065,24 @@ class OverrideValidationIndicator {
     }
 
     this._tooltipEl.innerHTML = `
-      <div class="tip-header"><i class="fas fa-bolt-auto"></i> ${this._data?.overrides?.length || 0} ${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.TOOLTIP_HEADER')}</div>
+      <div class="tip-header"><i class="fas fa-bolt-auto"></i> ${this._data?.overrides?.length || 0} ${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.TOOLTIP_HEADER')}</div>
       <div class="tip-content-scrollable">
         ${contentHTML}
       </div>
       <div class="tip-footer">
         ${this._data?.queueTotal > 1 ? `<div class="queue-navigation">
-          <button type="button" class="sf-btn is-small" data-action="queue-previous" data-tooltip="${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.TOOLTIP_PREVIOUS')} ${escapeAttr(this._data.previousTokenName)}"><i class="fas fa-chevron-left"></i><span>${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.TOOLTIP_PREVIOUS')} ${escapeText(this._data.previousTokenName)}</span></button>
+          <button type="button" class="sf-btn is-small" data-action="queue-previous" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.TOOLTIP_PREVIOUS')} ${escapeAttr(this._data.previousTokenName)}"><i class="fas fa-chevron-left"></i><span>${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.TOOLTIP_PREVIOUS')} ${escapeText(this._data.previousTokenName)}</span></button>
           <span class="queue-position">${this._data.queueCurrent}/${this._data.queueTotal}</span>
-          <button type="button" class="sf-btn is-small" data-action="queue-next" data-tooltip="${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.TOOLTIP_NEXT')} ${escapeAttr(this._data.nextTokenName)}"><span>${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.TOOLTIP_NEXT')} ${escapeText(this._data.nextTokenName)}</span><i class="fas fa-chevron-right"></i></button>
+          <button type="button" class="sf-btn is-small" data-action="queue-next" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.TOOLTIP_NEXT')} ${escapeAttr(this._data.nextTokenName)}"><span>${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.TOOLTIP_NEXT')} ${escapeText(this._data.nextTokenName)}</span><i class="fas fa-chevron-right"></i></button>
         </div>` : ''}
         <div class="hover-border-legend"><span><i class="border-swatch observer"></i> Blue border = observer</span><span><i class="border-swatch target"></i> Yellow border = target</span></div>
         <div class="footer-row">
-          <div class="footer-left">${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.TOOLTIP_LEFT_CLICK')}</div>
-          <div class="footer-right">${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.TOOLTIP_RIGHT_CLICK')}</div>
+          <div class="footer-left">${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.TOOLTIP_LEFT_CLICK')}</div>
+          <div class="footer-right">${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.TOOLTIP_RIGHT_CLICK')}</div>
         </div>
         <div class="footer-row">
           <div class="footer-left"></div>
-          <div class="footer-right">${game.i18n.localize('SF2E_VISIONER.OVERRIDE_INDICATOR.TOOLTIP_SHIFT_RIGHT_CLICK')}</div>
+          <div class="footer-right">${game.i18n.localize('SF2E_SIGHTLINES.OVERRIDE_INDICATOR.TOOLTIP_SHIFT_RIGHT_CLICK')}</div>
         </div>
       </div>
     `;
@@ -1092,7 +1092,7 @@ class OverrideValidationIndicator {
   }
 
   #ensureStyles() {
-    const existing = document.getElementById('sf2e-visioner-override-indicator-styles');
+    const existing = document.getElementById('sf2e-sightlines-override-indicator-styles');
     // Read size preference (client setting); default medium
     let size = 'medium';
     try {
@@ -1109,62 +1109,62 @@ class OverrideValidationIndicator {
     const p = presets[size] || presets.medium;
 
     const css = `
-      .sf2e-visioner-override-indicator {
+      .sf2e-sightlines-override-indicator {
         position: fixed; top: 60%; left: 10px; width: ${p.box}px; height: ${p.box}px; display: none; align-items: center; justify-content: center; cursor: move; z-index: 1001; transition: transform .15s ease; user-select: none;
       }
-      .sf2e-visioner-override-indicator--visible { display: flex; }
-      .sf2e-visioner-override-indicator.dragging { cursor: grabbing; transform: scale(1.06); }
-      .sf2e-visioner-override-indicator .indicator-icon { font-size: ${p.font}px; color: var(--warning); }
-      .sf2e-visioner-override-indicator .indicator-badge,
-      .sf2e-visioner-override-indicator .queue-badge,
-      .sf2e-visioner-override-indicator .indicator-round-change { background: var(--bg-raised); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text-1); font-family: var(--font-data); font-weight: 600; line-height: 1; }
-      .sf2e-visioner-override-indicator .indicator-badge { position: absolute; top: -8px; right: -6px; padding: ${p.badgePadY}px ${p.badgePadX}px; font-size: ${p.badgeFont}px; min-width: 18px; text-align: center; }
-      .sf2e-visioner-override-indicator .indicator-queue { position: absolute; bottom: -8px; right: -6px; }
-      .sf2e-visioner-override-indicator .queue-badge { display: flex; align-items: center; gap: 3px; padding: 2px 4px; font-size: 12px; }
-      .sf2e-visioner-override-indicator .indicator-round-change { position: absolute; bottom: -6px; left: -6px; display: none; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 12px; }
+      .sf2e-sightlines-override-indicator--visible { display: flex; }
+      .sf2e-sightlines-override-indicator.dragging { cursor: grabbing; transform: scale(1.06); }
+      .sf2e-sightlines-override-indicator .indicator-icon { font-size: ${p.font}px; color: var(--warning); }
+      .sf2e-sightlines-override-indicator .indicator-badge,
+      .sf2e-sightlines-override-indicator .queue-badge,
+      .sf2e-sightlines-override-indicator .indicator-round-change { background: var(--bg-raised); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text-1); font-family: var(--font-data); font-weight: 600; line-height: 1; }
+      .sf2e-sightlines-override-indicator .indicator-badge { position: absolute; top: -8px; right: -6px; padding: ${p.badgePadY}px ${p.badgePadX}px; font-size: ${p.badgeFont}px; min-width: 18px; text-align: center; }
+      .sf2e-sightlines-override-indicator .indicator-queue { position: absolute; bottom: -8px; right: -6px; }
+      .sf2e-sightlines-override-indicator .queue-badge { display: flex; align-items: center; gap: 3px; padding: 2px 4px; font-size: 12px; }
+      .sf2e-sightlines-override-indicator .indicator-round-change { position: absolute; bottom: -6px; left: -6px; display: none; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 12px; }
 
-      .sf2e-visioner-override-tooltip { position: fixed; min-width: 300px; max-width: 450px; z-index: 1002; font-size: ${p.tipFont}px; display: flex; flex-direction: column; max-height: min(80vh, 600px); }
-      .sf2e-visioner-override-tooltip .tip-header { padding: ${p.tipPad}px ${p.tipPad}px 6px ${p.tipPad}px; font-weight: 600; flex-shrink: 0; }
-      .sf2e-visioner-override-tooltip .tip-header > i { color: var(--warning); }
-      .sf2e-visioner-override-tooltip .tip-content-scrollable { overflow-y: auto; overflow-x: hidden; max-height: 250px; min-height: 50px; padding: 0 ${p.tipPad}px; flex: 1 1 auto; }
-      .sf2e-visioner-override-tooltip .tip-footer { padding: 6px ${p.tipPad}px ${p.tipPad}px ${p.tipPad}px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; color: var(--text-2); }
-      .sf2e-visioner-override-tooltip .footer-row { display: flex; justify-content: space-between; align-items: center; white-space: nowrap; }
-      .sf2e-visioner-override-tooltip .footer-left { flex: 0 0 auto; }
-      .sf2e-visioner-override-tooltip .footer-right { flex: 0 0 auto; text-align: right; }
-      .sf2e-visioner-override-tooltip .queue-navigation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; }
-      .sf2e-visioner-override-tooltip .queue-navigation button { min-width: 0; }
-      .sf2e-visioner-override-tooltip .queue-navigation button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .sf2e-visioner-override-tooltip .queue-position { font-family: var(--font-data); white-space: nowrap; }
-      .sf2e-visioner-override-tooltip .hover-border-legend { display: flex; justify-content: space-between; gap: 10px; }
-      .sf2e-visioner-override-tooltip .hover-border-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-      .sf2e-visioner-override-tooltip .border-swatch { display: inline-block; width: 10px; height: 10px; border: 2px solid; border-radius: 2px; }
-      .sf2e-visioner-override-tooltip .border-swatch.observer { border-color: ${cssHex(OBSERVER_HIGHLIGHT)}; }
-      .sf2e-visioner-override-tooltip .border-swatch.target { border-color: ${cssHex(TARGET_HIGHLIGHT)}; }
-      .sf2e-visioner-override-tooltip .tip-group { margin-top: 4px; }
-      .sf2e-visioner-override-tooltip .tip-group-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; }
-      .sf2e-visioner-override-tooltip .tip-subheader { font-weight: 600; }
-      .sf2e-visioner-override-tooltip .moving-token-indicator { margin-left: 8px; }
-      .sf2e-visioner-override-tooltip .tip-group-body { margin-top: 2px; }
-      .sf2e-visioner-override-tooltip .tip-row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 4px 6px; border-top: 1px solid var(--border-divider); cursor: pointer; }
-      .sf2e-visioner-override-tooltip .tip-row:first-of-type { border-top: none; }
-      .sf2e-visioner-override-tooltip .tip-row:hover { background: var(--bg-raised); }
-      .sf2e-visioner-override-tooltip .who { flex: 1 1 120px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .sf2e-visioner-override-tooltip .state-pair,
-      .sf2e-visioner-override-tooltip .auto-cover-result,
-      .sf2e-visioner-override-tooltip .reasons { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-      .sf2e-visioner-override-tooltip .state-pair > .fa-arrow-right { margin: 0 2px; color: var(--text-2); }
-      .sf2e-visioner-override-tooltip .state-indicator { color: var(--pv-state, var(--text-2)); }
-      .sf2e-visioner-override-tooltip .state-name { color: var(--text-1); }
-      .sf2e-visioner-override-tooltip .reasons,
-      .sf2e-visioner-override-tooltip .tip-deferred { color: var(--text-2); }
-      .sf2e-visioner-override-tooltip .stealth-position-bypass-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-raised); color: var(--text-1); white-space: nowrap; }
-      .sf2e-visioner-override-tooltip .tip-empty { color: var(--text-2); padding: 8px 0; }
+      .sf2e-sightlines-override-tooltip { position: fixed; min-width: 300px; max-width: 450px; z-index: 1002; font-size: ${p.tipFont}px; display: flex; flex-direction: column; max-height: min(80vh, 600px); }
+      .sf2e-sightlines-override-tooltip .tip-header { padding: ${p.tipPad}px ${p.tipPad}px 6px ${p.tipPad}px; font-weight: 600; flex-shrink: 0; }
+      .sf2e-sightlines-override-tooltip .tip-header > i { color: var(--warning); }
+      .sf2e-sightlines-override-tooltip .tip-content-scrollable { overflow-y: auto; overflow-x: hidden; max-height: 250px; min-height: 50px; padding: 0 ${p.tipPad}px; flex: 1 1 auto; }
+      .sf2e-sightlines-override-tooltip .tip-footer { padding: 6px ${p.tipPad}px ${p.tipPad}px ${p.tipPad}px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; color: var(--text-2); }
+      .sf2e-sightlines-override-tooltip .footer-row { display: flex; justify-content: space-between; align-items: center; white-space: nowrap; }
+      .sf2e-sightlines-override-tooltip .footer-left { flex: 0 0 auto; }
+      .sf2e-sightlines-override-tooltip .footer-right { flex: 0 0 auto; text-align: right; }
+      .sf2e-sightlines-override-tooltip .queue-navigation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; }
+      .sf2e-sightlines-override-tooltip .queue-navigation button { min-width: 0; }
+      .sf2e-sightlines-override-tooltip .queue-navigation button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sf2e-sightlines-override-tooltip .queue-position { font-family: var(--font-data); white-space: nowrap; }
+      .sf2e-sightlines-override-tooltip .hover-border-legend { display: flex; justify-content: space-between; gap: 10px; }
+      .sf2e-sightlines-override-tooltip .hover-border-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+      .sf2e-sightlines-override-tooltip .border-swatch { display: inline-block; width: 10px; height: 10px; border: 2px solid; border-radius: 2px; }
+      .sf2e-sightlines-override-tooltip .border-swatch.observer { border-color: ${cssHex(OBSERVER_HIGHLIGHT)}; }
+      .sf2e-sightlines-override-tooltip .border-swatch.target { border-color: ${cssHex(TARGET_HIGHLIGHT)}; }
+      .sf2e-sightlines-override-tooltip .tip-group { margin-top: 4px; }
+      .sf2e-sightlines-override-tooltip .tip-group-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; }
+      .sf2e-sightlines-override-tooltip .tip-subheader { font-weight: 600; }
+      .sf2e-sightlines-override-tooltip .moving-token-indicator { margin-left: 8px; }
+      .sf2e-sightlines-override-tooltip .tip-group-body { margin-top: 2px; }
+      .sf2e-sightlines-override-tooltip .tip-row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 4px 6px; border-top: 1px solid var(--border-divider); cursor: pointer; }
+      .sf2e-sightlines-override-tooltip .tip-row:first-of-type { border-top: none; }
+      .sf2e-sightlines-override-tooltip .tip-row:hover { background: var(--bg-raised); }
+      .sf2e-sightlines-override-tooltip .who { flex: 1 1 120px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sf2e-sightlines-override-tooltip .state-pair,
+      .sf2e-sightlines-override-tooltip .auto-cover-result,
+      .sf2e-sightlines-override-tooltip .reasons { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+      .sf2e-sightlines-override-tooltip .state-pair > .fa-arrow-right { margin: 0 2px; color: var(--text-2); }
+      .sf2e-sightlines-override-tooltip .state-indicator { color: var(--pv-state, var(--text-2)); }
+      .sf2e-sightlines-override-tooltip .state-name { color: var(--text-1); }
+      .sf2e-sightlines-override-tooltip .reasons,
+      .sf2e-sightlines-override-tooltip .tip-deferred { color: var(--text-2); }
+      .sf2e-sightlines-override-tooltip .stealth-position-bypass-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-raised); color: var(--text-1); white-space: nowrap; }
+      .sf2e-sightlines-override-tooltip .tip-empty { color: var(--text-2); padding: 8px 0; }
     `;
     if (existing) {
       existing.textContent = css;
     } else {
       const style = document.createElement('style');
-      style.id = 'sf2e-visioner-override-indicator-styles';
+      style.id = 'sf2e-sightlines-override-indicator-styles';
       style.textContent = css;
       document.head.appendChild(style);
     }

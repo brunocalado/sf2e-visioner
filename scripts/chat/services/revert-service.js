@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -108,7 +108,7 @@ export async function revertNowSneak(actionData, button) {
       await SneakSpeedService.restoreSneakWalkSpeed(sneakingToken);
     }
   } catch (cleanupErr) {
-    console.warn('SF2e Visioner | Failed sneak revert cleanup:', cleanupErr);
+    console.warn('SF2e Sightlines | Failed sneak revert cleanup:', cleanupErr);
   }
 }
 
@@ -129,7 +129,7 @@ async function releaseSneakOverrides(changes, startStates) {
         await AvsOverrideManager.removeOverride(observer.id, target.id);
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to release a Sneak override:', error);
+      console.warn('SF2e Sightlines | Failed to release a Sneak override:', error);
     }
   }
 }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ import { SourceTracker } from '../SourceTracker.js';
 export class AuraVisibility {
   static async applyAuraVisibility(operation, subjectToken) {
     if (!subjectToken) {
-      console.warn('SF2e Visioner | No subject token provided to applyAuraVisibility');
+      console.warn('SF2e Sightlines | No subject token provided to applyAuraVisibility');
       return;
     }
 
@@ -42,8 +42,8 @@ export class AuraVisibility {
       priority,
     });
 
-    if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll) {
-      await window.sf2eVisioner.services.autoVisibilitySystem.recalculateAll();
+    if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll) {
+      await window.sf2eSightlines.services.autoVisibilitySystem.recalculateAll();
     } else if (canvas?.perception) {
       scheduleCanvasPerceptionUpdate({ refreshVision: true, refreshOcclusion: true });
     }
@@ -88,8 +88,8 @@ export class AuraVisibility {
       await setVisibilityMap(token, {});
     }
 
-    if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll) {
-      await window.sf2eVisioner.services.autoVisibilitySystem.recalculateAll();
+    if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll) {
+      await window.sf2eSightlines.services.autoVisibilitySystem.recalculateAll();
     } else if (canvas?.perception) {
       scheduleCanvasPerceptionUpdate({ refreshVision: true, refreshOcclusion: true });
     }

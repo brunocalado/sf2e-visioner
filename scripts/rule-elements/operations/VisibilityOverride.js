@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -99,7 +99,7 @@ export class VisibilityOverride {
 
   static async applyVisibilityOverride(operation, subjectToken, options = {}) {
     if (!subjectToken) {
-      console.warn('SF2e Visioner | No subject token provided to applyVisibilityOverride');
+      console.warn('SF2e Sightlines | No subject token provided to applyVisibilityOverride');
       return;
     }
 
@@ -162,12 +162,12 @@ export class VisibilityOverride {
       });
 
       if (triggerRecalculation) {
-        if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateForTokens) {
-          await window.sf2eVisioner.services.autoVisibilitySystem.recalculateForTokens([
+        if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateForTokens) {
+          await window.sf2eSightlines.services.autoVisibilitySystem.recalculateForTokens([
             subjectToken.id,
           ]);
-        } else if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll) {
-          await window.sf2eVisioner.services.autoVisibilitySystem.recalculateAll();
+        } else if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll) {
+          await window.sf2eSightlines.services.autoVisibilitySystem.recalculateAll();
         } else if (canvas?.perception) {
           scheduleCanvasPerceptionUpdate({ refreshVision: true, refreshOcclusion: true });
         }
@@ -275,12 +275,12 @@ export class VisibilityOverride {
       }
 
       // Trigger full recalculation to update visibility maps from sources
-      if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateForTokens) {
-        await window.sf2eVisioner.services.autoVisibilitySystem.recalculateForTokens(
+      if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateForTokens) {
+        await window.sf2eSightlines.services.autoVisibilitySystem.recalculateForTokens(
           affectedTokenIds,
         );
-      } else if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll) {
-        await window.sf2eVisioner.services.autoVisibilitySystem.recalculateAll();
+      } else if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll) {
+        await window.sf2eSightlines.services.autoVisibilitySystem.recalculateAll();
       } else if (canvas?.perception) {
         scheduleCanvasPerceptionUpdate({ refreshVision: true, refreshOcclusion: true });
       }
@@ -315,7 +315,7 @@ export class VisibilityOverride {
         direction: 'observer_to_target', // Explicitly unidirectional
       });
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to set visibility state:', error);
+      console.warn('SF2e Sightlines | Failed to set visibility state:', error);
     }
   }
 
@@ -469,7 +469,7 @@ export class VisibilityOverride {
                 const observerToken = canvas.tokens?.placeables.find((t) => t.id === observerId);
                 const observerName = observerToken?.name || observerId;
                 console.error(
-                  `SF2e Visioner | VERIFICATION FAILED: Source still exists in flags for ${token.name} with observerId ${observerId} (${observerName}) immediately after update!`,
+                  `SF2e Sightlines | VERIFICATION FAILED: Source still exists in flags for ${token.name} with observerId ${observerId} (${observerName}) immediately after update!`,
                 );
                 break;
               }
@@ -548,7 +548,7 @@ export class VisibilityOverride {
                 const observerToken = canvas.tokens?.placeables.find((t) => t.id === observerId);
                 const observerName = observerToken?.name || observerId;
                 console.warn(
-                  `SF2e Visioner | ERROR: Source still exists after cleanup on ${token.name} with observerId ${observerId} (${observerName}):`,
+                  `SF2e Sightlines | ERROR: Source still exists after cleanup on ${token.name} with observerId ${observerId} (${observerName}):`,
                   matching.map((s) => ({
                     id: typeof s === 'string' ? s : s?.id,
                     direction: typeof s === 'object' ? s?.direction : undefined,

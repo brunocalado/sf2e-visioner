@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -148,7 +148,7 @@ async function getAllSensesForDisplay(actorToken) {
       usedSenseType: null,
     });
   } catch (error) {
-    console.warn('SF2e Visioner | Error getting sensing summary:', error);
+    console.warn('SF2e Sightlines | Error getting sensing summary:', error);
     return [];
   }
 }
@@ -177,8 +177,8 @@ async function buildSuppressedSensesBadge(actorToken) {
 
     return {
       icon: 'fas fa-ban',
-      label: game.i18n.localize('SF2E_VISIONER.BUTTONS.SENSES_SUPPRESSED'),
-      tooltip: game.i18n.format('SF2E_VISIONER.TOOLTIPS.SENSES_SUPPRESSED', { senses }),
+      label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.SENSES_SUPPRESSED'),
+      tooltip: game.i18n.format('SF2E_SIGHTLINES.TOOLTIPS.SENSES_SUPPRESSED', { senses }),
     };
   } catch {
     return null;

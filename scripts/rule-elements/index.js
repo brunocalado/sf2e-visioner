@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,13 +7,13 @@
  */
 
 /**
- * SF2e Visioner - Rule Elements Index
+ * SF2e Sightlines - Rule Elements Index
  * This file handles the registration of custom rule elements
  */
 
 import { api } from '../api.js';
 import { getLogger } from '../utils/logger.js';
-import { createSF2eVisionerEffectRuleElement } from './SF2eVisionerEffect.js';
+import { createSF2eSightlinesEffectRuleElement } from './SF2eSightlinesEffect.js';
 export { RuleElementCoverService } from './RuleElementCoverService.js';
 export { AuraVisibility } from './operations/AuraVisibility.js';
 
@@ -42,33 +42,33 @@ function registerRuleElements() {
   }
   const BaseRuleElement = game.pf2e?.RuleElement ?? game.pf2e?.RuleElementPF2e;
   if (!BaseRuleElement) {
-    console.error('SF2e Visioner | PF2e system not ready, rule elements not registered');
+    console.error('SF2e Sightlines | PF2e system not ready, rule elements not registered');
     log.debug(() => ({ msg: 'PF2e RuleElement missing', hasPF2e: !!game.pf2e, keys: Object.keys(game.pf2e || {}) }));
     return;
   }
 
   try {
-    // Create the new SF2eVisionerEffect rule element
-    log.debug('Creating SF2eVisionerEffect');
-    const EffectRuleElement = createSF2eVisionerEffectRuleElement(
+    // Create the new SF2eSightlinesEffect rule element
+    log.debug('Creating SF2eSightlinesEffect');
+    const EffectRuleElement = createSF2eSightlinesEffectRuleElement(
       BaseRuleElement,
       foundry.data.fields,
     );
 
     if (EffectRuleElement) {
-      game.pf2e.RuleElements.custom.SF2eVisionerEffect = EffectRuleElement;
-      log.debug('Registered SF2eVisionerEffect');
+      game.pf2e.RuleElements.custom.SF2eSightlinesEffect = EffectRuleElement;
+      log.debug('Registered SF2eSightlinesEffect');
 
       if (CONFIG.PF2E?.ruleElementTypes) {
-        CONFIG.PF2E.ruleElementTypes.SF2eVisionerEffect = 'SF2eVisionerEffect';
+        CONFIG.PF2E.ruleElementTypes.SF2eSightlinesEffect = 'SF2eSightlinesEffect';
       }
 
       if (game.i18n) {
-        const effectKey = 'PF2E.RuleElement.SF2eVisionerEffect';
+        const effectKey = 'PF2E.RuleElement.SF2eSightlinesEffect';
         if (!game.i18n.has(effectKey)) {
           game.i18n.translations.PF2E = game.i18n.translations.PF2E || {};
           game.i18n.translations.PF2E.RuleElement = game.i18n.translations.PF2E.RuleElement || {};
-          game.i18n.translations.PF2E.RuleElement.SF2eVisionerEffect = 'SF2e Visioner Effect';
+          game.i18n.translations.PF2E.RuleElement.SF2eSightlinesEffect = 'SF2e Sightlines Effect';
         }
       }
     }
@@ -76,7 +76,7 @@ function registerRuleElements() {
     _reRegistered = true;
     log.debug('registerRuleElements: completed');
   } catch (error) {
-    console.error('SF2e Visioner | Error registering rule elements:', error);
+    console.error('SF2e Sightlines | Error registering rule elements:', error);
   }
 }
 

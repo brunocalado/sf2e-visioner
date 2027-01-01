@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,8 +20,8 @@ export function stopDoorSoundTimelines() {
 // Each client handles the successful wall update locally, just like native
 // door sounds. Never broadcast audio globally or play for rejected requests.
 export function playSlowDoorSound(doc, changes, options = {}) {
-  if (!options.visionerSlowDoor || ![1, -1].includes(options.visionerSlowDoorDirection) ||
-    typeof options.visionerSlowDoorGesture !== 'string' ||
+  if (!options.sightlinesSlowDoor || ![1, -1].includes(options.sightlinesSlowDoorDirection) ||
+    typeof options.sightlinesSlowDoorGesture !== 'string' ||
     !('c' in changes) || doc.parent?.id !== globalThis.canvas?.scene?.id || !doc.door) return;
   const id = doc.uuid ?? `${doc.parent?.id}:${doc.id}`;
   if (doc.getFlag(MODULE_ID, 'slowDoorSounds') !== true) {
@@ -48,8 +48,8 @@ export function playSlowDoorSound(doc, changes, options = {}) {
           volume: playbackOptions.volume, easing: true, walls: false, gmAlways: true,
           muffledEffect: { type: 'lowpass', intensity: 5 }, playbackOptions,
         });
-      player.move(timeline, doc.getFlag(MODULE_ID, 'slowDoor')?.angle ?? 0, options.visionerSlowDoorDirection, volume);
-    } catch (error) { timelines.get(id)?.stop(); console.warn('[SF2e Visioner] Invalid door sound timeline:', error); }
+      player.move(timeline, doc.getFlag(MODULE_ID, 'slowDoor')?.angle ?? 0, options.sightlinesSlowDoorDirection, volume);
+    } catch (error) { timelines.get(id)?.stop(); console.warn('[SF2e Sightlines] Invalid door sound timeline:', error); }
     return;
   }
   timelines.get(id)?.stop();
@@ -58,7 +58,7 @@ export function playSlowDoorSound(doc, changes, options = {}) {
   if (!src || !canvas.sounds?.playAtPosition) return;
   const state = playback.get(doc) ?? { gestures: new Set(), pending: false, sound: null };
   playback.set(doc, state);
-  const gesture = options.visionerSlowDoorGesture;
+  const gesture = options.sightlinesSlowDoorGesture;
   if (state.gestures.has(gesture)) return;
   state.gestures.add(gesture);
   // Bound history while allowing concurrent players' interactions to interleave.
@@ -77,10 +77,10 @@ export function playSlowDoorSound(doc, changes, options = {}) {
         muffledEffect: { type: 'lowpass', intensity: 5 },
       }))
       .then((sound) => { state.sound = sound; })
-      .catch((error) => { console.warn('[SF2e Visioner] Slow door sound failed:', error); })
+      .catch((error) => { console.warn('[SF2e Sightlines] Slow door sound failed:', error); })
       .finally(() => { state.pending = false; });
   } catch (error) {
     state.pending = false;
-    console.warn('[SF2e Visioner] Slow door sound failed:', error);
+    console.warn('[SF2e Sightlines] Slow door sound failed:', error);
   }
 }

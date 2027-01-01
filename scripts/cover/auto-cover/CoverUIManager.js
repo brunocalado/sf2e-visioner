@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -77,7 +77,7 @@ export class CoverUIManager {
         container.style.margin = '6px 0 8px 0';
         container.innerHTML = `
                     <div class="pv-cover-row" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                      <div class="pv-cover-title" style="font-weight:600;">${game.i18n?.localize?.('SF2E_VISIONER.UI.COVER_OVERRIDE') ?? 'Cover'}</div>
+                      <div class="pv-cover-title" style="font-weight:600;">${game.i18n?.localize?.('SF2E_SIGHTLINES.UI.COVER_OVERRIDE') ?? 'Cover'}</div>
                       ${allowOverride ? '<div class="pv-cover-buttons" style="display:flex; gap:6px;"></div>' : `<div class="pv-cover-manual" style="display:flex;">Manual cover detected, override unavailable</div>`}
                     </div>
                 `;
@@ -130,7 +130,7 @@ export class CoverUIManager {
                   : 'transparent';
               });
             } catch (e) {
-              console.error('SF2e Visioner | Error in cover override button click:', e);
+              console.error('SF2e Sightlines | Error in cover override button click:', e);
             }
           });
         }
@@ -170,7 +170,7 @@ export class CoverUIManager {
                 // Delegate to callback if provided
                 if (typeof onChosen === 'function') {
                   try {
-                    dctx._visionerRollId = foundry?.utils?.randomID?.();
+                    dctx._sightlinesRollId = foundry?.utils?.randomID?.();
                     onChosen({
                       chosen,
                       dialog,
@@ -180,10 +180,10 @@ export class CoverUIManager {
                       target: tgt,
                       targetActor: tgtActor,
                       originalState: state,
-                      rollId: dctx._visionerRollId,
+                      rollId: dctx._sightlinesRollId,
                     });
                   } catch (cbErr) {
-                    console.warn('SF2e Visioner | onChosen callback failed:', cbErr);
+                    console.warn('SF2e Sightlines | onChosen callback failed:', cbErr);
                   }
                   return;
                 }
@@ -193,10 +193,10 @@ export class CoverUIManager {
           );
         }
       } catch (e) {
-        console.error('SF2e Visioner | Error in dialog roll button handler:', e);
+        console.error('SF2e Sightlines | Error in dialog roll button handler:', e);
       }
     } catch (err) {
-      console.warn('SF2e Visioner | injectDialogCoverUI failed:', err);
+      console.warn('SF2e Sightlines | injectDialogCoverUI failed:', err);
     }
   }
 
@@ -213,7 +213,7 @@ export class CoverUIManager {
       const isKeyPressed = keyboard.downKeys.has(keyCode) || keyboard.downKeys.has(binding.key);
       return isKeyPressed;
     } catch (e) {
-      console.warn('SF2e Visioner | Error checking keybind:', e);
+      console.warn('SF2e Sightlines | Error checking keybind:', e);
       return false;
     }
   }
@@ -237,7 +237,7 @@ export class CoverUIManager {
       const chosen = await this.openCoverQuickOverrideDialog(state, manualCover);
       return chosen;
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to open cover override dialog:', e);
+      console.warn('SF2e Sightlines | Failed to open cover override dialog:', e);
       return null;
     }
   }
@@ -254,7 +254,7 @@ export class CoverUIManager {
       const chosen = await this.getCoverPopupChosenState(detectedState, manualCover);
       return { chosen, rollId: foundry?.utils?.randomID?.() };
     } catch (e) {
-      console.warn('SF2e Visioner | Popup error in CoverUIManager:', e);
+      console.warn('SF2e Sightlines | Popup error in CoverUIManager:', e);
       return { chosen: null };
     }
   }
@@ -307,7 +307,7 @@ export class CoverUIManager {
         }
       } catch (manualCheckError) {
         console.error(
-          'SF2e Visioner | Could not check manual cover for message:',
+          'SF2e Sightlines | Could not check manual cover for message:',
           manualCheckError,
         );
       }
@@ -326,7 +326,7 @@ export class CoverUIManager {
       // Check if indicator already exists to avoid duplicates
       if (
         html.querySelector(
-          '.sf2e-visioner-cover-override-indicator, .sf2e-visioner-cover-manual-indicator, .sf2e-visioner-cover-rule-element-indicator, .sf2e-visioner-off-guard-suppression-indicator, .sf2e-visioner-cover-adjustment-indicator',
+          '.sf2e-sightlines-cover-override-indicator, .sf2e-sightlines-cover-manual-indicator, .sf2e-sightlines-cover-rule-element-indicator, .sf2e-sightlines-off-guard-suppression-indicator, .sf2e-sightlines-cover-adjustment-indicator',
         )
       ) {
         return;
@@ -351,7 +351,7 @@ export class CoverUIManager {
               : `Cover overridden`;
 
         indicatorHtml += rollNote(
-          'sf2e-visioner-cover-override-indicator',
+          'sf2e-sightlines-cover-override-indicator',
           `${tooltipText}: ${originalLabel} → ${finalLabel}`,
           `${coverChip(originalDetected)}${CHANGED_TO}${coverChip(finalState)}`,
         );
@@ -366,7 +366,7 @@ export class CoverUIManager {
         const tooltipText = `Manual cover applied: ${coverLabel}${coverBonus > 0 ? ` (+${coverBonus})` : ''}`;
 
         indicatorHtml += rollNote(
-          'sf2e-visioner-cover-manual-indicator',
+          'sf2e-sightlines-cover-manual-indicator',
           tooltipText,
           `<i class="fas fa-hand-paper" inert></i>${coverChip(state)}`,
         );
@@ -379,7 +379,7 @@ export class CoverUIManager {
           const blockerNames = Array.from(blockerNameSet).join(', ');
           const tooltip = `Rule element prevented ${blockerNames} from granting cover`;
           indicatorHtml += rollNote(
-            'sf2e-visioner-cover-rule-element-indicator',
+            'sf2e-sightlines-cover-rule-element-indicator',
             tooltip,
             '<i class="fas fa-magic" inert></i><i class="fas fa-ban" inert></i>',
           );
@@ -398,7 +398,7 @@ export class CoverUIManager {
             `(${preventedModifier} AC penalty prevented)`;
 
           indicatorHtml += rollNote(
-            'sf2e-visioner-off-guard-suppression-indicator',
+            'sf2e-sightlines-off-guard-suppression-indicator',
             tooltip,
             '<i class="fas fa-book" inert></i><i class="fas fa-user-shield" inert></i>',
           );
@@ -412,14 +412,14 @@ export class CoverUIManager {
           const finalLabel = getCoverLabel(finalState);
           const sourceList = Array.isArray(sources) ? sources.join(', ') : '';
           const tooltip =
-            game.i18n?.localize?.('SF2E_VISIONER.UI.COVER_ADJUSTMENT_TOOLTIP')
+            game.i18n?.localize?.('SF2E_SIGHTLINES.UI.COVER_ADJUSTMENT_TOOLTIP')
               ?.replace?.('{ORIGINAL}', originalLabel)
               ?.replace?.('{FINAL}', finalLabel)
               ?.replace?.('{SOURCES}', sourceList) ||
             `Cover adjusted by rule element: ${originalLabel} → ${finalLabel}`;
 
           indicatorHtml += rollNote(
-            'sf2e-visioner-cover-adjustment-indicator',
+            'sf2e-sightlines-cover-adjustment-indicator',
             tooltip,
             `<i class="fas fa-wand-magic-sparkles" inert></i>${coverChip(originalState)}${CHANGED_TO}${coverChip(finalState)}`,
           );
@@ -468,7 +468,7 @@ export class CoverUIManager {
         }
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to inject cover override indicator:', e);
+      console.warn('SF2e Sightlines | Failed to inject cover override indicator:', e);
     }
   }
 
@@ -508,7 +508,7 @@ export class CoverUIManager {
         }
       } catch (manualCheckError) {
         console.error(
-          'SF2e Visioner | Could not check manual cover for shouldShow:',
+          'SF2e Sightlines | Could not check manual cover for shouldShow:',
           manualCheckError,
         );
       }
@@ -521,7 +521,7 @@ export class CoverUIManager {
         hasCoverAdjustment
       );
     } catch (e) {
-      console.warn('SF2e Visioner | Error in shouldShowCoverOverrideIndicator:', e);
+      console.warn('SF2e Sightlines | Error in shouldShowCoverOverrideIndicator:', e);
       return false;
     }
   }

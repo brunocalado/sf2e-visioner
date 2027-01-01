@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -406,7 +406,7 @@ export class UnifiedApplyRevert {
    */
   _updateButtonToRevert(button) {
     if (button) {
-      button.textContent = game.i18n.localize('SF2E_VISIONER.UI.REVERT_BUTTON_LABEL');
+      button.textContent = game.i18n.localize('SF2E_SIGHTLINES.UI.REVERT_BUTTON_LABEL');
       button.classList.remove('apply');
       button.classList.add('revert');
       button.disabled = false;
@@ -419,7 +419,7 @@ export class UnifiedApplyRevert {
    */
   _updateButtonToApply(button) {
     if (button) {
-      button.textContent = game.i18n.localize('SF2E_VISIONER.UI.APPLY_BUTTON_LABEL');
+      button.textContent = game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_BUTTON_LABEL');
       button.classList.remove('revert');
       button.classList.add('apply');
       button.disabled = false;

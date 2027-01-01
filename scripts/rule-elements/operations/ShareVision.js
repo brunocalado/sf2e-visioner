@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ export class ShareVision {
       }
 
       if (!actor) {
-        console.warn(`SF2e Visioner | Could not resolve actor: ${actorUuid}`);
+        console.warn(`SF2e Sightlines | Could not resolve actor: ${actorUuid}`);
         return null;
       }
 
@@ -37,14 +37,14 @@ export class ShareVision {
 
       if (!tokens || tokens.length === 0) {
         console.warn(
-          `SF2e Visioner | Actor ${actor.name} has no tokens in current scene (${canvas.scene?.name})`,
+          `SF2e Sightlines | Actor ${actor.name} has no tokens in current scene (${canvas.scene?.name})`,
         );
         return null;
       }
 
       return tokens[0].id;
     } catch (error) {
-      console.error(`SF2e Visioner | Failed to resolve actor UUID: ${actorUuid}`, error);
+      console.error(`SF2e Sightlines | Failed to resolve actor UUID: ${actorUuid}`, error);
       return null;
     }
   }
@@ -56,14 +56,14 @@ export class ShareVision {
    */
   static async applyShareVision(operation, subjectToken) {
     if (!subjectToken) {
-      console.warn('SF2e Visioner | No subject token provided to applyShareVision');
+      console.warn('SF2e Sightlines | No subject token provided to applyShareVision');
       return;
     }
 
     const { mode = 'one-way', masterActorUuid, source, predicate } = operation;
 
     if (!masterActorUuid) {
-      console.warn('SF2e Visioner | shareVision requires a masterActorUuid');
+      console.warn('SF2e Sightlines | shareVision requires a masterActorUuid');
       return;
     }
 
@@ -76,14 +76,14 @@ export class ShareVision {
 
     const validModes = ['one-way', 'two-way', 'replace', 'reverse'];
     if (!validModes.includes(mode)) {
-      console.warn(`SF2e Visioner | Invalid shareVision mode: ${mode}`);
+      console.warn(`SF2e Sightlines | Invalid shareVision mode: ${mode}`);
       return;
     }
 
     const sceneTokenId = this.getSceneTokenIdFromActorUuid(masterActorUuid);
 
     if (!sceneTokenId) {
-      console.warn(`SF2e Visioner | Could not resolve master actor UUID: ${masterActorUuid}`);
+      console.warn(`SF2e Sightlines | Could not resolve master actor UUID: ${masterActorUuid}`);
       return;
     }
 
@@ -115,7 +115,7 @@ export class ShareVision {
         scheduleCanvasPerceptionUpdate({ initializeVision: true, refreshLighting: true });
       }
     } catch (error) {
-      console.error('SF2e Visioner | Failed to apply shareVision:', error);
+      console.error('SF2e Sightlines | Failed to apply shareVision:', error);
     }
   }
 
@@ -126,7 +126,7 @@ export class ShareVision {
    */
   static async removeShareVision(operation, subjectToken) {
     if (!subjectToken) {
-      console.warn('SF2e Visioner | No subject token provided to removeShareVision');
+      console.warn('SF2e Sightlines | No subject token provided to removeShareVision');
       return;
     }
 
@@ -163,7 +163,7 @@ export class ShareVision {
         scheduleCanvasPerceptionUpdate({ initializeVision: true, refreshLighting: true });
       }
     } catch (error) {
-      console.error('SF2e Visioner | Failed to remove shareVision:', error);
+      console.error('SF2e Sightlines | Failed to remove shareVision:', error);
     }
   }
 }

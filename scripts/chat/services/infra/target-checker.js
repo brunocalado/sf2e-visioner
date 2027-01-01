@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -239,7 +239,7 @@ function checkSeekTargets(actionData, potentialTargets, checkContext) {
           const seekerRank = checkContext.getSeekerPerceptionRank();
           if (!(Number.isFinite(seekerRank) && seekerRank >= minRank)) {
             // Not enough proficiency: indicate special row action state and skip as a valid seek target
-            actionData._visionerSeekProficiencyBlocked = true;
+            actionData._sightlinesSeekProficiencyBlocked = true;
             continue;
           }
         }
@@ -260,7 +260,7 @@ function checkSeekTargets(actionData, potentialTargets, checkContext) {
             const seekerRank = checkContext.getSeekerPerceptionRank();
             if (!(Number.isFinite(seekerRank) && seekerRank >= minRank)) {
               // Not enough proficiency: indicate special row action state and skip as a valid seek target
-              actionData._visionerSeekProficiencyBlocked = true;
+              actionData._sightlinesSeekProficiencyBlocked = true;
               continue;
             }
           }
@@ -310,7 +310,7 @@ function checkSneakTargets(actionData, potentialTargets) {
 }
 
 function checkDiversionTargets(actionData, potentialTargets) {
-  const { discoverDiversionObservers } = game.sf2eVisionerCache?.createADiversion || {};
+  const { discoverDiversionObservers } = game.sf2eSightlinesCache?.createADiversion || {};
   try {
     if (discoverDiversionObservers) {
       const observers = discoverDiversionObservers(actionData.actor);

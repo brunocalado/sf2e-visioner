@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -110,7 +110,7 @@ async function resolveOriginalVisibility({
 
     return getDefaultNewStateFor('sneak', current, originalOutcome) || current;
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to calculate original enhanced outcome:', error);
+    console.warn('SF2e Sightlines | Failed to calculate original enhanced outcome:', error);
     return getDefaultNewStateFor('sneak', current, originalOutcome) || current;
   }
 }
@@ -141,7 +141,7 @@ export async function resolveSneakVisibilityOutcome({
     });
   } catch (error) {
     console.warn(
-      'SF2e Visioner | Enhanced outcome determination failed, using standard logic:',
+      'SF2e Sightlines | Enhanced outcome determination failed, using standard logic:',
       error,
     );
     displayed = {

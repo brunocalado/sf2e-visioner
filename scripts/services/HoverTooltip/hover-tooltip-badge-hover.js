@@ -1,15 +1,15 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3.
  */
 
-export const TOOLTIP_BADGE_SELECTOR = '[data-sf2e-visioner-tooltip-badge]';
+export const TOOLTIP_BADGE_SELECTOR = '[data-sf2e-sightlines-tooltip-badge]';
 
 export function markTooltipBadgeElement(element) {
-  element.dataset.sf2eVisionerTooltipBadge = 'true';
+  element.dataset.sf2eSightlinesTooltipBadge = 'true';
   return element;
 }
 

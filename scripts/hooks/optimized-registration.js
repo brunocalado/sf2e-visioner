@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -103,7 +103,7 @@ export function registerHooks() {
           const isGM = !!game.user?.isGM;
 
           for (const tool of tokenTools) {
-            if (tool.name === 'sf2e-visioner-token-tool') {
+            if (tool.name === 'sf2e-sightlines-token-tool') {
               tool.visible = isGM && selected.length > 0;
             }
           }

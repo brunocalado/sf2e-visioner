@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -191,7 +191,7 @@ export async function toggleEncounterFilter(event, button) {
   app.encounterOnly = !app.encounterOnly;
   const newTargets = getSceneTargets(app.observer, app.encounterOnly);
   if (newTargets.length === 0 && app.encounterOnly) {
-    ui.notifications.info(game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.NO_ENCOUNTER_TOKENS', { moduleId: MODULE_ID }));
+    ui.notifications.info(game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.NO_ENCOUNTER_TOKENS', { moduleId: MODULE_ID }));
     app.encounterOnly = false;
     return;
   }

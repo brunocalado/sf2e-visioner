@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,13 +7,13 @@
  */
 
 /**
- * Constants and configuration for SF2e Visioner
+ * Constants and configuration for SF2e Sightlines
  */
 
-export const MODULE_ID = 'sf2e-visioner';
+export const MODULE_ID = 'sf2e-sightlines';
 
 // The module that holds the shared look. Its tokens, fonts and .sf-* components reach only what
-// carries this class, so every root Visioner draws has it beside its own.
+// carries this class, so every root Sightlines draws has it beside its own.
 export const TOOLKIT_ID = 'sf2e-toolkit';
 
 // Its starship battles keep the ships in a dock beside the deck, where cover means nothing.
@@ -27,7 +27,7 @@ export const UPSTREAM_MODULE_ID = 'pf2e-visioner';
 // The system's id scopes its flags, settings, assets and packs. Its globals and hooks do not follow it:
 // they are still `game.pf2e`, `CONFIG.PF2E` and `pf2e.*`, shared with Pathfinder's code.
 export const SYSTEM_ID = 'sf2e';
-export const MODULE_TITLE = 'SF2e Visioner';
+export const MODULE_TITLE = 'SF2e Sightlines';
 
 /**
  * Visibility state enum values - string constants for visibility states
@@ -74,7 +74,7 @@ export const SenseType = {
  */
 export const VISIBILITY_STATES = {
   avs: {
-    label: 'SF2E_VISIONER.VISIBILITY_STATES.avs',
+    label: 'SF2E_SIGHTLINES.VISIBILITY_STATES.avs',
     pf2eCondition: null,
     scope: 'generic',
     manual: true,
@@ -85,7 +85,7 @@ export const VISIBILITY_STATES = {
     cssClass: 'visibility-avs',
   },
   observed: {
-    label: 'SF2E_VISIONER.VISIBILITY_STATES.observed',
+    label: 'SF2E_SIGHTLINES.VISIBILITY_STATES.observed',
     pf2eCondition: null,
     scope: 'generic',
     manual: true,
@@ -95,8 +95,8 @@ export const VISIBILITY_STATES = {
     cssClass: 'visibility-observed',
   },
   concealed: {
-    label: 'SF2E_VISIONER.VISIBILITY_STATES.concealed',
-    manualLabel: 'SF2E_VISIONER.VISIBILITY_STATES.observed_concealed',
+    label: 'SF2E_SIGHTLINES.VISIBILITY_STATES.concealed',
+    manualLabel: 'SF2E_SIGHTLINES.VISIBILITY_STATES.observed_concealed',
     pf2eCondition: 'concealed',
     scope: 'generic',
     manual: true,
@@ -106,7 +106,7 @@ export const VISIBILITY_STATES = {
     cssClass: 'visibility-concealed',
   },
   hidden: {
-    label: 'SF2E_VISIONER.VISIBILITY_STATES.hidden',
+    label: 'SF2E_SIGHTLINES.VISIBILITY_STATES.hidden',
     pf2eCondition: 'hidden',
     scope: 'generic',
     manual: true,
@@ -116,7 +116,7 @@ export const VISIBILITY_STATES = {
     cssClass: 'visibility-hidden',
   },
   undetected: {
-    label: 'SF2E_VISIONER.VISIBILITY_STATES.undetected',
+    label: 'SF2E_SIGHTLINES.VISIBILITY_STATES.undetected',
     pf2eCondition: 'undetected',
     scope: 'generic',
     manual: true,
@@ -126,7 +126,7 @@ export const VISIBILITY_STATES = {
     cssClass: 'visibility-undetected',
   },
   unnoticed: {
-    label: 'SF2E_VISIONER.VISIBILITY_STATES.unnoticed',
+    label: 'SF2E_SIGHTLINES.VISIBILITY_STATES.unnoticed',
     pf2eCondition: null,
     scope: 'encounter',
     manual: false,
@@ -155,7 +155,7 @@ export function getVisibilityStateLabelKey(state, { manual = false } = {}) {
  */
 export const COVER_STATES = {
   none: {
-    label: 'SF2E_VISIONER.COVER_STATES.none',
+    label: 'SF2E_SIGHTLINES.COVER_STATES.none',
     pf2eCondition: null,
     icon: 'fas fa-shield-slash',
     color: 'var(--cover-none)', // Grey
@@ -166,7 +166,7 @@ export const COVER_STATES = {
     canHide: false,
   },
   lesser: {
-    label: 'SF2E_VISIONER.COVER_STATES.lesser',
+    label: 'SF2E_SIGHTLINES.COVER_STATES.lesser',
     pf2eCondition: 'lesser-cover',
     icon: 'fa-regular fa-shield',
     color: 'var(--cover-lesser)', // Dull cyan
@@ -177,7 +177,7 @@ export const COVER_STATES = {
     canHide: false,
   },
   standard: {
-    label: 'SF2E_VISIONER.COVER_STATES.standard',
+    label: 'SF2E_SIGHTLINES.COVER_STATES.standard',
     pf2eCondition: 'cover',
     icon: 'fas fa-shield-alt',
     color: 'var(--cover-standard)', // Cyan
@@ -188,7 +188,7 @@ export const COVER_STATES = {
     canHide: true,
   },
   greater: {
-    label: 'SF2E_VISIONER.COVER_STATES.greater',
+    label: 'SF2E_SIGHTLINES.COVER_STATES.greater',
     pf2eCondition: 'greater-cover',
     icon: 'fas fa-shield',
     color: 'var(--cover-greater)', // Bright cyan
@@ -239,8 +239,8 @@ export const CANVAS_LABEL_FONT = '"SF2eT JetBrains Mono", monospace';
  */
 export const SPECIAL_SENSES = {
   vision: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.vision',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.vision_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.vision',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.vision_description',
     type: 'precise',
     defaultRange: Infinity,
     detectsLiving: true,
@@ -252,8 +252,8 @@ export const SPECIAL_SENSES = {
   },
   // Vision senses commonly used in PF2e
   darkvision: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.darkvision',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.darkvision_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.darkvision',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.darkvision_description',
     type: 'precise',
     defaultRange: Infinity, // No range limit by default
     detectsLiving: true,
@@ -264,8 +264,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   'greater-darkvision': {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.greater_darkvision',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.greater_darkvision_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.greater_darkvision',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.greater_darkvision_description',
     type: 'precise',
     defaultRange: Infinity,
     detectsLiving: true,
@@ -276,8 +276,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   'low-light-vision': {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.low_light_vision',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.low_light_vision_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.low_light_vision',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.low_light_vision_description',
     type: 'precise',
     defaultRange: Infinity,
     detectsLiving: true,
@@ -288,8 +288,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   lowlightvision: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.low_light_vision',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.low_light_vision_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.low_light_vision',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.low_light_vision_description',
     type: 'precise',
     defaultRange: Infinity,
     detectsLiving: true,
@@ -300,8 +300,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   'infrared-vision': {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.infrared_vision',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.infrared_vision_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.infrared_vision',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.infrared_vision_description',
     type: 'precise',
     defaultRange: Infinity,
     detectsLiving: true,
@@ -312,8 +312,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   lifesense: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.lifesense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.lifesense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.lifesense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.lifesense_description',
     type: 'imprecise',
     defaultRange: 10,
     detectsLiving: true, // Vitality energy - most creature types
@@ -324,8 +324,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   thoughtsense: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.thoughtsense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.thoughtsense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.thoughtsense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.thoughtsense_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -336,8 +336,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   echolocation: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.echolocation',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.echolocation_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.echolocation',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.echolocation_description',
     type: 'precise', // Precise hearing
     defaultRange: 40,
     detectsLiving: true,
@@ -348,8 +348,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   truesight: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.truesight',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.truesight_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.truesight',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.truesight_description',
     type: 'precise',
     defaultRange: Infinity,
     detectsLiving: true,
@@ -360,8 +360,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   'see-invisibility': {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.see_the_unseen',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.see_the_unseen_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.see_the_unseen',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.see_the_unseen_description',
     type: 'precise',
     defaultRange: Infinity,
     detectsLiving: true,
@@ -372,8 +372,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   tremorsense: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.tremorsense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.tremorsense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.tremorsense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.tremorsense_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -384,8 +384,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   scent: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.scent',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.scent_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.scent',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.scent_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -396,8 +396,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   bloodsense: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.bloodsense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.bloodsense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.bloodsense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.bloodsense_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -408,8 +408,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   magicsense: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.magicsense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.magicsense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.magicsense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.magicsense_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -420,8 +420,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   'electromagnetic-sense': {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.electromagnetic_sense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.electromagnetic_sense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.electromagnetic_sense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.electromagnetic_sense_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -432,8 +432,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   'motion-sense': {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.motion_sense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.motion_sense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.motion_sense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.motion_sense_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -444,8 +444,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   spiritsense: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.spiritsense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.spiritsense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.spiritsense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.spiritsense_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -456,8 +456,8 @@ export const SPECIAL_SENSES = {
     hasRangeLimit: true,
   },
   wavesense: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.wavesense',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.wavesense_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.wavesense',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.wavesense_description',
     type: 'imprecise',
     defaultRange: 30,
     detectsLiving: true,
@@ -469,8 +469,8 @@ export const SPECIAL_SENSES = {
   },
   // Generic hearing (distinct from echolocation)
   hearing: {
-    label: 'SF2E_VISIONER.SPECIAL_SENSES.hearing',
-    description: 'SF2E_VISIONER.SPECIAL_SENSES.hearing_description',
+    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.hearing',
+    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.hearing_description',
     type: 'imprecise',
     defaultRange: Infinity,
     detectsLiving: true,
@@ -494,7 +494,7 @@ export const SNEAK_FLAGS = {
  */
 export const DEFAULT_SETTINGS = {
   visibilityV2MigrationVersion: {
-    name: 'SF2e Visioner Visibility V2 Migration Version',
+    name: 'SF2e Sightlines Visibility V2 Migration Version',
     hint: 'Internal migration marker for canonical perception profile storage.',
     scope: 'world',
     config: false,
@@ -505,8 +505,8 @@ export const DEFAULT_SETTINGS = {
 
   // Visibility Indicators
   hiddenWallsEnabled: {
-    name: 'SF2E_VISIONER.SETTINGS.HIDDEN_WALLS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.HIDDEN_WALLS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.HIDDEN_WALLS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.HIDDEN_WALLS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -515,8 +515,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   hiddenTilesEnabled: {
-    name: 'SF2E_VISIONER.SETTINGS.HIDDEN_TILES.name',
-    hint: 'SF2E_VISIONER.SETTINGS.HIDDEN_TILES.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.HIDDEN_TILES.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.HIDDEN_TILES.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -525,8 +525,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   extinguishLightWhenSwimming: {
-    name: 'SF2E_VISIONER.SETTINGS.EXTINGUISH_LIGHT_SWIMMING.name',
-    hint: 'SF2E_VISIONER.SETTINGS.EXTINGUISH_LIGHT_SWIMMING.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.EXTINGUISH_LIGHT_SWIMMING.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.EXTINGUISH_LIGHT_SWIMMING.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -535,8 +535,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   relightHeldLightWhenLeavingSwimming: {
-    name: 'SF2E_VISIONER.SETTINGS.RELIGHT_LIGHT_LEAVING_SWIMMING.name',
-    hint: 'SF2E_VISIONER.SETTINGS.RELIGHT_LIGHT_LEAVING_SWIMMING.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.RELIGHT_LIGHT_LEAVING_SWIMMING.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.RELIGHT_LIGHT_LEAVING_SWIMMING.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -545,8 +545,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   systemConditionOverrides: {
-    name: 'SF2E_VISIONER.SETTINGS.SYSTEM_CONDITION_OVERRIDES.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SYSTEM_CONDITION_OVERRIDES.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SYSTEM_CONDITION_OVERRIDES.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SYSTEM_CONDITION_OVERRIDES.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -555,8 +555,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   stealthBreakingActionConsequences: {
-    name: 'SF2E_VISIONER.SETTINGS.STEALTH_BREAKING_ACTION_CONSEQUENCES.name',
-    hint: 'SF2E_VISIONER.SETTINGS.STEALTH_BREAKING_ACTION_CONSEQUENCES.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.STEALTH_BREAKING_ACTION_CONSEQUENCES.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.STEALTH_BREAKING_ACTION_CONSEQUENCES.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -565,8 +565,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   enableHoverTooltips: {
-    name: 'SF2E_VISIONER.SETTINGS.ENABLE_HOVER_TOOLTIPS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.ENABLE_HOVER_TOOLTIPS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.ENABLE_HOVER_TOOLTIPS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.ENABLE_HOVER_TOOLTIPS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -575,8 +575,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   allowPlayerTooltips: {
-    name: 'SF2E_VISIONER.SETTINGS.ALLOW_PLAYER_TOOLTIPS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.ALLOW_PLAYER_TOOLTIPS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.ALLOW_PLAYER_TOOLTIPS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.ALLOW_PLAYER_TOOLTIPS.hint',
     scope: 'client',
     config: true,
     restricted: true,
@@ -585,8 +585,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   hoverExplain: {
-    name: 'SF2E_VISIONER.SETTINGS.HOVER_EXPLAIN.name',
-    hint: 'SF2E_VISIONER.SETTINGS.HOVER_EXPLAIN.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.HOVER_EXPLAIN.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.HOVER_EXPLAIN.hint',
     scope: 'client',
     config: true,
     restricted: false,
@@ -595,8 +595,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   playerHoverExplain: {
-    name: 'SF2E_VISIONER.SETTINGS.PLAYER_HOVER_EXPLAIN.name',
-    hint: 'SF2E_VISIONER.SETTINGS.PLAYER_HOVER_EXPLAIN.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.PLAYER_HOVER_EXPLAIN.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.PLAYER_HOVER_EXPLAIN.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -605,25 +605,25 @@ export const DEFAULT_SETTINGS = {
   },
 
   tooltipFontSize: {
-    name: 'SF2E_VISIONER.SETTINGS.TOOLTIP_FONT_SIZE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.TOOLTIP_FONT_SIZE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_FONT_SIZE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_FONT_SIZE.hint',
     scope: 'client',
     config: true,
     restricted: false,
     type: String,
     choices: {
-      tiny: 'SF2E_VISIONER.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.tiny',
-      small: 'SF2E_VISIONER.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.small',
-      medium: 'SF2E_VISIONER.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.medium',
-      large: 'SF2E_VISIONER.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.large',
-      xlarge: 'SF2E_VISIONER.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.xlarge',
+      tiny: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.tiny',
+      small: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.small',
+      medium: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.medium',
+      large: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.large',
+      xlarge: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_FONT_SIZE.CHOICES.xlarge',
     },
     default: 'medium',
   },
 
   tooltipBadgeOpensManager: {
-    name: 'SF2E_VISIONER.SETTINGS.TOOLTIP_BADGE_OPENS_MANAGER.name',
-    hint: 'SF2E_VISIONER.SETTINGS.TOOLTIP_BADGE_OPENS_MANAGER.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_BADGE_OPENS_MANAGER.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.TOOLTIP_BADGE_OPENS_MANAGER.hint',
     scope: 'client',
     config: true,
     restricted: false,
@@ -633,41 +633,41 @@ export const DEFAULT_SETTINGS = {
 
   // AVS changes indicator floating button size
   avsChangesIndicatorSize: {
-    name: 'SF2E_VISIONER.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.hint',
     scope: 'client',
     config: true,
     restricted: false, // players can choose their preferred size
     type: String,
     choices: {
-      small: 'SF2E_VISIONER.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.CHOICES.small',
-      medium: 'SF2E_VISIONER.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.CHOICES.medium',
-      large: 'SF2E_VISIONER.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.CHOICES.large',
-      xlarge: 'SF2E_VISIONER.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.CHOICES.xlarge',
+      small: 'SF2E_SIGHTLINES.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.CHOICES.small',
+      medium: 'SF2E_SIGHTLINES.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.CHOICES.medium',
+      large: 'SF2E_SIGHTLINES.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.CHOICES.large',
+      xlarge: 'SF2E_SIGHTLINES.SETTINGS.AVS_CHANGES_INDICATOR_SIZE.CHOICES.xlarge',
     },
     default: 'medium',
   },
 
   // Shared vision indicator floating button size
   sharedVisionIndicatorSize: {
-    name: 'SF2E_VISIONER.SETTINGS.SHARED_VISION_INDICATOR_SIZE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SHARED_VISION_INDICATOR_SIZE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SHARED_VISION_INDICATOR_SIZE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SHARED_VISION_INDICATOR_SIZE.hint',
     scope: 'client',
     config: true,
     restricted: false,
     type: String,
     choices: {
-      small: 'SF2E_VISIONER.SETTINGS.SHARED_VISION_INDICATOR_SIZE.CHOICES.small',
-      medium: 'SF2E_VISIONER.SETTINGS.SHARED_VISION_INDICATOR_SIZE.CHOICES.medium',
-      large: 'SF2E_VISIONER.SETTINGS.SHARED_VISION_INDICATOR_SIZE.CHOICES.large',
-      xlarge: 'SF2E_VISIONER.SETTINGS.SHARED_VISION_INDICATOR_SIZE.CHOICES.xlarge',
+      small: 'SF2E_SIGHTLINES.SETTINGS.SHARED_VISION_INDICATOR_SIZE.CHOICES.small',
+      medium: 'SF2E_SIGHTLINES.SETTINGS.SHARED_VISION_INDICATOR_SIZE.CHOICES.medium',
+      large: 'SF2E_SIGHTLINES.SETTINGS.SHARED_VISION_INDICATOR_SIZE.CHOICES.large',
+      xlarge: 'SF2E_SIGHTLINES.SETTINGS.SHARED_VISION_INDICATOR_SIZE.CHOICES.xlarge',
     },
     default: 'small',
   },
 
   blockPlayerTargetTooltips: {
-    name: 'SF2E_VISIONER.SETTINGS.REMOVE_PLAYER_TARGET_TOOLTIPS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.REMOVE_PLAYER_TARGET_TOOLTIPS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.REMOVE_PLAYER_TARGET_TOOLTIPS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.REMOVE_PLAYER_TARGET_TOOLTIPS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -678,8 +678,8 @@ export const DEFAULT_SETTINGS = {
 
   // Auto-Visibility System
   autoVisibilityEnabled: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_VISIBILITY_ENABLED.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_VISIBILITY_ENABLED.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_VISIBILITY_ENABLED.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_VISIBILITY_ENABLED.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -688,8 +688,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   suppressAvsGmVisionWarning: {
-    name: 'SF2E_VISIONER.SETTINGS.AVS_GM_VISION_WARNING_SUPPRESS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AVS_GM_VISION_WARNING_SUPPRESS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AVS_GM_VISION_WARNING_SUPPRESS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AVS_GM_VISION_WARNING_SUPPRESS.hint',
     scope: 'client',
     config: true,
     restricted: true,
@@ -698,8 +698,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   autoVisibilityDebugMode: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_VISIBILITY_DEBUG_MODE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_VISIBILITY_DEBUG_MODE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_VISIBILITY_DEBUG_MODE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_VISIBILITY_DEBUG_MODE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -708,8 +708,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   avsOnlyInCombat: {
-    name: 'SF2E_VISIONER.SETTINGS.AVS_ONLY_IN_COMBAT.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AVS_ONLY_IN_COMBAT.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AVS_ONLY_IN_COMBAT.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AVS_ONLY_IN_COMBAT.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -718,8 +718,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   enableStealthInitiativeVisibility: {
-    name: 'SF2E_VISIONER.SETTINGS.ENABLE_STEALTH_INITIATIVE_VISIBILITY.name',
-    hint: 'SF2E_VISIONER.SETTINGS.ENABLE_STEALTH_INITIATIVE_VISIBILITY.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.ENABLE_STEALTH_INITIATIVE_VISIBILITY.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.ENABLE_STEALTH_INITIATIVE_VISIBILITY.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -728,8 +728,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   raisePcShieldsWhenDefending: {
-    name: 'SF2E_VISIONER.SETTINGS.RAISE_PC_SHIELDS_WHEN_DEFENDING.name',
-    hint: 'SF2E_VISIONER.SETTINGS.RAISE_PC_SHIELDS_WHEN_DEFENDING.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.RAISE_PC_SHIELDS_WHEN_DEFENDING.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.RAISE_PC_SHIELDS_WHEN_DEFENDING.hint',
     scope: 'world',
     config: false,
     restricted: true,
@@ -738,8 +738,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   disableLineOfSightCalculation: {
-    name: 'SF2E_VISIONER.SETTINGS.DISABLE_LINE_OF_SIGHT.name',
-    hint: 'SF2E_VISIONER.SETTINGS.DISABLE_LINE_OF_SIGHT.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.DISABLE_LINE_OF_SIGHT.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.DISABLE_LINE_OF_SIGHT.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -748,8 +748,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   avsOverrideValidationOnTurnChange: {
-    name: 'SF2E_VISIONER.SETTINGS.AVS_OVERRIDE_VALIDATION_ON_TURN_CHANGE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AVS_OVERRIDE_VALIDATION_ON_TURN_CHANGE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AVS_OVERRIDE_VALIDATION_ON_TURN_CHANGE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AVS_OVERRIDE_VALIDATION_ON_TURN_CHANGE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -758,8 +758,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   avsSkipTimedOverrideValidation: {
-    name: 'SF2E_VISIONER.SETTINGS.AVS_SKIP_TIMED_OVERRIDE_VALIDATION.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AVS_SKIP_TIMED_OVERRIDE_VALIDATION.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AVS_SKIP_TIMED_OVERRIDE_VALIDATION.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AVS_SKIP_TIMED_OVERRIDE_VALIDATION.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -768,8 +768,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   peripheralVisionEnabled: {
-    name: 'SF2E_VISIONER.SETTINGS.PERIPHERAL_VISION_ENABLED.name',
-    hint: 'SF2E_VISIONER.SETTINGS.PERIPHERAL_VISION_ENABLED.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.PERIPHERAL_VISION_ENABLED.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.PERIPHERAL_VISION_ENABLED.hint',
     scope: 'client',
     config: true,
     restricted: false,
@@ -778,8 +778,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   peripheralVisionStrength: {
-    name: 'SF2E_VISIONER.SETTINGS.PERIPHERAL_VISION_STRENGTH.name',
-    hint: 'SF2E_VISIONER.SETTINGS.PERIPHERAL_VISION_STRENGTH.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.PERIPHERAL_VISION_STRENGTH.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.PERIPHERAL_VISION_STRENGTH.hint',
     scope: 'client',
     config: true,
     restricted: false,
@@ -793,8 +793,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   visionProfilesEnabled: {
-    name: 'SF2E_VISIONER.SETTINGS.VISION_PROFILES_ENABLED.name',
-    hint: 'SF2E_VISIONER.SETTINGS.VISION_PROFILES_ENABLED.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.VISION_PROFILES_ENABLED.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.VISION_PROFILES_ENABLED.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -803,28 +803,28 @@ export const DEFAULT_SETTINGS = {
   },
 
   defaultVisionProfile: {
-    name: 'SF2E_VISIONER.SETTINGS.DEFAULT_VISION_PROFILE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.DEFAULT_VISION_PROFILE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.DEFAULT_VISION_PROFILE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.DEFAULT_VISION_PROFILE.hint',
     scope: 'world',
     config: true,
     restricted: true,
     type: String,
     choices: {
-      auto: 'SF2E_VISIONER.IMMERSIVE.PROFILES.auto',
-      default: 'SF2E_VISIONER.IMMERSIVE.PROFILES.default',
-      human: 'SF2E_VISIONER.IMMERSIVE.PROFILES.human',
-      elf: 'SF2E_VISIONER.IMMERSIVE.PROFILES.elf',
-      dwarf: 'SF2E_VISIONER.IMMERSIVE.PROFILES.dwarf',
-      canid: 'SF2E_VISIONER.IMMERSIVE.PROFILES.canid',
-      felid: 'SF2E_VISIONER.IMMERSIVE.PROFILES.felid',
-      owl: 'SF2E_VISIONER.IMMERSIVE.PROFILES.owl',
+      auto: 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES.auto',
+      default: 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES.default',
+      human: 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES.human',
+      elf: 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES.elf',
+      dwarf: 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES.dwarf',
+      canid: 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES.canid',
+      felid: 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES.felid',
+      owl: 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES.owl',
     },
     default: 'auto',
   },
 
   darkAdaptationEnabled: {
-    name: 'SF2E_VISIONER.SETTINGS.DARK_ADAPTATION_ENABLED.name',
-    hint: 'SF2E_VISIONER.SETTINGS.DARK_ADAPTATION_ENABLED.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.DARK_ADAPTATION_ENABLED.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.DARK_ADAPTATION_ENABLED.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -833,8 +833,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   darkAdaptationSeconds: {
-    name: 'SF2E_VISIONER.SETTINGS.DARK_ADAPTATION_SECONDS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.DARK_ADAPTATION_SECONDS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.DARK_ADAPTATION_SECONDS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.DARK_ADAPTATION_SECONDS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -848,8 +848,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   nightEyesGlimpse: {
-    name: 'SF2E_VISIONER.SETTINGS.NIGHT_EYES_GLIMPSE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.NIGHT_EYES_GLIMPSE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.NIGHT_EYES_GLIMPSE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.NIGHT_EYES_GLIMPSE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -858,8 +858,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   nightEyesSilhouette: {
-    name: 'SF2E_VISIONER.SETTINGS.NIGHT_EYES_SILHOUETTE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.NIGHT_EYES_SILHOUETTE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.NIGHT_EYES_SILHOUETTE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.NIGHT_EYES_SILHOUETTE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -868,8 +868,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   animaterWindowLight: {
-    name: 'SF2E_VISIONER.SETTINGS.ANIMATER_WINDOW_LIGHT.name',
-    hint: 'SF2E_VISIONER.SETTINGS.ANIMATER_WINDOW_LIGHT.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.ANIMATER_WINDOW_LIGHT.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.ANIMATER_WINDOW_LIGHT.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -878,8 +878,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   visionEdgeSoftness: {
-    name: 'SF2E_VISIONER.SETTINGS.VISION_EDGE_SOFTNESS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.VISION_EDGE_SOFTNESS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.VISION_EDGE_SOFTNESS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.VISION_EDGE_SOFTNESS.hint',
     scope: 'client',
     config: true,
     restricted: false,
@@ -894,8 +894,8 @@ export const DEFAULT_SETTINGS = {
 
   // Camera Vision Aggregation
   enableCameraVisionAggregation: {
-    name: 'SF2E_VISIONER.SETTINGS.ENABLE_CAMERA_VISION_AGGREGATION.name',
-    hint: 'SF2E_VISIONER.SETTINGS.ENABLE_CAMERA_VISION_AGGREGATION.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.ENABLE_CAMERA_VISION_AGGREGATION.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.ENABLE_CAMERA_VISION_AGGREGATION.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -905,8 +905,8 @@ export const DEFAULT_SETTINGS = {
 
   // Token Filtering
   ignoreAllies: {
-    name: 'SF2E_VISIONER.SETTINGS.IGNORE_ALLIES_DEFAULT.name',
-    hint: 'SF2E_VISIONER.SETTINGS.IGNORE_ALLIES_DEFAULT.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.IGNORE_ALLIES_DEFAULT.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.IGNORE_ALLIES_DEFAULT.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -914,23 +914,23 @@ export const DEFAULT_SETTINGS = {
     default: true,
   },
   hideHiddenTokenHealthEstimates: {
-    name: 'SF2E_VISIONER.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.name',
-    hint: 'SF2E_VISIONER.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.hint',
     scope: 'world',
     config: true,
     restricted: true,
     type: String,
     choices: {
-      off: 'SF2E_VISIONER.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.CHOICES.off',
-      players: 'SF2E_VISIONER.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.CHOICES.players',
-      all: 'SF2E_VISIONER.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.CHOICES.all',
+      off: 'SF2E_SIGHTLINES.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.CHOICES.off',
+      players: 'SF2E_SIGHTLINES.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.CHOICES.players',
+      all: 'SF2E_SIGHTLINES.SETTINGS.HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES.CHOICES.all',
     },
     default: 'off',
   },
   // Visual filter: hide Foundry-hidden tokens in UIs
   hideFoundryHiddenTokens: {
-    name: 'SF2E_VISIONER.SETTINGS.HIDE_FOUNDRY_HIDDEN_TOKENS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.HIDE_FOUNDRY_HIDDEN_TOKENS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.HIDE_FOUNDRY_HIDDEN_TOKENS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.HIDE_FOUNDRY_HIDDEN_TOKENS.hint',
     scope: 'client',
     config: true,
     restricted: true,
@@ -939,8 +939,8 @@ export const DEFAULT_SETTINGS = {
   },
   // Sneak End Position Qualification
   sneakAllowHiddenUndetectedEndPosition: {
-    name: 'SF2E_VISIONER.SETTINGS.SNEAK_ALLOW_HIDDEN_UNDETECTED_END_POSITION.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SNEAK_ALLOW_HIDDEN_UNDETECTED_END_POSITION.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SNEAK_ALLOW_HIDDEN_UNDETECTED_END_POSITION.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SNEAK_ALLOW_HIDDEN_UNDETECTED_END_POSITION.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -949,8 +949,8 @@ export const DEFAULT_SETTINGS = {
   },
   // Token Filtering
   enableAllTokensVision: {
-    name: 'SF2E_VISIONER.SETTINGS.ENABLE_ALL_TOKENS_VISION.name',
-    hint: 'SF2E_VISIONER.SETTINGS.ENABLE_ALL_TOKENS_VISION.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.ENABLE_ALL_TOKENS_VISION.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.ENABLE_ALL_TOKENS_VISION.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -959,8 +959,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   gmObserverView: {
-    name: 'SF2E_VISIONER.SETTINGS.GM_OBSERVER_VIEW.name',
-    hint: 'SF2E_VISIONER.SETTINGS.GM_OBSERVER_VIEW.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.GM_OBSERVER_VIEW.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.GM_OBSERVER_VIEW.hint',
     scope: 'client',
     config: true,
     restricted: true,
@@ -969,8 +969,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   showGmObserverViewIndicator: {
-    name: 'SF2E_VISIONER.SETTINGS.SHOW_GM_OBSERVER_VIEW_INDICATOR.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SHOW_GM_OBSERVER_VIEW_INDICATOR.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SHOW_GM_OBSERVER_VIEW_INDICATOR.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SHOW_GM_OBSERVER_VIEW_INDICATOR.hint',
     scope: 'client',
     config: true,
     restricted: true,
@@ -979,8 +979,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   showGmObserverWallHighlights: {
-    name: 'SF2E_VISIONER.SETTINGS.SHOW_GM_OBSERVER_WALL_HIGHLIGHTS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SHOW_GM_OBSERVER_WALL_HIGHLIGHTS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SHOW_GM_OBSERVER_WALL_HIGHLIGHTS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SHOW_GM_OBSERVER_WALL_HIGHLIGHTS.hint',
     scope: 'client',
     config: true,
     restricted: true,
@@ -989,8 +989,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   gmObserverViewDarknessOpacity: {
-    name: 'SF2E_VISIONER.SETTINGS.GM_OBSERVER_VIEW_DARKNESS_OPACITY.name',
-    hint: 'SF2E_VISIONER.SETTINGS.GM_OBSERVER_VIEW_DARKNESS_OPACITY.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.GM_OBSERVER_VIEW_DARKNESS_OPACITY.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.GM_OBSERVER_VIEW_DARKNESS_OPACITY.hint',
     scope: 'client',
     config: true,
     restricted: true,
@@ -1005,8 +1005,8 @@ export const DEFAULT_SETTINGS = {
 
   // Loot DCs
   lootStealthDC: {
-    name: 'SF2E_VISIONER.SETTINGS.LOOT_STEALTH_DC.name',
-    hint: 'SF2E_VISIONER.SETTINGS.LOOT_STEALTH_DC.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.LOOT_STEALTH_DC.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.LOOT_STEALTH_DC.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1016,8 +1016,8 @@ export const DEFAULT_SETTINGS = {
 
   // Walls DCs
   wallStealthDC: {
-    name: 'SF2E_VISIONER.SETTINGS.WALL_STEALTH_DC.name',
-    hint: 'SF2E_VISIONER.SETTINGS.WALL_STEALTH_DC.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.WALL_STEALTH_DC.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.WALL_STEALTH_DC.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1027,8 +1027,8 @@ export const DEFAULT_SETTINGS = {
 
   // Include additional object types in managers
   includeLootActors: {
-    name: 'SF2E_VISIONER.SETTINGS.INCLUDE_LOOT_ACTORS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.INCLUDE_LOOT_ACTORS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.INCLUDE_LOOT_ACTORS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.INCLUDE_LOOT_ACTORS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1036,8 +1036,8 @@ export const DEFAULT_SETTINGS = {
     default: true,
   },
   defaultEncounterFilter: {
-    name: 'SF2E_VISIONER.SETTINGS.DEFAULT_ENCOUNTER_FILTER.name',
-    hint: 'SF2E_VISIONER.SETTINGS.DEFAULT_ENCOUNTER_FILTER.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.DEFAULT_ENCOUNTER_FILTER.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.DEFAULT_ENCOUNTER_FILTER.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1047,8 +1047,8 @@ export const DEFAULT_SETTINGS = {
 
   // Seek Action Settings
   seekUseTemplate: {
-    name: 'SF2E_VISIONER.SETTINGS.SEEK_USE_TEMPLATE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SEEK_USE_TEMPLATE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SEEK_USE_TEMPLATE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SEEK_USE_TEMPLATE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1057,8 +1057,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   seekTemplateSkipDialog: {
-    name: 'SF2E_VISIONER.SETTINGS.SEEK_TEMPLATE_SKIP_DIALOG.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SEEK_TEMPLATE_SKIP_DIALOG.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SEEK_TEMPLATE_SKIP_DIALOG.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SEEK_TEMPLATE_SKIP_DIALOG.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1067,8 +1067,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   seekTemplateMaxPlacementDistance: {
-    name: 'SF2E_VISIONER.SETTINGS.SEEK_TEMPLATE_MAX_PLACEMENT_DISTANCE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SEEK_TEMPLATE_MAX_PLACEMENT_DISTANCE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SEEK_TEMPLATE_MAX_PLACEMENT_DISTANCE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SEEK_TEMPLATE_MAX_PLACEMENT_DISTANCE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1083,8 +1083,8 @@ export const DEFAULT_SETTINGS = {
 
 
   limitSeekRangeInCombat: {
-    name: 'SF2E_VISIONER.SETTINGS.LIMIT_SEEK_RANGE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.LIMIT_SEEK_RANGE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.LIMIT_SEEK_RANGE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.LIMIT_SEEK_RANGE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1094,8 +1094,8 @@ export const DEFAULT_SETTINGS = {
 
   // Seek range limitation outside of combat
   limitSeekRangeOutOfCombat: {
-    name: 'SF2E_VISIONER.SETTINGS.LIMIT_SEEK_RANGE_OUT_OF_COMBAT.name',
-    hint: 'SF2E_VISIONER.SETTINGS.LIMIT_SEEK_RANGE_OUT_OF_COMBAT.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.LIMIT_SEEK_RANGE_OUT_OF_COMBAT.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.LIMIT_SEEK_RANGE_OUT_OF_COMBAT.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1104,8 +1104,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   customSeekDistance: {
-    name: 'SF2E_VISIONER.SETTINGS.CUSTOM_SEEK_DISTANCE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.CUSTOM_SEEK_DISTANCE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.CUSTOM_SEEK_DISTANCE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.CUSTOM_SEEK_DISTANCE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1115,8 +1115,8 @@ export const DEFAULT_SETTINGS = {
 
   // Separate distance for out-of-combat seeks
   customSeekDistanceOutOfCombat: {
-    name: 'SF2E_VISIONER.SETTINGS.CUSTOM_SEEK_DISTANCE_OOC.name',
-    hint: 'SF2E_VISIONER.SETTINGS.CUSTOM_SEEK_DISTANCE_OOC.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.CUSTOM_SEEK_DISTANCE_OOC.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.CUSTOM_SEEK_DISTANCE_OOC.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1126,8 +1126,8 @@ export const DEFAULT_SETTINGS = {
 
   // Interface Settings
   useHudButton: {
-    name: 'SF2E_VISIONER.SETTINGS.TOKEN_HUD_BUTTON.name',
-    hint: 'SF2E_VISIONER.SETTINGS.TOKEN_HUD_BUTTON.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.TOKEN_HUD_BUTTON.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.TOKEN_HUD_BUTTON.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1136,8 +1136,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   searchHudButton: {
-    name: 'SF2E_VISIONER.SETTINGS.SEARCH_HUD_BUTTON.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SEARCH_HUD_BUTTON.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SEARCH_HUD_BUTTON.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SEARCH_HUD_BUTTON.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1145,10 +1145,10 @@ export const DEFAULT_SETTINGS = {
     default: true,
   },
 
-  // Show Visioner tools in Tokens and Walls scene controls
-  showVisionerSceneTools: {
-    name: 'SF2E_VISIONER.SETTINGS.VISIONER_SCENE_CONTROLS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.VISIONER_SCENE_CONTROLS.hint',
+  // Show Sightlines tools in Tokens and Walls scene controls
+  showSightlinesSceneTools: {
+    name: 'SF2E_SIGHTLINES.SETTINGS.SIGHTLINES_SCENE_CONTROLS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SIGHTLINES_SCENE_CONTROLS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1158,8 +1158,8 @@ export const DEFAULT_SETTINGS = {
 
   // Hidden Wall Indicator Width (half width in pixels)
   hiddenWallIndicatorWidth: {
-    name: 'SF2E_VISIONER.SETTINGS.HIDDEN_WALL_INDICATOR_WIDTH.name',
-    hint: 'SF2E_VISIONER.SETTINGS.HIDDEN_WALL_INDICATOR_WIDTH.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.HIDDEN_WALL_INDICATOR_WIDTH.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.HIDDEN_WALL_INDICATOR_WIDTH.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1174,8 +1174,8 @@ export const DEFAULT_SETTINGS = {
 
   // Dim Lighting Threshold
   dimLightingThreshold: {
-    name: 'SF2E_VISIONER.SETTINGS.DIM_LIGHTING_THRESHOLD.name',
-    hint: 'SF2E_VISIONER.SETTINGS.DIM_LIGHTING_THRESHOLD.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.DIM_LIGHTING_THRESHOLD.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.DIM_LIGHTING_THRESHOLD.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1190,8 +1190,8 @@ export const DEFAULT_SETTINGS = {
 
   // Token Manager
   integrateRollOutcome: {
-    name: 'SF2E_VISIONER.SETTINGS.MANAGER_ROLL_COMPARISON.name',
-    hint: 'SF2E_VISIONER.SETTINGS.MANAGER_ROLL_COMPARISON.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.MANAGER_ROLL_COMPARISON.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.MANAGER_ROLL_COMPARISON.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1200,25 +1200,25 @@ export const DEFAULT_SETTINGS = {
   },
 
   flankingSizeRule: {
-    name: 'SF2E_VISIONER.SETTINGS.FLANKING_SIZE_RULE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.FLANKING_SIZE_RULE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.FLANKING_SIZE_RULE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.FLANKING_SIZE_RULE.hint',
     scope: 'world',
     config: false,
     restricted: true,
     type: String,
     choices: {
-      raw: 'SF2E_VISIONER.SETTINGS.FLANKING_SIZE_RULE.CHOICES.raw',
-      anySquare: 'SF2E_VISIONER.SETTINGS.FLANKING_SIZE_RULE.CHOICES.anySquare',
-      anyCorner: 'SF2E_VISIONER.SETTINGS.FLANKING_SIZE_RULE.CHOICES.anyCorner',
-      oppositeArcs: 'SF2E_VISIONER.SETTINGS.FLANKING_SIZE_RULE.CHOICES.oppositeArcs',
-      lineThrough: 'SF2E_VISIONER.SETTINGS.FLANKING_SIZE_RULE.CHOICES.lineThrough',
+      raw: 'SF2E_SIGHTLINES.SETTINGS.FLANKING_SIZE_RULE.CHOICES.raw',
+      anySquare: 'SF2E_SIGHTLINES.SETTINGS.FLANKING_SIZE_RULE.CHOICES.anySquare',
+      anyCorner: 'SF2E_SIGHTLINES.SETTINGS.FLANKING_SIZE_RULE.CHOICES.anyCorner',
+      oppositeArcs: 'SF2E_SIGHTLINES.SETTINGS.FLANKING_SIZE_RULE.CHOICES.oppositeArcs',
+      lineThrough: 'SF2E_SIGHTLINES.SETTINGS.FLANKING_SIZE_RULE.CHOICES.lineThrough',
     },
     default: 'raw',
   },
 
   autoCover: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1226,8 +1226,8 @@ export const DEFAULT_SETTINGS = {
     default: true,
   },
   computeCoverAtCombatStart: {
-    name: 'SF2E_VISIONER.SETTINGS.COMPUTE_COVER_AT_COMBAT_START.name',
-    hint: 'SF2E_VISIONER.SETTINGS.COMPUTE_COVER_AT_COMBAT_START.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.COMPUTE_COVER_AT_COMBAT_START.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.COMPUTE_COVER_AT_COMBAT_START.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1237,23 +1237,23 @@ export const DEFAULT_SETTINGS = {
 
   // Auto-Cover behavior tuning
   autoCoverTokenIntersectionMode: {
-    name: 'SF2E_VISIONER.SETTINGS.TOKEN_INTERSECTION_MODE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.TOKEN_INTERSECTION_MODE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.TOKEN_INTERSECTION_MODE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.TOKEN_INTERSECTION_MODE.hint',
     scope: 'world',
     config: true,
     restricted: true,
     type: String,
     choices: {
-      any: 'SF2E_VISIONER.SETTINGS.TOKEN_INTERSECTION_MODE.CHOICES.any',
-      length10: 'SF2E_VISIONER.SETTINGS.TOKEN_INTERSECTION_MODE.CHOICES.length10',
-      coverage: 'SF2E_VISIONER.SETTINGS.TOKEN_INTERSECTION_MODE.CHOICES.coverage',
-      tactical: 'SF2E_VISIONER.SETTINGS.TOKEN_INTERSECTION_MODE.CHOICES.tactical',
+      any: 'SF2E_SIGHTLINES.SETTINGS.TOKEN_INTERSECTION_MODE.CHOICES.any',
+      length10: 'SF2E_SIGHTLINES.SETTINGS.TOKEN_INTERSECTION_MODE.CHOICES.length10',
+      coverage: 'SF2E_SIGHTLINES.SETTINGS.TOKEN_INTERSECTION_MODE.CHOICES.coverage',
+      tactical: 'SF2E_SIGHTLINES.SETTINGS.TOKEN_INTERSECTION_MODE.CHOICES.tactical',
     },
     default: 'length10',
   },
   autoCoverIgnoreUndetected: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_UNDETECTED.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_UNDETECTED.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_UNDETECTED.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_UNDETECTED.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1262,8 +1262,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   autoCoverVisualizationOnlyInEncounter: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_VISUALIZATION_COMBAT_ONLY.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_VISUALIZATION_COMBAT_ONLY.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_VISUALIZATION_COMBAT_ONLY.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_VISUALIZATION_COMBAT_ONLY.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1271,8 +1271,8 @@ export const DEFAULT_SETTINGS = {
     default: true,
   },
   autoCoverVisualizationRespectFogForGM: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_GM_RESPECT_FOG.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_GM_RESPECT_FOG.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_GM_RESPECT_FOG.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_GM_RESPECT_FOG.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1280,8 +1280,8 @@ export const DEFAULT_SETTINGS = {
     default: false,
   },
   autoCoverIgnoreDead: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_DEAD.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_DEAD.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_DEAD.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_DEAD.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1289,8 +1289,8 @@ export const DEFAULT_SETTINGS = {
     default: true,
   },
   slowDoorStepDegrees: {
-    name: 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_STEP_DEGREES.name',
-    hint: 'SF2E_VISIONER.SETTINGS.SLOW_DOOR_STEP_DEGREES.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SLOW_DOOR_STEP_DEGREES.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SLOW_DOOR_STEP_DEGREES.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1299,8 +1299,8 @@ export const DEFAULT_SETTINGS = {
     range: { min: 1, max: 45, step: 1 },
   },
   peekSlitAngle: {
-    name: 'SF2E_VISIONER.SETTINGS.PEEK_SLIT_ANGLE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.PEEK_SLIT_ANGLE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.PEEK_SLIT_ANGLE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.PEEK_SLIT_ANGLE.hint',
     scope: 'world',
     config: false,
     restricted: true,
@@ -1308,8 +1308,8 @@ export const DEFAULT_SETTINGS = {
     default: 10,
   },
   peekSweepAngle: {
-    name: 'SF2E_VISIONER.SETTINGS.PEEK_SWEEP_ANGLE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.PEEK_SWEEP_ANGLE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.PEEK_SWEEP_ANGLE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.PEEK_SWEEP_ANGLE.hint',
     scope: 'world',
     config: false,
     restricted: true,
@@ -1317,8 +1317,8 @@ export const DEFAULT_SETTINGS = {
     default: 20,
   },
   peekRange: {
-    name: 'SF2E_VISIONER.SETTINGS.PEEK_RANGE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.PEEK_RANGE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.PEEK_RANGE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.PEEK_RANGE.hint',
     scope: 'world',
     config: false,
     restricted: true,
@@ -1326,8 +1326,8 @@ export const DEFAULT_SETTINGS = {
     default: 0,
   },
   requireGmApprovalForDoorPeek: {
-    name: 'SF2E_VISIONER.SETTINGS.REQUIRE_GM_APPROVAL_FOR_DOOR_PEEK.name',
-    hint: 'SF2E_VISIONER.SETTINGS.REQUIRE_GM_APPROVAL_FOR_DOOR_PEEK.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.REQUIRE_GM_APPROVAL_FOR_DOOR_PEEK.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.REQUIRE_GM_APPROVAL_FOR_DOOR_PEEK.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1335,8 +1335,8 @@ export const DEFAULT_SETTINGS = {
     default: false,
   },
   allDoorsPeekable: {
-    name: 'SF2E_VISIONER.SETTINGS.ALL_DOORS_PEEKABLE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.ALL_DOORS_PEEKABLE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.ALL_DOORS_PEEKABLE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.ALL_DOORS_PEEKABLE.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1344,23 +1344,23 @@ export const DEFAULT_SETTINGS = {
     default: false,
   },
   playerPeekBlockMode: {
-    name: 'SF2E_VISIONER.SETTINGS.PLAYER_PEEK_BLOCK_MODE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.PLAYER_PEEK_BLOCK_MODE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.PLAYER_PEEK_BLOCK_MODE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.PLAYER_PEEK_BLOCK_MODE.hint',
     scope: 'world',
     config: false,
     restricted: true,
     type: String,
     choices: {
-      none: 'SF2E_VISIONER.PEEK.BLOCK_MODE_NONE',
-      corner: 'SF2E_VISIONER.PEEK.BLOCK_MODE_CORNER',
-      door: 'SF2E_VISIONER.PEEK.BLOCK_MODE_DOOR',
-      both: 'SF2E_VISIONER.PEEK.BLOCK_MODE_BOTH',
+      none: 'SF2E_SIGHTLINES.PEEK.BLOCK_MODE_NONE',
+      corner: 'SF2E_SIGHTLINES.PEEK.BLOCK_MODE_CORNER',
+      door: 'SF2E_SIGHTLINES.PEEK.BLOCK_MODE_DOOR',
+      both: 'SF2E_SIGHTLINES.PEEK.BLOCK_MODE_BOTH',
     },
     default: 'none',
   },
   cornerPeekEnabled: {
-    name: 'SF2E_VISIONER.SETTINGS.CORNER_PEEK_ENABLED.name',
-    hint: 'SF2E_VISIONER.SETTINGS.CORNER_PEEK_ENABLED.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.CORNER_PEEK_ENABLED.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.CORNER_PEEK_ENABLED.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1368,8 +1368,8 @@ export const DEFAULT_SETTINGS = {
     default: true,
   },
   autoCoverIgnoreSmallerTokens: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_SMALLER_TOKENS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_SMALLER_TOKENS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_SMALLER_TOKENS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_SMALLER_TOKENS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1377,8 +1377,8 @@ export const DEFAULT_SETTINGS = {
     default: false,
   },
   autoCoverIgnoreSameSizeTokens: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_SAME_SIZE_TOKENS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_SAME_SIZE_TOKENS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_SAME_SIZE_TOKENS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_SAME_SIZE_TOKENS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1386,8 +1386,8 @@ export const DEFAULT_SETTINGS = {
     default: false,
   },
   autoCoverIgnoreLargerTokens: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_LARGER_TOKENS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_LARGER_TOKENS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_LARGER_TOKENS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_LARGER_TOKENS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1395,8 +1395,8 @@ export const DEFAULT_SETTINGS = {
     default: false,
   },
   autoCoverIgnoreAllies: {
-    name: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_ALLIES.name',
-    hint: 'SF2E_VISIONER.SETTINGS.AUTO_COVER_IGNORE_ALLIES.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_ALLIES.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.AUTO_COVER_IGNORE_ALLIES.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1406,8 +1406,8 @@ export const DEFAULT_SETTINGS = {
 
   // Wall cover thresholds (percentage of the target token blocked by walls)
   wallCoverStandardThreshold: {
-    name: 'SF2E_VISIONER.SETTINGS.WALL_STANDARD_THRESHOLD.name',
-    hint: 'SF2E_VISIONER.SETTINGS.WALL_STANDARD_THRESHOLD.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.WALL_STANDARD_THRESHOLD.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.WALL_STANDARD_THRESHOLD.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1415,8 +1415,8 @@ export const DEFAULT_SETTINGS = {
     default: 50,
   },
   wallCoverGreaterThreshold: {
-    name: 'SF2E_VISIONER.SETTINGS.WALL_GREATER_THRESHOLD.name',
-    hint: 'SF2E_VISIONER.SETTINGS.WALL_GREATER_THRESHOLD.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.WALL_GREATER_THRESHOLD.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.WALL_GREATER_THRESHOLD.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1424,8 +1424,8 @@ export const DEFAULT_SETTINGS = {
     default: 70,
   },
   wallCoverAllowGreater: {
-    name: 'SF2E_VISIONER.SETTINGS.WALLS_ALLOW_GREATER.name',
-    hint: 'SF2E_VISIONER.SETTINGS.WALLS_ALLOW_GREATER.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.WALLS_ALLOW_GREATER.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.WALLS_ALLOW_GREATER.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1433,8 +1433,8 @@ export const DEFAULT_SETTINGS = {
     default: true,
   },
   autoCoverIgnoreProne: {
-    name: 'SF2E_VISIONER.SETTINGS.IGNORE_PRONE_TOKENS.name',
-    hint: 'SF2E_VISIONER.SETTINGS.IGNORE_PRONE_TOKENS.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.IGNORE_PRONE_TOKENS.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.IGNORE_PRONE_TOKENS.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1442,8 +1442,8 @@ export const DEFAULT_SETTINGS = {
     default: false, // the rules do not except prone creatures from giving cover
   },
   keybindingOpensTMInTargetMode: {
-    name: 'SF2E_VISIONER.SETTINGS.KEYBIND_OPEN_MANAGER_TARGET_MODE.name',
-    hint: 'SF2E_VISIONER.SETTINGS.KEYBIND_OPEN_MANAGER_TARGET_MODE.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.KEYBIND_OPEN_MANAGER_TARGET_MODE.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.KEYBIND_OPEN_MANAGER_TARGET_MODE.hint',
     scope: 'world',
     // Deprecated per redesign mockup (removed from UI). Keep for backward compatibility.
     config: false,
@@ -1453,8 +1453,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   debug: {
-    name: 'SF2E_VISIONER.SETTINGS.DEBUG.name',
-    hint: 'SF2E_VISIONER.SETTINGS.DEBUG.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.DEBUG.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.DEBUG.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1463,8 +1463,8 @@ export const DEFAULT_SETTINGS = {
   },
   // Show Quick Edit tool in token controls
   showQuickEditTool: {
-    name: 'SF2E_VISIONER.SETTINGS.VISIONER_QUICK_EDIT_TOOL.name',
-    hint: 'SF2E_VISIONER.SETTINGS.VISIONER_QUICK_EDIT_TOOL.hint',
+    name: 'SF2E_SIGHTLINES.SETTINGS.SIGHTLINES_QUICK_EDIT_TOOL.name',
+    hint: 'SF2E_SIGHTLINES.SETTINGS.SIGHTLINES_QUICK_EDIT_TOOL.hint',
     scope: 'world',
     config: true,
     restricted: true,
@@ -1477,7 +1477,7 @@ export const DEFAULT_SETTINGS = {
  * UI Constants
  */
 export const UI_CONSTANTS = {
-  ENCOUNTER_FILTER_TEXT: 'SF2E_VISIONER.UI.ENCOUNTER_FILTER_TEXT',
+  ENCOUNTER_FILTER_TEXT: 'SF2E_SIGHTLINES.UI.ENCOUNTER_FILTER_TEXT',
 };
 
 /**
@@ -1497,82 +1497,82 @@ export const REALTIME_CHECK_INTERVAL_MS = 30000;
 
 export const KEYBINDINGS = {
   openTokenManager: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.OPEN_TOKEN_MANAGER.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.OPEN_TOKEN_MANAGER.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.OPEN_TOKEN_MANAGER.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.OPEN_TOKEN_MANAGER.hint',
     editable: [{ key: 'KeyV', modifiers: ['Control', 'Shift'] }],
     restricted: true,
   },
   openQuickPanel: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.OPEN_QUICK_PANEL.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.OPEN_QUICK_PANEL.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.OPEN_QUICK_PANEL.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.OPEN_QUICK_PANEL.hint',
     editable: [],
     restricted: true,
   },
   toggleObserverMode: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.TOGGLE_OBSERVER_MODE.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.TOGGLE_OBSERVER_MODE.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.TOGGLE_OBSERVER_MODE.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.TOGGLE_OBSERVER_MODE.hint',
     editable: [{ key: 'KeyO', modifiers: [] }],
     restricted: false,
   },
   holdCoverOverride: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.HOLD_COVER_OVERRIDE.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.HOLD_COVER_OVERRIDE.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.HOLD_COVER_OVERRIDE.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.HOLD_COVER_OVERRIDE.hint',
     // No default binding; user can configure
     editable: [],
     restricted: false,
   },
   showAutoCoverOverlay: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.SHOW_AUTO_COVER_OVERLAY.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.SHOW_AUTO_COVER_OVERLAY.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.SHOW_AUTO_COVER_OVERLAY.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.SHOW_AUTO_COVER_OVERLAY.hint',
     editable: [{ key: 'KeyG', modifiers: [] }],
     restricted: false,
   },
   holdCoverVisualization: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.HOLD_COVER_VISUALIZATION.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.HOLD_COVER_VISUALIZATION.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.HOLD_COVER_VISUALIZATION.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.HOLD_COVER_VISUALIZATION.hint',
     editable: [{ key: 'KeyY', modifiers: [] }],
     restricted: false,
   },
   holdPeek: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.HOLD_PEEK.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.HOLD_PEEK.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.HOLD_PEEK.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.HOLD_PEEK.hint',
     editable: [],
     restricted: false,
   },
   toggleGmObserverView: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.TOGGLE_GM_OBSERVER_VIEW.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.TOGGLE_GM_OBSERVER_VIEW.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.TOGGLE_GM_OBSERVER_VIEW.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.TOGGLE_GM_OBSERVER_VIEW.hint',
     uneditable: [{ key: 'KeyG', modifiers: ['Control'] }],
     editable: [],
     restricted: true,
   },
   holdDoorPeek: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.HOLD_DOOR_PEEK.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.HOLD_DOOR_PEEK.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.HOLD_DOOR_PEEK.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.HOLD_DOOR_PEEK.hint',
     editable: [],
     restricted: false,
   },
   showWallCoverLabels: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.SHOW_WALL_COVER_LABELS.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.SHOW_WALL_COVER_LABELS.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.SHOW_WALL_COVER_LABELS.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.SHOW_WALL_COVER_LABELS.hint',
     editable: [],
     restricted: true,
   },
   openWallManager: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.OPEN_WALL_MANAGER.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.OPEN_WALL_MANAGER.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.OPEN_WALL_MANAGER.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.OPEN_WALL_MANAGER.hint',
     editable: [],
     restricted: true,
   },
   openHazardLootManager: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.OPEN_HAZARD_LOOT_MANAGER.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.OPEN_HAZARD_LOOT_MANAGER.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.OPEN_HAZARD_LOOT_MANAGER.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.OPEN_HAZARD_LOOT_MANAGER.hint',
     editable: [],
     restricted: true,
   },
   showVisibilityFactors: {
-    name: 'SF2E_VISIONER.KEYBINDINGS.SHOW_VISIBILITY_FACTORS.name',
-    hint: 'SF2E_VISIONER.KEYBINDINGS.SHOW_VISIBILITY_FACTORS.hint',
+    name: 'SF2E_SIGHTLINES.KEYBINDINGS.SHOW_VISIBILITY_FACTORS.name',
+    hint: 'SF2E_SIGHTLINES.KEYBINDINGS.SHOW_VISIBILITY_FACTORS.hint',
     editable: [],
     restricted: true,
   },

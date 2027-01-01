@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * ApplicationV2-based Visioner Token Manager
+ * ApplicationV2-based Sightlines Token Manager
  * Handles both visibility and cover management for tokens
  */
 
@@ -38,7 +38,7 @@ import {
   detachSelectionHandlers,
 } from './highlighting.js';
 
-export class VisionerTokenManager extends foundry.applications.api.ApplicationV2 {
+export class SightlinesTokenManager extends foundry.applications.api.ApplicationV2 {
   // Track the current instance to prevent multiple dialogs
   static currentInstance = null;
   static _canvasHoverHandlers = new Map();
@@ -46,50 +46,50 @@ export class VisionerTokenManager extends foundry.applications.api.ApplicationV2
 
   static DEFAULT_OPTIONS = (() => {
     const cfg = JSON.parse(JSON.stringify(TOKEN_MANAGER_DEFAULT_OPTIONS));
-    cfg.form.handler = VisionerTokenManager.formHandler;
+    cfg.form.handler = SightlinesTokenManager.formHandler;
     cfg.actions = {
-      applyCurrent: VisionerTokenManager.applyCurrent,
-      applyBoth: VisionerTokenManager.applyBoth,
-      reset: VisionerTokenManager.resetAll,
-      toggleMode: VisionerTokenManager.toggleMode,
-      toggleEncounterFilter: VisionerTokenManager.toggleEncounterFilter,
+      applyCurrent: SightlinesTokenManager.applyCurrent,
+      applyBoth: SightlinesTokenManager.applyBoth,
+      reset: SightlinesTokenManager.resetAll,
+      toggleMode: SightlinesTokenManager.toggleMode,
+      toggleEncounterFilter: SightlinesTokenManager.toggleEncounterFilter,
       toggleIgnoreAllies: toggleIgnoreAllies,
       toggleIgnoreWalls: toggleIgnoreWalls,
       toggleHideFoundryHidden: toggleHideFoundryHidden,
-      toggleTab: VisionerTokenManager.toggleTab,
-      bulkPCAvs: VisionerTokenManager.bulkSetVisibilityState,
-      bulkPCHidden: VisionerTokenManager.bulkSetVisibilityState,
-      bulkPCUndetected: VisionerTokenManager.bulkSetVisibilityState,
-      bulkPCConcealed: VisionerTokenManager.bulkSetVisibilityState,
-      bulkPCObserved: VisionerTokenManager.bulkSetVisibilityState,
-      bulkNPCAvs: VisionerTokenManager.bulkSetVisibilityState,
-      bulkNPCHidden: VisionerTokenManager.bulkSetVisibilityState,
-      bulkNPCUndetected: VisionerTokenManager.bulkSetVisibilityState,
-      bulkNPCConcealed: VisionerTokenManager.bulkSetVisibilityState,
-      bulkNPCObserved: VisionerTokenManager.bulkSetVisibilityState,
-      bulkHazardsObserved: VisionerTokenManager.bulkSetVisibilityState,
-      bulkHazardsUndetected: VisionerTokenManager.bulkSetVisibilityState,
-      bulkLootObserved: VisionerTokenManager.bulkSetVisibilityState,
-      bulkLootUndetected: VisionerTokenManager.bulkSetVisibilityState,
-      bulkPCNoCover: VisionerTokenManager.bulkSetCoverState,
-      bulkPCLesserCover: VisionerTokenManager.bulkSetCoverState,
-      bulkPCStandardCover: VisionerTokenManager.bulkSetCoverState,
-      bulkPCGreaterCover: VisionerTokenManager.bulkSetCoverState,
-      bulkNPCNoCover: VisionerTokenManager.bulkSetCoverState,
-      bulkNPCLesserCover: VisionerTokenManager.bulkSetCoverState,
-      bulkNPCStandardCover: VisionerTokenManager.bulkSetCoverState,
-      bulkNPCGreaterCover: VisionerTokenManager.bulkSetCoverState,
-      bulkHazardsNoCover: VisionerTokenManager.bulkSetCoverState,
-      bulkHazardsLesserCover: VisionerTokenManager.bulkSetCoverState,
-      bulkHazardsStandardCover: VisionerTokenManager.bulkSetCoverState,
-      bulkHazardsGreaterCover: VisionerTokenManager.bulkSetCoverState,
+      toggleTab: SightlinesTokenManager.toggleTab,
+      bulkPCAvs: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkPCHidden: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkPCUndetected: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkPCConcealed: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkPCObserved: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkNPCAvs: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkNPCHidden: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkNPCUndetected: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkNPCConcealed: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkNPCObserved: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkHazardsObserved: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkHazardsUndetected: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkLootObserved: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkLootUndetected: SightlinesTokenManager.bulkSetVisibilityState,
+      bulkPCNoCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkPCLesserCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkPCStandardCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkPCGreaterCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkNPCNoCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkNPCLesserCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkNPCStandardCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkNPCGreaterCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkHazardsNoCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkHazardsLesserCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkHazardsStandardCover: SightlinesTokenManager.bulkSetCoverState,
+      bulkHazardsGreaterCover: SightlinesTokenManager.bulkSetCoverState,
       bulkWallsObserved: bulkSetWallState,
       bulkWallsHidden: bulkSetWallState,
       bulkTilesObserved: bulkSetWallState,
       bulkTilesHidden: bulkSetWallState,
-      cancelTimer: VisionerTokenManager.cancelTimer,
-      toggleTimersSection: VisionerTokenManager.toggleTimersSection,
-      toggleRowTimer: VisionerTokenManager.toggleRowTimer,
+      cancelTimer: SightlinesTokenManager.cancelTimer,
+      toggleTimersSection: SightlinesTokenManager.toggleTimersSection,
+      toggleRowTimer: SightlinesTokenManager.toggleRowTimer,
     };
     return cfg;
   })();
@@ -135,7 +135,7 @@ export class VisionerTokenManager extends foundry.applications.api.ApplicationV2
     };
 
     // Set this as the current instance
-    VisionerTokenManager.currentInstance = this;
+    SightlinesTokenManager.currentInstance = this;
 
     // Set up auto-refresh when tokens move
     this._setupAutoRefresh();
@@ -144,7 +144,7 @@ export class VisionerTokenManager extends foundry.applications.api.ApplicationV2
   // Bind extracted action handlers to this class once (static initialization)
   static {
     try {
-      bindTokenManagerActions(VisionerTokenManager);
+      bindTokenManagerActions(SightlinesTokenManager);
     } catch (_) {}
   }
 
@@ -473,7 +473,7 @@ export class VisionerTokenManager extends foundry.applications.api.ApplicationV2
       const timer = this._getTimerFromMap(timerMap, obsId, tgtId);
       if (!timer) continue;
       const display = TimedOverrideManager.getRemainingTimeDisplay(timer.timedOverride);
-      const label = game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.ACTIVE_TIMER');
+      const label = game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.ACTIVE_TIMER');
       badge.dataset.tooltip = `${label}: ${display}`;
     }
   }
@@ -523,8 +523,8 @@ export class VisionerTokenManager extends foundry.applications.api.ApplicationV2
     } catch (_) {}
 
     // Clear the current instance reference
-    if (VisionerTokenManager.currentInstance === this) {
-      VisionerTokenManager.currentInstance = null;
+    if (SightlinesTokenManager.currentInstance === this) {
+      SightlinesTokenManager.currentInstance = null;
     }
 
     // Unload lazy CSS to reduce style recalculation overhead
@@ -630,7 +630,7 @@ export class VisionerTokenManager extends foundry.applications.api.ApplicationV2
         },
       });
     } catch (error) {
-      console.error('SF2e Visioner | Error opening timer duration dialog:', error);
+      console.error('SF2e Sightlines | Error opening timer duration dialog:', error);
     }
   }
 
@@ -647,7 +647,7 @@ export class VisionerTokenManager extends foundry.applications.api.ApplicationV2
         const labelEl = btn.querySelector('.row-timer-label');
         if (labelEl) labelEl.remove();
         btn.dataset.tooltip = game.i18n.localize(
-          'SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW',
+          'SF2E_SIGHTLINES.TIMED_OVERRIDE.SET_DURATION_FOR_ROW',
         );
         btn.setAttribute('aria-label', btn.dataset.tooltip);
         return;

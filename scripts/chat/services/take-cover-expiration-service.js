@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,7 +11,7 @@ import { isPrimaryGM } from '../../services/gm-election.js';
 import { notify } from './infra/notifications.js';
 
 const EXPIRATION_FLAG = 'takeCoverExpiration';
-const ACCEPT_ACTION = 'sf2e-visioner-take-cover-expiration-accept';
+const ACCEPT_ACTION = 'sf2e-sightlines-take-cover-expiration-accept';
 // Only while the card is being created: from then on the message itself says that it is pending
 const pendingExpirationPrompts = new Set();
 
@@ -188,10 +188,10 @@ function buildPendingContent({ tokenName, reason }) {
   const safeName = escapeHtml(tokenName);
   const safeReason = escapeHtml(reasonLabel(reason));
   return `
-    <div class="sf2e-visioner-take-cover-expiration-card">
+    <div class="sf2e-sightlines-take-cover-expiration-card">
       <h3><i class="fas fa-shield-alt"></i> Take Cover Should End</h3>
       <p><strong>${safeName}</strong> ${safeReason}. Remove Take Cover and return cover to normal automation?</p>
-      <button type="button" class="visioner-btn visioner-btn-take-cover" data-action="${ACCEPT_ACTION}">
+      <button type="button" class="sightlines-btn sightlines-btn-take-cover" data-action="${ACCEPT_ACTION}">
         <i class="fas fa-check"></i> Remove Take Cover
       </button>
     </div>
@@ -202,7 +202,7 @@ function buildAcceptedContent({ tokenName, reason }) {
   const safeName = escapeHtml(tokenName);
   const safeReason = escapeHtml(reasonLabel(reason));
   return `
-    <div class="sf2e-visioner-take-cover-expiration-card resolved">
+    <div class="sf2e-sightlines-take-cover-expiration-card resolved">
       <h3><i class="fas fa-shield-alt"></i> Take Cover removed</h3>
       <p><strong>${safeName}</strong> ${safeReason}. Take Cover removed.</p>
     </div>

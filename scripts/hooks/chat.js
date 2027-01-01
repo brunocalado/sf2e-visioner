@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,12 +22,12 @@ export function registerChatHooks() {
         .then(({ bindTakeCoverExpirationCard }) => bindTakeCoverExpirationCard(message, element))
         .catch(() => {});
     } catch (e) {
-      console.error('[sf2e-visioner] renderChatMessageHTML handler failed', e);
+      console.error('[sf2e-sightlines] renderChatMessageHTML handler failed', e);
     }
   });
   Hooks.on('deleteChatMessage', (message) => {
     import('../chat/services/take-cover-expiration-service.js')
       .then(({ onDeleteTakeCoverExpirationCard }) => onDeleteTakeCoverExpirationCard(message))
-      .catch((e) => console.error('[sf2e-visioner] deleteChatMessage handler failed', e));
+      .catch((e) => console.error('[sf2e-sightlines] deleteChatMessage handler failed', e));
   });
 }

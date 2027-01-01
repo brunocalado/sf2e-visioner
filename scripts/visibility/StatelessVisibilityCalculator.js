@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -292,9 +292,9 @@ function tremorsenseGroundContactBroken(observer, target) {
     target.movementAction === 'fly' ||
     observerElevation !== targetElevation ||
     observerElevation !== 0;
-  if (globalThis.sf2eVisionerDebugSenses) {
+  if (globalThis.sf2eSightlinesDebugSenses) {
     try {
-      console.warn('[visioner-debug] tremor gate', {
+      console.warn('[sightlines-debug] tremor gate', {
         broken,
         observerElevation,
         targetElevation,
@@ -1006,9 +1006,9 @@ function checkImpreciseSenses(
   workingSenses.sort((a, b) => a.priority - b.priority);
   const best = workingSenses[0];
 
-  if (globalThis.sf2eVisionerDebugSenses) {
+  if (globalThis.sf2eSightlinesDebugSenses) {
     try {
-      console.warn('[visioner-debug] imprecise pick', {
+      console.warn('[sightlines-debug] imprecise pick', {
         impreciseKeys: Object.keys(imprecise),
         working: workingSenses.map((s) => `${s.priority}:${s.detection?.sense ?? 'null'}:${s.state}`),
         best: `${best.detection?.sense ?? 'null'}:${best.state}`,

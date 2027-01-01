@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -244,7 +244,7 @@ export class RuleElementChecker {
 
       return null;
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking distance-based visibility:', error);
+      console.warn('SF2e Sightlines | Error checking distance-based visibility:', error);
       return null;
     }
   }
@@ -445,7 +445,7 @@ export class RuleElementChecker {
 
       return null;
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking rule element override:', error);
+      console.warn('SF2e Sightlines | Error checking rule element override:', error);
       return null;
     }
   }
@@ -638,7 +638,7 @@ export class RuleElementChecker {
 
       return null;
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking visibility replacement:', error);
+      console.warn('SF2e Sightlines | Error checking visibility replacement:', error);
       return null;
     }
   }
@@ -703,7 +703,7 @@ export class RuleElementChecker {
 
       return null;
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking conditional state:', error);
+      console.warn('SF2e Sightlines | Error checking conditional state:', error);
       return null;
     }
   }
@@ -774,7 +774,7 @@ export class RuleElementChecker {
 
       return winner;
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking aura visibility:', error);
+      console.warn('SF2e Sightlines | Error checking aura visibility:', error);
       return null;
     }
   }

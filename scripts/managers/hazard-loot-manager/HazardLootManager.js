@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -338,9 +338,9 @@ function parseManagerForm(form) {
   return updates;
 }
 
-export class VisionerHazardLootManager extends foundry.applications.api.ApplicationV2 {
+export class SightlinesHazardLootManager extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = {
-    id: 'sf2e-visioner-hazard-loot-manager',
+    id: 'sf2e-sightlines-hazard-loot-manager',
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark'],
     window: {
@@ -350,13 +350,13 @@ export class VisionerHazardLootManager extends foundry.applications.api.Applicat
     },
     position: { width: 760, height: 600 },
     actions: {
-      apply: VisionerHazardLootManager._onApply,
-      close: VisionerHazardLootManager._onClose,
-      bulkUndetected: VisionerHazardLootManager._onBulkUndetected,
-      bulkObserved: VisionerHazardLootManager._onBulkObserved,
-      setPartyDC: VisionerHazardLootManager._onSetPartyDC,
-      openSheet: VisionerHazardLootManager._onOpenSheet,
-      selectToken: VisionerHazardLootManager._onSelectToken,
+      apply: SightlinesHazardLootManager._onApply,
+      close: SightlinesHazardLootManager._onClose,
+      bulkUndetected: SightlinesHazardLootManager._onBulkUndetected,
+      bulkObserved: SightlinesHazardLootManager._onBulkObserved,
+      setPartyDC: SightlinesHazardLootManager._onSetPartyDC,
+      openSheet: SightlinesHazardLootManager._onOpenSheet,
+      selectToken: SightlinesHazardLootManager._onSelectToken,
     },
   };
 
@@ -399,7 +399,7 @@ export class VisionerHazardLootManager extends foundry.applications.api.Applicat
 
   static async _onApply(_event, _button) {
     const app = this;
-    const form = app.element?.querySelector?.('form.sf2e-visioner-hazard-loot-manager');
+    const form = app.element?.querySelector?.('form.sf2e-sightlines-hazard-loot-manager');
     if (!form) return app.close();
 
     try {
@@ -408,14 +408,14 @@ export class VisionerHazardLootManager extends foundry.applications.api.Applicat
       const result = await applyHazardLootManagerUpdates(updates);
       if (result.targets > 0) {
         ui.notifications?.info?.(
-          `SF2e Visioner: Updated ${result.targets} hazard/loot token(s).`,
+          `SF2e Sightlines: Updated ${result.targets} hazard/loot token(s).`,
         );
       } else {
-        ui.notifications?.info?.('SF2e Visioner: No hazard/loot changes to apply.');
+        ui.notifications?.info?.('SF2e Sightlines: No hazard/loot changes to apply.');
       }
     } catch (error) {
       console.error(`[${MODULE_ID}] Hazard/Loot Manager apply failed`, error);
-      ui.notifications?.error?.('SF2e Visioner: Failed to apply hazard/loot changes.');
+      ui.notifications?.error?.('SF2e Sightlines: Failed to apply hazard/loot changes.');
     }
   }
 
@@ -469,21 +469,21 @@ export class VisionerHazardLootManager extends foundry.applications.api.Applicat
   }
 
   static async _onBulkUndetected(_event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-hazard-loot-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-hazard-loot-manager');
     this.constructor._setVisibleRows(form, (row) => {
       this.constructor._setRowVisibility(row, 'undetected');
     }, _button);
   }
 
   static async _onBulkObserved(_event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-hazard-loot-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-hazard-loot-manager');
     this.constructor._setVisibleRows(form, (row) => {
       this.constructor._setRowVisibility(row, 'observed');
     }, _button);
   }
 
   static async _onSetPartyDC(_event, button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-hazard-loot-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-hazard-loot-manager');
     const partyDC = Number(button?.dataset?.partyDc);
     if (!form || !Number.isFinite(partyDC)) return;
 

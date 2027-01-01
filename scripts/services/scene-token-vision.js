@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -8,7 +8,7 @@
 
 /**
  * Scene Token Vision off means Foundry uses global scene visibility instead of token vision
- * sources. Visioner visibility/detection behavior must fully defer to Foundry Core in this mode.
+ * sources. Sightlines visibility/detection behavior must fully defer to Foundry Core in this mode.
  *
  * @param {object|null|undefined} scene
  * @returns {boolean}

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,12 +29,12 @@ export const notify = {
 export const log = {
   warn(...args) {
     try {
-      console.warn('[SF2e Visioner]', ...args);
+      console.warn('[SF2e Sightlines]', ...args);
     } catch (_) {}
   },
   error(...args) {
     try {
-      console.error('[SF2e Visioner]', ...args);
+      console.error('[SF2e Sightlines]', ...args);
     } catch (_) {}
   },
 };

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -58,7 +58,7 @@ export async function captureRollTimePosition(message) {
     message.flags[MODULE_ID].rollTimePosition = rollTimePosition;
 
   } catch (error) {
-    console.warn('SF2e Visioner | Error capturing roll-time position:', error);
+    console.warn('SF2e Sightlines | Error capturing roll-time position:', error);
   }
 }
 

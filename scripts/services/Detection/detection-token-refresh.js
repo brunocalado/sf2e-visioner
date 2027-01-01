@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -126,14 +126,14 @@ function applyCurrentViewHardHideAfterCore(token) {
 
 function afterCoreRefresh(token, before) {
   // A nested _applyRenderFlags -> _refreshVisibility pass may leave the inner observer
-  // presentation in place. Remove only Visioner's owned presentation before reading Core truth.
+  // presentation in place. Remove only Sightlines' owned presentation before reading Core truth.
   gmObserverView.beforeCoreTokenRefresh(token);
   // Core may clear the filter without passing through our visibility store.
   // Release only the render flag we own before applying current-view guards.
   if (!detectionFilterOwnsRenderSurface(token)) releaseDetectionFilterPrimaryMesh(token);
   const coreVisible = token?.visible === true;
   const observerViewActive = gmObserverView.isActive();
-  const visionerState = observerViewActive
+  const sightlinesState = observerViewActive
     ? observerViewStateForCurrentView(token, { includeObserved: true })
     : null;
 
@@ -158,7 +158,7 @@ function afterCoreRefresh(token, before) {
   // remembered soundwave after Core has applied those flags so no full-art frame leaks through.
   refreshSoundwavesForActiveMovement(token);
   if (observerViewActive) {
-    gmObserverView.afterCoreTokenRefresh(token, { coreVisible, visionerState });
+    gmObserverView.afterCoreTokenRefresh(token, { coreVisible, sightlinesState });
     enforceControlledLevelTokenRendering(token);
   }
   suppressCurrentViewScentTokenArt(token);

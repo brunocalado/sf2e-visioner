@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ export function registerConcealingAreas() {
     const slug =
       origin?.slug ?? (origin?.uuid ? fromUuidSync(origin.uuid, { strict: false })?.slug : null);
     const tag = CONCEALING_AREAS[slug];
-    const type = `${MODULE_ID}.Sf2eVisionerConcealment`;
+    const type = `${MODULE_ID}.Sf2eSightlinesConcealment`;
     if (!tag || region.behaviors.some((b) => b.type === type)) return;
     await region.createEmbeddedDocuments('RegionBehavior', [
       { type, name: region.name, system: { enabled: true, sourceTags: tag } },

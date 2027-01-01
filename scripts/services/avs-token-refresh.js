@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ export function normalizeAvsTokenIds(tokenIds) {
 
 function getDefaultWindowAutoVisibilitySystem() {
   const root = globalThis.window ?? globalThis;
-  return root?.sf2eVisioner?.services?.autoVisibilitySystem ?? null;
+  return root?.sf2eSightlines?.services?.autoVisibilitySystem ?? null;
 }
 
 async function loadDefaultAutoVisibilitySystem() {

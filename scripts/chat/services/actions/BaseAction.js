@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -373,7 +373,7 @@ export class ActionHandlerBase {
 
           // Attempt fallback to standard application if dual system fails
           if (applicationResult.errors.some((error) => error.includes('fallback'))) {
-            console.warn('SF2e Visioner | Dual system failed, attempting standard application');
+            console.warn('SF2e Sightlines | Dual system failed, attempting standard application');
             return await this.applyChangesWithFallback(filtered, actionData, button);
           }
 
@@ -459,7 +459,7 @@ export class ActionHandlerBase {
 
       cache.set(actionData.messageId, existing.concat([entry]));
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to cache dual system results:', error);
+      console.warn('SF2e Sightlines | Failed to cache dual system results:', error);
     }
   }
 
@@ -484,7 +484,7 @@ export class ActionHandlerBase {
               await AvsOverrideManager.removeOverride(observerId, targetId);
             }
           } catch (error) {
-            console.warn('SF2e Visioner | Failed to remove AVS override during revert:', error);
+            console.warn('SF2e Sightlines | Failed to remove AVS override during revert:', error);
           }
           continue;
         }

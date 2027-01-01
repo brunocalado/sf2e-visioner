@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -62,7 +62,7 @@ export class SeekPreviewDialog extends BaseActionDialog {
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'seek-preview-dialog'], // Keep same class for CSS compatibility
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.SEEK_RESULTS'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.SEEK_RESULTS'),
       icon: 'fas fa-search',
       resizable: true,
     },
@@ -98,7 +98,7 @@ export class SeekPreviewDialog extends BaseActionDialog {
     options.window = {
       ...options.window,
       title:
-        options.window?.title || game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.ACTION_RESULTS'),
+        options.window?.title || game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.ACTION_RESULTS'),
       icon: 'fas fa-search',
     };
 

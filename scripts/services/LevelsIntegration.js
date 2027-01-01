@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -138,7 +138,7 @@ class LevelsIntegration {
       try {
         return !!tokenDoc.includedInLevel(resolvedLevel);
       } catch (error) {
-        console.warn('[SF2e Visioner] Error checking token level inclusion:', error);
+        console.warn('[SF2e Sightlines] Error checking token level inclusion:', error);
       }
     }
 
@@ -252,7 +252,7 @@ class LevelsIntegration {
         reason: 'inactive',
       };
     } catch (error) {
-      console.warn('[SF2e Visioner] Error testing 3D collision:', error);
+      console.warn('[SF2e Sightlines] Error testing 3D collision:', error);
       return {
         mode: this.mode,
         result: false,
@@ -346,7 +346,7 @@ class LevelsIntegration {
 
       return false;
     } catch (error) {
-      console.warn('[SF2e Visioner] Error testing 3D point collision:', error);
+      console.warn('[SF2e Sightlines] Error testing 3D point collision:', error);
       return false;
     }
   }
@@ -371,7 +371,7 @@ class LevelsIntegration {
         reason: 'inactive',
       };
     } catch (error) {
-      console.warn('[SF2e Visioner] Error testing 3D point collision:', error);
+      console.warn('[SF2e Sightlines] Error testing 3D point collision:', error);
       return {
         mode: this.mode,
         result: false,
@@ -430,7 +430,7 @@ class LevelsIntegration {
 
       return collision;
     } catch (error) {
-      console.warn('[SF2e Visioner] Error checking floor/ceiling:', error);
+      console.warn('[SF2e Sightlines] Error checking floor/ceiling:', error);
       return false;
     }
   }
@@ -459,7 +459,7 @@ class LevelsIntegration {
 
       return baseCoverLevel;
     } catch (error) {
-      console.warn('[SF2e Visioner] Error adjusting cover for elevation:', error);
+      console.warn('[SF2e Sightlines] Error adjusting cover for elevation:', error);
       return baseCoverLevel;
     }
   }

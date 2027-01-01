@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,29 +17,29 @@ import AvsOverrideManager from '../chat/services/infra/AvsOverrideManager.js';
 import { loadTokenManagerCSS, loadSharedUICSS } from '../css-loader.js';
 import { setCoverBetween, setVisibilityBetween } from '../utils.js';
 
-export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
+export class SightlinesQuickPanel extends foundry.applications.api.ApplicationV2 {
   static current = null;
   static DEFAULT_OPTIONS = {
-    id: 'sf2e-visioner-quick-panel',
+    id: 'sf2e-sightlines-quick-panel',
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark'],
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.VISIONER_QUICK_PANEL'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.SIGHTLINES_QUICK_PANEL'),
       icon: 'fas fa-bolt',
       resizable: true,
     },
     position: { width: 'auto', height: 'auto' },
     actions: {
-      close: VisionerQuickPanel._onClose,
-      toggleMode: VisionerQuickPanel._onToggleMode,
-      setVisibility: VisionerQuickPanel._onSetVisibility,
-      setCover: VisionerQuickPanel._onSetCover,
-      minimize: VisionerQuickPanel._onMinimize,
-      selectParty: VisionerQuickPanel._onSelectParty,
-      selectEnemies: VisionerQuickPanel._onSelectEnemies,
-      targetParty: VisionerQuickPanel._onTargetParty,
-      targetEnemies: VisionerQuickPanel._onTargetEnemies,
-      clearAll: VisionerQuickPanel._onClearAll,
+      close: SightlinesQuickPanel._onClose,
+      toggleMode: SightlinesQuickPanel._onToggleMode,
+      setVisibility: SightlinesQuickPanel._onSetVisibility,
+      setCover: SightlinesQuickPanel._onSetCover,
+      minimize: SightlinesQuickPanel._onMinimize,
+      selectParty: SightlinesQuickPanel._onSelectParty,
+      selectEnemies: SightlinesQuickPanel._onSelectEnemies,
+      targetParty: SightlinesQuickPanel._onTargetParty,
+      targetEnemies: SightlinesQuickPanel._onTargetEnemies,
+      clearAll: SightlinesQuickPanel._onClearAll,
     },
   };
 
@@ -51,7 +51,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
     this._floatingBtnEl = null;
     this._floatingPos = null;
     try {
-      VisionerQuickPanel.current = this;
+      SightlinesQuickPanel.current = this;
     } catch (_) { }
   }
 
@@ -124,7 +124,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
     await super._onRender(options);
     this._injectHeaderMinimizeButton();
     try {
-      VisionerQuickPanel.current = this;
+      SightlinesQuickPanel.current = this;
     } catch (_) { }
     this._bindAutoRefresh();
   }
@@ -146,7 +146,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
         this._unbindAutoRefresh = null;
       } catch (_) { }
       try {
-        VisionerQuickPanel.current = null;
+        SightlinesQuickPanel.current = null;
       } catch (_) { }
     }
   }
@@ -206,7 +206,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
           try {
             await AvsOverrideManager.removeOverride(obs.document.id, tgt.document.id);
           } catch (e) {
-            console.warn('[sf2e-visioner] quick panel: failed to remove AVS override', e);
+            console.warn('[sf2e-sightlines] quick panel: failed to remove AVS override', e);
           }
         }
         ui.notifications?.info?.(`AVS will now control visibility for ${pairs.length} pair(s).`);
@@ -217,7 +217,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
               source: 'manual_action',
             });
           } catch (e) {
-            console.warn('[sf2e-visioner] quick panel: failed to set AVS overrides', e);
+            console.warn('[sf2e-sightlines] quick panel: failed to set AVS overrides', e);
           }
 
           await setVisibilityBetween(obs, tgt, state);
@@ -225,7 +225,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
         ui.notifications?.info?.(`Applied ${state} to ${pairs.length} pair(s).`);
       }
     } catch (e) {
-      console.error('[sf2e-visioner] quick visibility error', e);
+      console.error('[sf2e-sightlines] quick visibility error', e);
     }
   }
 
@@ -252,13 +252,13 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
         await setCoverBetween(obs, tgt, state);
       }
     } catch (e) {
-      console.error('[sf2e-visioner] quick cover error', e);
+      console.error('[sf2e-sightlines] quick cover error', e);
     }
   }
 
   static async _onSelectParty(_event, _button) {
     try {
-      const partyTokens = VisionerQuickPanel._getPartyTokens();
+      const partyTokens = SightlinesQuickPanel._getPartyTokens();
       if (!partyTokens.length) {
         ui.notifications?.warn?.('No party tokens found in the scene.');
         return;
@@ -294,13 +294,13 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
 
       ui.notifications?.info?.(`Selected ${selectedCount} party token(s).`);
     } catch (e) {
-      console.error('[sf2e-visioner] select party error', e);
+      console.error('[sf2e-sightlines] select party error', e);
     }
   }
 
   static async _onSelectEnemies(_event, _button) {
     try {
-      const enemyTokens = VisionerQuickPanel._getEnemyTokens();
+      const enemyTokens = SightlinesQuickPanel._getEnemyTokens();
       if (!enemyTokens.length) {
         ui.notifications?.warn?.('No enemy tokens found in the scene.');
         return;
@@ -336,13 +336,13 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
 
       ui.notifications?.info?.(`Selected ${selectedCount} enemy token(s).`);
     } catch (e) {
-      console.error('[sf2e-visioner] select enemies error', e);
+      console.error('[sf2e-sightlines] select enemies error', e);
     }
   }
 
   static async _onTargetParty(_event, _button) {
     try {
-      const partyTokens = VisionerQuickPanel._getPartyTokens();
+      const partyTokens = SightlinesQuickPanel._getPartyTokens();
       if (!partyTokens.length) {
         ui.notifications?.warn?.('No party tokens found in the scene.');
         return;
@@ -362,13 +362,13 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
 
       ui.notifications?.info?.(`Targeted ${partyTokens.length} party token(s).`);
     } catch (e) {
-      console.error('[sf2e-visioner] target party error', e);
+      console.error('[sf2e-sightlines] target party error', e);
     }
   }
 
   static async _onTargetEnemies(_event, _button) {
     try {
-      const enemyTokens = VisionerQuickPanel._getEnemyTokens();
+      const enemyTokens = SightlinesQuickPanel._getEnemyTokens();
       if (!enemyTokens.length) {
         ui.notifications?.warn?.('No enemy tokens found in the scene.');
         return;
@@ -388,7 +388,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
 
       ui.notifications?.info?.(`Targeted ${enemyTokens.length} enemy token(s).`);
     } catch (e) {
-      console.error('[sf2e-visioner] target enemies error', e);
+      console.error('[sf2e-sightlines] target enemies error', e);
     }
   }
 
@@ -406,7 +406,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
 
       ui.notifications?.info?.('Cleared all selections and targets.');
     } catch (e) {
-      console.error('[sf2e-visioner] clear all error', e);
+      console.error('[sf2e-sightlines] clear all error', e);
     }
   }
 
@@ -468,12 +468,12 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
         setTimeout(() => this._injectHeaderMinimizeButton(), 50);
         return;
       }
-      if (header.querySelector?.('.sf2e-visioner-minimize')) return;
+      if (header.querySelector?.('.sf2e-sightlines-minimize')) return;
       const closeBtn = header.querySelector?.('[data-action=close], .close, .window-close') || null;
       const btn = document.createElement('button');
       btn.type = 'button';
       // The classes core gives its own header buttons
-      btn.className = 'sf2e-visioner-minimize header-control icon fa-solid fa-window-minimize';
+      btn.className = 'sf2e-sightlines-minimize header-control icon fa-solid fa-window-minimize';
       btn.setAttribute('data-tooltip', 'Minimize');
       btn.setAttribute('aria-label', 'Minimize');
       btn.addEventListener('click', () => {
@@ -494,14 +494,14 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
   _showFloatingButton(pos) {
     try {
       if (this._floatingBtnEl && document.body.contains(this._floatingBtnEl)) return;
-      const existing = document.getElementById('sf2e-visioner-floating-qp');
+      const existing = document.getElementById('sf2e-sightlines-floating-qp');
       if (existing) {
         this._floatingBtnEl = existing;
         return;
       }
 
       const btn = document.createElement('div');
-      btn.id = 'sf2e-visioner-floating-qp';
+      btn.id = 'sf2e-sightlines-floating-qp';
       // It hangs on the body, so it carries both classes itself
       btn.className = `${MODULE_ID} ${TOOLKIT_ID}`;
 
@@ -571,7 +571,7 @@ export class VisionerQuickPanel extends foundry.applications.api.ApplicationV2 {
       document.body.appendChild(btn);
       this._floatingBtnEl = btn;
     } catch (e) {
-      console.error('[sf2e-visioner] quick panel floating button error', e);
+      console.error('[sf2e-sightlines] quick panel floating button error', e);
     }
   }
 

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ const emptyRange = (from = 0, to = 30) => ({ from, to, src: '', start: 0, end: '
 
 export class DoorSoundEditor extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = {
-    id: 'sf2e-visioner-door-sound-editor', tag: 'div',
+    id: 'sf2e-sightlines-door-sound-editor', tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'pv-door-sound-editor'],
     window: { title: 'Door Sound Timeline', icon: 'fas fa-wave-square', resizable: true },
     position: { width: 660, height: 680 },

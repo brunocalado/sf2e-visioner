@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -75,7 +75,7 @@ export async function prepareTakeCoverDialogContext(app, context) {
   context.outcomes = displayOutcomes;
   Object.assign(context, app.buildCommonContext(displayOutcomes));
   context.bulkOverrideLabel =
-    game?.i18n?.localize?.('SF2E_VISIONER.UI.BULK_SET_COVER') || 'Bulk Set Cover';
+    game?.i18n?.localize?.('SF2E_SIGHTLINES.UI.BULK_SET_COVER') || 'Bulk Set Cover';
   context.hideFoundryHidden = !!app.hideFoundryHidden;
   context.ignoreAllies = !!app.ignoreAllies;
   context.filterByDetection = !!app.filterByDetection;

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Token border utilities for VisionerTokenManager
+ * Token border utilities for SightlinesTokenManager
  */
 
 import { CANVAS_LABEL_FONT, CANVAS_SURFACE_COLORS } from '../../constants.js';

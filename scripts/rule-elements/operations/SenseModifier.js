@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -65,7 +65,7 @@ export class SenseModifier {
       await token.actor.update({ 'system.perception.senses': senses });
 
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to update actor senses:', error);
+      console.warn('SF2e Sightlines | Failed to update actor senses:', error);
     }
   }
 
@@ -160,7 +160,7 @@ export class SenseModifier {
       await token.actor.update({ 'system.perception.senses': senses });
 
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to restore actor senses:', error);
+      console.warn('SF2e Sightlines | Failed to restore actor senses:', error);
     }
 
     const currentPerception = token.document.getFlag(MODULE_ID, 'originalPerception') || {};

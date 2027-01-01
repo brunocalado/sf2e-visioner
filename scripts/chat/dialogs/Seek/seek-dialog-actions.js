@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -203,7 +203,7 @@ export async function applySeekChange(app, button) {
             const timedOverride = TimedOverrideManager._buildTimedOverrideData(rowTimerConfig);
             overrideValue = { state: effectiveNewState, timedOverride };
           } catch (error) {
-            console.error('SF2e Visioner | Seek row apply: Failed to build timer:', error);
+            console.error('SF2e Sightlines | Seek row apply: Failed to build timer:', error);
           }
         }
 

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ function resolveSneakingToken(actionData) {
 
 function getRollId(actionData) {
   return (
-    actionData?.context?._visionerRollId ||
+    actionData?.context?._sightlinesRollId ||
     actionData?.context?.rollId ||
     actionData?.message?.flags?.[MODULE_ID]?.rollId ||
     null
@@ -77,7 +77,7 @@ export async function buildSneakAutoCoverData({
         }
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Cover calculation failed for Sneak action:', e);
+      console.warn('SF2e Sightlines | Cover calculation failed for Sneak action:', e);
     }
 
     let originalDetectedState = coverState || 'none';
@@ -111,7 +111,7 @@ export async function buildSneakAutoCoverData({
         }
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Error checking for cover override in Sneak:', e);
+      console.warn('SF2e Sightlines | Error checking for cover override in Sneak:', e);
     }
 
     if (!coverState && !isOverride) return undefined;
@@ -123,7 +123,7 @@ export async function buildSneakAutoCoverData({
       coverSource,
     });
   } catch (e) {
-    console.error('SF2e Visioner | Error in cover calculation for Sneak action:', e);
+    console.error('SF2e Sightlines | Error in cover calculation for Sneak action:', e);
     return undefined;
   }
 }

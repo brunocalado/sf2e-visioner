@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -240,7 +240,7 @@ export class TemplateEventHandler {
                 }
             }
         } catch (e) {
-            console.warn('SF2e Visioner | Failed to create Darkness light for region:', e);
+            console.warn('SF2e Sightlines | Failed to create Darkness light for region:', e);
         }
     }
 
@@ -272,7 +272,7 @@ export class TemplateEventHandler {
 
             await canvas.scene?.updateEmbeddedDocuments?.('AmbientLight', [update]);
         } catch (e) {
-            console.warn('SF2e Visioner | Failed to sync Darkness light for region:', e);
+            console.warn('SF2e Sightlines | Failed to sync Darkness light for region:', e);
         }
     }
 
@@ -294,7 +294,7 @@ export class TemplateEventHandler {
                 /* ignore flag errors */
             }
         } catch (e) {
-            console.warn('SF2e Visioner | Failed to remove Darkness light for region:', e);
+            console.warn('SF2e Sightlines | Failed to remove Darkness light for region:', e);
         }
     }
 

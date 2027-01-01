@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ export class VisionMasterDialog extends foundry.applications.api.ApplicationV2 {
     id: 'pv-vision-master-dialog',
     tag: 'div',
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.TITLE'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.TITLE'),
       icon: 'fas fa-eye',
       resizable: true,
     },
@@ -84,10 +84,10 @@ export class VisionMasterDialog extends foundry.applications.api.ApplicationV2 {
 
   async _renderHTML(_context, _options) {
     const tokens = this._getSceneTokens();
-    const noneLabel = game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.NONE');
-    const panLabel = game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.PAN');
+    const noneLabel = game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.NONE');
+    const panLabel = game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.PAN');
     const cancelLabel = game.i18n.localize('Cancel');
-    const noTokensLabel = game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.NO_TOKENS');
+    const noTokensLabel = game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.NO_TOKENS');
 
     const tokensByActor = new Map();
     for (const t of tokens) {

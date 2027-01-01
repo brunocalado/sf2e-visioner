@@ -19,12 +19,12 @@ effect removes its own and leaves the others.
 
 ## Custom factor labels
 
-Set the optional `label` on an `SF2eVisionerEffect` rule to change the text that
+Set the optional `label` on an `SF2eSightlinesEffect` rule to change the text that
 `getVisibilityFactors` returns for it, which other modules show in chat cards:
 
 ```json
 {
-  "key": "SF2eVisionerEffect",
+  "key": "SF2eSightlinesEffect",
   "label": "Concealing Aura",
   "operations": [{
     "type": "overrideVisibility",

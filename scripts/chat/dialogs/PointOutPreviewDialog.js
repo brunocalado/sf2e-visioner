@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ export class PointOutPreviewDialog extends BaseActionDialog {
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'point-out-preview-dialog'],
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.POINT_OUT_RESULTS'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.POINT_OUT_RESULTS'),
       icon: 'fas fa-hand-point-right',
       resizable: true,
     },

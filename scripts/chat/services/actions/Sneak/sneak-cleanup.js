@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ async function restoreSneakSpeed(token, deps) {
       (await import('../../SneakSpeedService.js')).SneakSpeedService;
     await service.restoreSneakWalkSpeed(token);
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to restore sneak walk speed:', error);
+    console.warn('SF2e Sightlines | Failed to restore sneak walk speed:', error);
   }
 }
 
@@ -30,6 +30,6 @@ export async function clearSneakFlag(actionData, deps = {}) {
     await sneakingToken.document.unsetFlag(MODULE_ID, 'sneak-active');
     await restoreSneakSpeed(sneakingToken, deps);
   } catch (error) {
-    console.error('SF2e Visioner | Error clearing sneak flag:', error);
+    console.error('SF2e Sightlines | Error clearing sneak flag:', error);
   }
 }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,8 +31,8 @@ export class ConsequencesPreviewDialog extends BaseActionDialog {
     // Set localized title before calling super
     if (!options.window) options.window = {};
     const titleKey = attackData?.stealthBreak
-      ? 'SF2E_VISIONER.DIALOG_TITLES.STEALTH_BREAK_CONSEQUENCES'
-      : 'SF2E_VISIONER.DIALOG_TITLES.ATTACK_CONSEQUENCES';
+      ? 'SF2E_SIGHTLINES.DIALOG_TITLES.STEALTH_BREAK_CONSEQUENCES'
+      : 'SF2E_SIGHTLINES.DIALOG_TITLES.ATTACK_CONSEQUENCES';
     options.window.title = game?.i18n?.localize(titleKey) || 'Attack Consequences Results';
 
     super(options);
@@ -71,7 +71,7 @@ export class ConsequencesPreviewDialog extends BaseActionDialog {
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'consequences-preview-dialog'],
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.ATTACK_CONSEQUENCES'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.ATTACK_CONSEQUENCES'),
       icon: 'fas fa-crosshairs',
       resizable: true,
     },

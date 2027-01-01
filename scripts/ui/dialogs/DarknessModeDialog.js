@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ export class DarknessModeDialog extends foundry.applications.api.HandlebarsAppli
         super({
             classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'pv-dialog'],
             window: {
-                title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.DARKNESS_MODE'),
+                title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.DARKNESS_MODE'),
                 icon: 'fas fa-moon',
                 contentClasses: ['pvv-darkness-dialog']
             },

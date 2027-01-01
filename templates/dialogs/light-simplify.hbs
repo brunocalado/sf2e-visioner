@@ -1,29 +1,29 @@
 <div>
   <div class="pv-dialog-body" tabindex="0">
-    <p>{{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.DESCRIPTION"}}</p>
+    <p>{{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.DESCRIPTION"}}</p>
     <div class="pv-option">
       <label class="sf-field">
-        <span class="sf-label">{{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.TOLERANCE"}}</span>
+        <span class="sf-label">{{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.TOLERANCE"}}</span>
         <input type="number" class="sf-input" name="tolerance" min="0" step="0.5" value="{{tolerance}}" />
       </label>
-      <p class="sf-hint">{{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.TOLERANCE_HINT"}}</p>
+      <p class="sf-hint">{{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.TOLERANCE_HINT"}}</p>
     </div>
     <p class="pv-simplify-preview" data-role="preview">
-      {{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.PREVIEW" before=before after=after removed=removed}}
+      {{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.PREVIEW" before=before after=after removed=removed}}
     </p>
-    <p class="sf-hint">{{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.SKIPPED"}}</p>
+    <p class="sf-hint">{{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.SKIPPED"}}</p>
     {{#if hasBackup}}
     <div class="sf-callout">
       <i class="fas fa-clock-rotate-left" inert></i>
-      <span>{{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.BACKUP_AVAILABLE" count=backupCount}}</span>
+      <span>{{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.BACKUP_AVAILABLE" count=backupCount}}</span>
     </div>
     {{/if}}
   </div>
   <footer class="sf-foot">
-    <button type="button" class="sf-btn" data-action="no">{{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.CANCEL"}}</button>
+    <button type="button" class="sf-btn" data-action="no">{{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.CANCEL"}}</button>
     {{#if hasBackup}}
-    <button type="button" class="sf-btn" data-action="undo"><i class="fas fa-undo" inert></i> {{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.UNDO"}}</button>
+    <button type="button" class="sf-btn" data-action="undo"><i class="fas fa-undo" inert></i> {{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.UNDO"}}</button>
     {{/if}}
-    <button type="button" class="sf-btn is-primary" data-action="apply" {{#unless canApply}}disabled{{/unless}}>{{localize "SF2E_VISIONER.LIGHT_SIMPLIFY.APPLY"}}</button>
+    <button type="button" class="sf-btn is-primary" data-action="apply" {{#unless canApply}}disabled{{/unless}}>{{localize "SF2E_SIGHTLINES.LIGHT_SIMPLIFY.APPLY"}}</button>
   </footer>
 </div>

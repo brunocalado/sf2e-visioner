@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -238,7 +238,7 @@ export class EventDrivenVisibilitySystem {
       this.#systemStateProvider.setEnabled(game.settings.get(MODULE_ID, 'autoVisibilityEnabled'));
       await handlers.templateEventHandler?.handleCanvasReady?.();
     } catch (error) {
-      console.error('SF2e Visioner | EventDrivenVisibilitySystem - Initialization failed:', error);
+      console.error('SF2e Sightlines | EventDrivenVisibilitySystem - Initialization failed:', error);
       throw error;
     }
 
@@ -518,7 +518,7 @@ export class EventDrivenVisibilitySystem {
       const { default: AvsOverrideManager } = await import('../../chat/services/infra/AvsOverrideManager.js');
       return await AvsOverrideManager.clearAllOverrides();
     } catch (err) {
-      console.error('SF2e Visioner | clearAllOverrides failed:', err);
+      console.error('SF2e Sightlines | clearAllOverrides failed:', err);
       return false;
     }
   }
@@ -533,7 +533,7 @@ export class EventDrivenVisibilitySystem {
       const { default: AvsOverrideManager } = await import('../../chat/services/infra/AvsOverrideManager.js');
       return await AvsOverrideManager.removeOverride(observerId, targetId);
     } catch (err) {
-      console.error('SF2e Visioner | removeOverride failed:', { observerId, targetId, err });
+      console.error('SF2e Sightlines | removeOverride failed:', { observerId, targetId, err });
       return false;
     }
   }
@@ -544,5 +544,5 @@ export const eventDrivenVisibilitySystem = EventDrivenVisibilitySystem.getInstan
 
 // Make it available globally for other components to access
 if (typeof window !== 'undefined') {
-  window.Sf2eVisionerEventDrivenSystem = eventDrivenVisibilitySystem;
+  window.Sf2eSightlinesEventDrivenSystem = eventDrivenVisibilitySystem;
 }

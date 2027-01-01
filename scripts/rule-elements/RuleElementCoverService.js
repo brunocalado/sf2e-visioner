@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,7 +50,7 @@ export class RuleElementCoverService {
 
       return { allowed: true, ruleElement: null };
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking rule element cover for blocker:', error);
+      console.warn('SF2e Sightlines | Error checking rule element cover for blocker:', error);
       return { allowed: true, ruleElement: null };
     }
   }
@@ -112,7 +112,7 @@ export class RuleElementCoverService {
 
       return null;
     } catch (error) {
-      console.warn('SF2e Visioner | Error getting cover from rule elements:', error);
+      console.warn('SF2e Sightlines | Error getting cover from rule elements:', error);
       return null;
     }
   }

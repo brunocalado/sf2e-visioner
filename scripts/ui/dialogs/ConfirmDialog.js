@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,7 +12,7 @@
 import { MODULE_ID, TOOLKIT_ID } from '../../constants.js';
 import { loadDialogCSS, loadSharedUICSS } from '../../css-loader.js';
 
-export class VisionerConfirmDialog extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
+export class SightlinesConfirmDialog extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
     constructor({
         title = 'Confirm',
         content = '',
@@ -35,7 +35,7 @@ export class VisionerConfirmDialog extends foundry.applications.api.HandlebarsAp
             window: {
                 title,
                 icon: variantIcon,
-                contentClasses: ['visioner-confirm-dialog']
+                contentClasses: ['sightlines-confirm-dialog']
             }
         });
         this._content = content;

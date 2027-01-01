@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -121,11 +121,11 @@ function applyLoweredOrdering(effect, state, observerElevation, tokenSortLayer) 
 }
 
 /**
- * Put persistent, primary-layer Sequencer effects below token art while Visioner is
+ * Put persistent, primary-layer Sequencer effects below token art while Sightlines is
  * presenting a selected observer's AVS view. Sequencer v4 also installs an interface
  * ERASE proxy so effects punch through region highlights; suppress it here so it cannot
- * erase token borders, names, or Visioner's state contours above the lowered effect.
- * Visioner already suppresses Hidden and Undetected token bodies, so this reveals only
+ * erase token borders, names, or Sightlines' state contours above the lowered effect.
+ * Sightlines already suppresses Hidden and Undetected token bodies, so this reveals only
  * Observed/Concealed art.
  */
 export function refreshPersistentSequencerEffectLayering(options = {}) {

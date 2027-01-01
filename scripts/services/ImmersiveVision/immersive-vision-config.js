@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -15,8 +15,8 @@ import {
 } from './sky-presets.js';
 import { VISION_PROFILE_KEYS } from './vision-profiles.js';
 
-const TOKEN_FIELDSET_CLASS = 'sf2e-visioner-vision-profile';
-const SCENE_FIELDSET_CLASS = 'sf2e-visioner-sky-preset';
+const TOKEN_FIELDSET_CLASS = 'sf2e-sightlines-vision-profile';
+const SCENE_FIELDSET_CLASS = 'sf2e-sightlines-sky-preset';
 
 function escapeAttribute(value) {
   return String(value).replace(/"/g, '&quot;');
@@ -58,20 +58,20 @@ export function injectVisionProfileField(app, root) {
   panel.appendChild(
     buildFieldset({
       className: TOKEN_FIELDSET_CLASS,
-      legend: localize('SF2E_VISIONER.IMMERSIVE.PROFILE.legend'),
+      legend: localize('SF2E_SIGHTLINES.IMMERSIVE.PROFILE.legend'),
       name: `flags.${MODULE_ID}.visionProfile`,
-      options: buildSelectOptions(VISION_PROFILE_KEYS, selected, 'SF2E_VISIONER.IMMERSIVE.PROFILES', localize),
-      hint: localize('SF2E_VISIONER.IMMERSIVE.PROFILE.hint'),
+      options: buildSelectOptions(VISION_PROFILE_KEYS, selected, 'SF2E_SIGHTLINES.IMMERSIVE.PROFILES', localize),
+      hint: localize('SF2E_SIGHTLINES.IMMERSIVE.PROFILE.hint'),
     }),
   );
 }
 
 function skyPresetHint(scene, animaterControlled, localize) {
-  if (animaterControlled) return localize('SF2E_VISIONER.IMMERSIVE.SKY.animaterControlled');
+  if (animaterControlled) return localize('SF2E_SIGHTLINES.IMMERSIVE.SKY.animaterControlled');
   const clockWarning = sceneSyncsDarknessWithClock(scene)
-    ? ` ${localize('SF2E_VISIONER.IMMERSIVE.SKY.clockWarning')}`
+    ? ` ${localize('SF2E_SIGHTLINES.IMMERSIVE.SKY.clockWarning')}`
     : '';
-  return `${localize('SF2E_VISIONER.IMMERSIVE.SKY.hint')}${clockWarning}`;
+  return `${localize('SF2E_SIGHTLINES.IMMERSIVE.SKY.hint')}${clockWarning}`;
 }
 
 export function injectSkyPresetField(app, root) {
@@ -85,12 +85,12 @@ export function injectSkyPresetField(app, root) {
   panel.appendChild(
     buildFieldset({
       className: SCENE_FIELDSET_CLASS,
-      legend: localize('SF2E_VISIONER.IMMERSIVE.SKY.legend'),
+      legend: localize('SF2E_SIGHTLINES.IMMERSIVE.SKY.legend'),
       name: `flags.${MODULE_ID}.${SKY_PRESET_FLAG}`,
       options: buildSelectOptions(
         SKY_PRESET_KEYS,
         documentFlag(scene, SKY_PRESET_FLAG, 'none'),
-        'SF2E_VISIONER.IMMERSIVE.SKY.PRESETS',
+        'SF2E_SIGHTLINES.IMMERSIVE.SKY.PRESETS',
         localize,
       ),
       hint: skyPresetHint(scene, animaterControlled, localize),

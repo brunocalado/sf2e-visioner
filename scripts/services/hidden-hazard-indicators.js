@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -112,7 +112,7 @@ export function drawHiddenHazardIndicator(
   graphics.endFill();
   graphics.lineStyle(2.5, color, 1);
 
-  // Red ghost matches Visioner's Undetected state. The same GM-only marker
+  // Red ghost matches Sightlines' Undetected state. The same GM-only marker
   // covers current Undetected and legacy Hidden storage. Drawing it in PIXI
   // keeps the marker attached to the token so Foundry/Levels culling applies
   // to the whole indicator.

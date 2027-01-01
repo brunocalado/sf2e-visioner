@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -368,7 +368,7 @@ async function getTimedOverrideManager(app) {
     const module = await import('../../../services/TimedOverrideManager.js');
     return module.TimedOverrideManager;
   } catch (e) {
-    console.error('SF2e Visioner | Failed to import TimedOverrideManager:', e);
+    console.error('SF2e Sightlines | Failed to import TimedOverrideManager:', e);
     return null;
   }
 }
@@ -418,7 +418,7 @@ export async function applyAllBaseActionChanges(event, target, context) {
           const timedOverride = TimedOverrideManager._buildTimedOverrideData(rowTimerConfig);
           overrides[tokenId] = { state: effectiveNewState, timedOverride };
         } catch (e) {
-          console.error('SF2e Visioner | Apply All: Failed to build timer:', e);
+          console.error('SF2e Sightlines | Apply All: Failed to build timer:', e);
           overrides[tokenId] = effectiveNewState;
         }
       } else {

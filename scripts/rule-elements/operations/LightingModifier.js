@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ export class LightingModifier {
     const { lightingLevel, source, priority = 100, predicate } = operation;
 
     if (!lightingLevel) {
-      console.warn('SF2e Visioner | modifyLighting operation requires lightingLevel');
+      console.warn('SF2e Sightlines | modifyLighting operation requires lightingLevel');
       return;
     }
 
@@ -44,10 +44,10 @@ export class LightingModifier {
     const { LightingPrecomputer } = await import('../../visibility/auto-visibility/core/LightingPrecomputer.js');
     LightingPrecomputer.clearLightingCaches();
 
-    if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateForTokens) {
-      await window.sf2eVisioner.services.autoVisibilitySystem.recalculateForTokens([subjectToken.id]);
-    } else if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll) {
-      await window.sf2eVisioner.services.autoVisibilitySystem.recalculateAll();
+    if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateForTokens) {
+      await window.sf2eSightlines.services.autoVisibilitySystem.recalculateForTokens([subjectToken.id]);
+    } else if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll) {
+      await window.sf2eSightlines.services.autoVisibilitySystem.recalculateAll();
     } else if (canvas?.perception) {
       scheduleCanvasPerceptionUpdate({ refreshVision: true, refreshOcclusion: true });
     }

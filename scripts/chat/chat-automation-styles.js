@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Layout of what Visioner adds to a chat message. The message is the system's, so its buttons keep
+ * Layout of what Sightlines adds to a chat message. The message is the system's, so its buttons keep
  * the look the system gives every chat button, and the text keeps the message's own colour.
  */
 
@@ -19,13 +19,13 @@ export function injectChatAutomationStyles() {
     const css = getChatAutomationCSS();
 
     // Check if styles are already injected
-    if (document.getElementById('sf2e-visioner-chat-styles')) {
+    if (document.getElementById('sf2e-sightlines-chat-styles')) {
         return;
     }
 
     // Create and inject style element
     const style = document.createElement('style');
-    style.id = 'sf2e-visioner-chat-styles';
+    style.id = 'sf2e-sightlines-chat-styles';
     style.textContent = css;
     document.head.appendChild(style);
 }
@@ -36,26 +36,26 @@ export function injectChatAutomationStyles() {
  */
 function getChatAutomationCSS() {
     return `
-        .sf2e-visioner-automation-panel {
+        .sf2e-sightlines-automation-panel {
             margin: 8px 0 4px;
             padding: 8px;
             border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
             border-radius: var(--radius-sm);
         }
 
-        .sf2e-visioner-automation-panel .automation-actions {
+        .sf2e-sightlines-automation-panel .automation-actions {
             display: flex;
             gap: 4px;
         }
 
         /* Core gives a chat button one line's height; these labels may need two */
-        .sf2e-visioner-automation-panel .visioner-btn {
+        .sf2e-sightlines-automation-panel .sightlines-btn {
             flex: 1 1 0;
             height: auto;
             min-height: var(--input-height);
         }
 
-        .sf2e-visioner-automation-panel .visioner-row-with-chip {
+        .sf2e-sightlines-automation-panel .sightlines-row-with-chip {
             flex: 1;
             display: flex;
             flex-wrap: wrap;
@@ -64,7 +64,7 @@ function getChatAutomationCSS() {
         }
 
         /* The label of a Sneak in progress is a sentence: the distance goes under it */
-        .sf2e-visioner-automation-panel .visioner-row-with-chip.is-started {
+        .sf2e-sightlines-automation-panel .sightlines-row-with-chip.is-started {
             flex-direction: column;
             align-items: stretch;
         }

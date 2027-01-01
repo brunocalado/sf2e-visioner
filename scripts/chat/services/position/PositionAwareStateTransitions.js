@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -217,7 +217,7 @@ export class PositionAwareStateTransitions {
       };
 
     } catch (error) {
-      console.error('SF2e Visioner | Error confirming transition:', error);
+      console.error('SF2e Sightlines | Error confirming transition:', error);
       return {
         success: false,
         error: `Confirmation failed: ${error.message}`
@@ -234,7 +234,7 @@ export class PositionAwareStateTransitions {
     try {
       const stateTransition = this._completedTransitions.get(transitionId);
       if (!stateTransition) {
-        console.warn('SF2e Visioner | Cannot rollback - transition not found:', transitionId);
+        console.warn('SF2e Sightlines | Cannot rollback - transition not found:', transitionId);
         return false;
       }
 
@@ -253,7 +253,7 @@ export class PositionAwareStateTransitions {
 
       return rollbackResult;
     } catch (error) {
-      console.error('SF2e Visioner | Rollback failed:', error);
+      console.error('SF2e Sightlines | Rollback failed:', error);
       return false;
     }
   }
@@ -387,7 +387,7 @@ export class PositionAwareStateTransitions {
 
       return validationResult;
     } catch (error) {
-      console.warn('SF2e Visioner | Transition validation failed:', error);
+      console.warn('SF2e Sightlines | Transition validation failed:', error);
       return {
         isValid: false,
         severity: 'critical',
@@ -428,7 +428,7 @@ export class PositionAwareStateTransitions {
       const { getVisibilityBetween } = await import('../../../utils.js');
       return getVisibilityBetween(observerToken, targetToken) || 'observed';
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to get current visibility state:', error);
+      console.warn('SF2e Sightlines | Failed to get current visibility state:', error);
       return 'observed';
     }
   }
@@ -452,7 +452,7 @@ export class PositionAwareStateTransitions {
         error: success ? null : 'Failed to apply visibility state change'
       };
     } catch (error) {
-      console.error('SF2e Visioner | Error applying transition:', error);
+      console.error('SF2e Sightlines | Error applying transition:', error);
       return {
         success: false,
         error: error.message
@@ -474,12 +474,12 @@ export class PositionAwareStateTransitions {
       const targetToken = canvas.tokens.get(targetId);
 
       if (!observerToken || !targetToken) {
-        console.warn('SF2e Visioner | Cannot apply state change - tokens not found');
+        console.warn('SF2e Sightlines | Cannot apply state change - tokens not found');
         return false;
       }
      
     } catch (error) {
-      console.error('SF2e Visioner | Failed to apply state change:', error);
+      console.error('SF2e Sightlines | Failed to apply state change:', error);
       return false;
     }
   }
@@ -515,11 +515,11 @@ export class PositionAwareStateTransitions {
    */
   _getConfirmationOptions(stateTransition) {
     return [
-      { id: 'confirm', label: game.i18n.localize('SF2E_VISIONER.BUTTONS.APPLY_CHANGE'), primary: true },
-      { id: 'cancel', label: game.i18n.localize('SF2E_VISIONER.BUTTONS.CANCEL'), secondary: true },
+      { id: 'confirm', label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.APPLY_CHANGE'), primary: true },
+      { id: 'cancel', label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.CANCEL'), secondary: true },
       { 
         id: 'modify', 
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.CHOOSE_DIFFERENT'), 
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.CHOOSE_DIFFERENT'), 
         options: Object.entries(VISIBILITY_STATES)
           .filter(([state, config]) => config.manual !== false && state !== stateTransition.fromState)
           .map(([state]) => state)

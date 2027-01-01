@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -73,7 +73,7 @@ async function markPartyStateRestored(tokenDoc, savedAt) {
       );
     }
   } catch (error) {
-    console.warn('SF2e Visioner: Failed to mark party restoration on token:', error);
+    console.warn('SF2e Sightlines: Failed to mark party restoration on token:', error);
   }
 }
 
@@ -175,7 +175,7 @@ export async function saveTokenStateForParty(tokenDoc) {
     // Save cache to scene
     await scene.setFlag(MODULE_ID, 'partyTokenStateCache', cache);
   } catch (error) {
-    console.error('SF2e Visioner: Error saving token state for party:', error);
+    console.error('SF2e Sightlines: Error saving token state for party:', error);
   }
 }
 
@@ -321,21 +321,21 @@ export async function restoreTokenStateFromParty(tokenDoc) {
     try {
       await rebuildEffectsForToken(token);
     } catch (error) {
-      console.warn('SF2e Visioner: Failed to rebuild effects after party restoration:', error);
+      console.warn('SF2e Sightlines: Failed to rebuild effects after party restoration:', error);
     }
 
     // Process any deferred updates for this token (from other party members)
     try {
       await processDeferredPartyUpdates(tokenDoc, scene);
     } catch (error) {
-      console.warn('SF2e Visioner: Failed to process deferred party updates:', error);
+      console.warn('SF2e Sightlines: Failed to process deferred party updates:', error);
     }
 
     await markPartyStateRestored(tokenDoc, savedState.savedAt);
 
     return true;
   } catch (error) {
-    console.error('SF2e Visioner: Error restoring token state from party:', error);
+    console.error('SF2e Sightlines: Error restoring token state from party:', error);
     return false;
   } finally {
     if (actorSignature) {
@@ -383,7 +383,7 @@ export function isLikelyPartyTokenRestoration(tokenDoc) {
 
     return true;
   } catch (error) {
-    console.error('SF2e Visioner: Error checking party restoration:', error);
+    console.error('SF2e Sightlines: Error checking party restoration:', error);
     return false;
   }
 }
@@ -415,15 +415,15 @@ export async function manuallyRestoreAllPartyTokens() {
           await restoreTokenStateFromParty(tokenDoc);
           restoredCount++;
         } catch (error) {
-          console.error(`SF2e Visioner: Failed to restore ${tokenDoc.name}:`, error);
+          console.error(`SF2e Sightlines: Failed to restore ${tokenDoc.name}:`, error);
         }
       }
     }
 
-    ui.notifications.info(game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.PARTY_RESTORE_SUCCESS', { count: restoredCount }));
+    ui.notifications.info(game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.PARTY_RESTORE_SUCCESS', { count: restoredCount }));
   } catch (error) {
-    console.error('SF2e Visioner: Error in manual restoration:', error);
-    ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.PARTY_RESTORE_FAILED'));
+    console.error('SF2e Sightlines: Error in manual restoration:', error);
+    ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.PARTY_RESTORE_FAILED'));
   }
 }
 
@@ -489,7 +489,7 @@ async function processDeferredPartyUpdates(tokenDoc, scene) {
       await scene.setFlag(MODULE_ID, 'deferredPartyUpdates', cleanedCache);
     }
   } catch (error) {
-    console.error('SF2e Visioner: Error processing deferred party updates:', error);
+    console.error('SF2e Sightlines: Error processing deferred party updates:', error);
   }
 }
 
@@ -544,7 +544,7 @@ async function rebuildEffectsForToken(token) {
       }
     }
   } catch (error) {
-    console.error('SF2e Visioner: Error rebuilding effects for token:', error);
+    console.error('SF2e Sightlines: Error rebuilding effects for token:', error);
     throw error;
   }
 }
@@ -575,6 +575,6 @@ export async function cleanupOldPartyTokenStates() {
       await scene.setFlag(MODULE_ID, 'partyTokenStateCache', cache);
     }
   } catch (error) {
-    console.error('SF2e Visioner: Error cleaning up party token states:', error);
+    console.error('SF2e Sightlines: Error cleaning up party token states:', error);
   }
 }

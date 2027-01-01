@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,9 +7,9 @@
  */
 
 import {
-  isVisionerAutomationEnabled,
+  isSightlinesAutomationEnabled,
   normalizeCanvasToken,
-  openVisionerTakeCoverPreview,
+  openSightlinesTakeCoverPreview,
 } from '../chat/services/preview/take-cover-preview.js';
 
 const PF2E_HUD_ROOT_SELECTOR = [
@@ -81,7 +81,7 @@ export function resolvePf2eHudActorToken(element) {
 export async function handlePf2eHudTakeCoverClick(event, options = {}) {
   const target = options.target || event?.target;
   if (!isPf2eHudTakeCoverElement(target)) return false;
-  if (!isPf2eHudActive() || !isVisionerAutomationEnabled()) return false;
+  if (!isPf2eHudActive() || !isSightlinesAutomationEnabled()) return false;
 
   const actorToken = options.resolveActorToken?.(target) || resolvePf2eHudActorToken(target);
   if (!actorToken?.actor) return false;
@@ -90,7 +90,7 @@ export async function handlePf2eHudTakeCoverClick(event, options = {}) {
   event?.stopPropagation?.();
   event?.stopImmediatePropagation?.();
 
-  const preview = options.preview || openVisionerTakeCoverPreview;
+  const preview = options.preview || openSightlinesTakeCoverPreview;
   await preview(actorToken);
   return true;
 }
@@ -102,7 +102,7 @@ export function registerPf2eHudTakeCoverIntegration(root = document) {
     'click',
     (event) => {
       void handlePf2eHudTakeCoverClick(event).catch((error) => {
-        console.error('SF2e Visioner | Failed to handle PF2E HUD Take Cover:', error);
+        console.error('SF2e Sightlines | Failed to handle PF2E HUD Take Cover:', error);
       });
     },
     true,

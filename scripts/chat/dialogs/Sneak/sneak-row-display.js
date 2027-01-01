@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,7 @@ function ensureNoActionSpan(actionsCell) {
 
   const noActionSpan = document.createElement('span');
   noActionSpan.className = 'no-action';
-  noActionSpan.textContent = game.i18n.localize('SF2E_VISIONER.UI.NO_CHANGE_LABEL');
+  noActionSpan.textContent = game.i18n.localize('SF2E_SIGHTLINES.UI.NO_CHANGE_LABEL');
   actionsCell.appendChild(noActionSpan);
 }
 

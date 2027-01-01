@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -10,7 +10,7 @@ import { MODULE_ID } from '../constants.js';
 import { hasActivePendingTokenMovement } from './movement-tracking.js';
 import {
   applyCurrentViewHardHide,
-  currentViewVisionerObserversForTarget,
+  currentViewSightlinesObserversForTarget,
   releaseCurrentViewHardHideForLiveSight,
   targetIsHardHiddenFromCurrentView,
 } from './Detection/current-view-hard-hide.js';
@@ -19,7 +19,7 @@ import {
   tokenIsOutsideControlledLevelCullingSurface,
 } from './Detection/multi-level-control-view.js';
 import {
-  getVisionerVisibilityBetweenTokens,
+  getSightlinesVisibilityBetweenTokens,
   isAvsActiveGivenCombatGate,
 } from './Detection/detection-visibility-context.js';
 import { shouldBypassAvsForGmVision } from './gm-vision-bypass.js';
@@ -226,7 +226,7 @@ function heardDespiteStoredUndetected(target, observers) {
   return observers.some(
     (observer) =>
       observer !== target &&
-      getVisionerVisibilityBetweenTokens(observer, target) === 'undetected' &&
+      getSightlinesVisibilityBetweenTokens(observer, target) === 'undetected' &&
       !hasUndetectedAvsOverride(observer, target) &&
       liveImpreciseSenseDuringMove(observer, target) === true,
   );
@@ -243,7 +243,7 @@ function stillSensedForStoredHidden(target, observers) {
 export function targetShouldShowSoundwave(
   target,
   observers,
-  getVisibility = getVisionerVisibilityBetweenTokens,
+  getVisibility = getSightlinesVisibilityBetweenTokens,
   getHiddenOverride = hasHiddenAvsOverride,
   impreciselySensed = impreciselySensedOutOfSight,
   liveSense = liveImpreciseSenseDuringMove,
@@ -305,14 +305,14 @@ function reconcileRenderSurfaceAfterSoundwave(target) {
   }
   setSoundwaveMeshVisible(target, false);
   let coreVisible = false;
-  let visionerHardHidden = true;
+  let sightlinesHardHidden = true;
   try {
     coreVisible = target.isVisible !== false;
   } catch {
     /* unsafe visibility getter -> do not reveal */
   }
   try {
-    visionerHardHidden = targetIsHardHiddenFromCurrentView(target);
+    sightlinesHardHidden = targetIsHardHiddenFromCurrentView(target);
   } catch {
     /* unsafe visibility state -> do not reveal */
   }
@@ -320,7 +320,7 @@ function reconcileRenderSurfaceAfterSoundwave(target) {
     target._pvCurrentViewHardHidden === true ||
     target.visible !== true ||
     !coreVisible ||
-    visionerHardHidden
+    sightlinesHardHidden
   )
     return;
   if ('renderable' in target) target.renderable = true;
@@ -409,7 +409,7 @@ export function rememberSoundwaveDetectionBeforeCoreRefresh(target) {
     previouslySoundwaveDetectedTargets.add(target);
     activeSoundwaveTargets.add(target);
   } else if (!target.controlled && previouslySoundwaveDetectedTargets.has(target)) {
-    const visuallyObserved = currentViewVisionerObserversForTarget(target).some(
+    const visuallyObserved = currentViewSightlinesObserversForTarget(target).some(
       (observer) => observer !== target && observerSightContainsTarget(observer, target),
     );
     if (visuallyObserved) {
@@ -477,7 +477,7 @@ export function settleSoundwaveOverrides() {
     return;
   }
   if (filterOverrides.size === 0 && activeSoundwaveTargets.size === 0) return;
-  const currentViewObservers = currentViewVisionerObserversForTarget(null).filter(
+  const currentViewObservers = currentViewSightlinesObserversForTarget(null).filter(
     (observer) => !isPartyActorToken(observer),
   );
   for (const entry of [...filterOverrides.values()]) {
@@ -629,7 +629,7 @@ export function refreshSoundwavesForActiveMovement(refreshedToken = null) {
 
   // Current-view observers depend on selection/drag state, not target identity. Resolve once per
   // throttled recompute instead of rebuilding and filtering the same set for every scene token.
-  const currentViewObservers = currentViewVisionerObserversForTarget(null).filter(
+  const currentViewObservers = currentViewSightlinesObserversForTarget(null).filter(
     (observer) => !isPartyActorToken(observer),
   );
   const targetsWithObservers = [];
@@ -714,7 +714,7 @@ export function refreshSoundwavesForActiveMovement(refreshedToken = null) {
       observers.length > 0 &&
       !hasLiveSight &&
       observers.every(
-        (observer) => getVisionerVisibilityBetweenTokens(observer, target) === 'hidden',
+        (observer) => getSightlinesVisibilityBetweenTokens(observer, target) === 'hidden',
       ) &&
       stillSensedForStoredHidden(target, observers)
     ) {

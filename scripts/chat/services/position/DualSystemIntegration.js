@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -230,7 +230,7 @@ export class DualSystemIntegration {
       try {
         avsResult = await this.getAVSState(observerToken, targetToken, options);
       } catch (avsError) {
-        console.warn('SF2e Visioner: AVS failed, using fallback', avsError);
+        console.warn('SF2e Sightlines: AVS failed, using fallback', avsError);
         avsResult = {
           success: false,
           data: 'observed',
@@ -243,7 +243,7 @@ export class DualSystemIntegration {
       try {
         coverResult = await this.getAutoCoverState(observerToken, targetToken, options);
       } catch (autoCoverError) {
-        console.warn('SF2e Visioner: Auto-Cover failed, using fallback', autoCoverError);
+        console.warn('SF2e Sightlines: Auto-Cover failed, using fallback', autoCoverError);
         coverResult = {
           success: false,
           data: { state: 'none', bonus: 0 },
@@ -264,7 +264,7 @@ export class DualSystemIntegration {
         stealthBonus,
       };
     } catch (error) {
-      console.error('SF2e Visioner: Combined system state failed', error);
+      console.error('SF2e Sightlines: Combined system state failed', error);
       return {
         avsResult: {
           success: false,
@@ -553,7 +553,7 @@ export class DualSystemIntegration {
         }
       } catch (collisionError) {
         console.warn(
-          'SF2e Visioner | Sight collision detection failed, defaulting to visible',
+          'SF2e Sightlines | Sight collision detection failed, defaulting to visible',
           collisionError,
         );
         hasLineOfSight = true;
@@ -656,7 +656,7 @@ export class DualSystemIntegration {
         }
       } catch (collisionError) {
         console.warn(
-          'SF2e Visioner | Wall collision detection failed, defaulting to no collision',
+          'SF2e Sightlines | Wall collision detection failed, defaulting to no collision',
           collisionError,
         );
         hasWallCollision = false;

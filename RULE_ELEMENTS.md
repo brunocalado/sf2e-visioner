@@ -1,10 +1,10 @@
-# SF2e Visioner Rule Elements
+# SF2e Sightlines Rule Elements
 
-This document describes the custom rule elements provided by the SF2e Visioner module for controlling visibility, cover, and related mechanics through the `SF2eVisionerEffect` key.
+This document describes the custom rule elements provided by the SF2e Sightlines module for controlling visibility, cover, and related mechanics through the `SF2eSightlinesEffect` key.
 
 ## Overview
 
-The `SF2eVisionerEffect` rule element accepts an array of operations that modify visibility, cover, detection modes, senses, and action qualifications. All operations use the same priority-based stacking system: when multiple operations target the same pair, every active operation is applied cumulatively in descending priority order.
+The `SF2eSightlinesEffect` rule element accepts an array of operations that modify visibility, cover, detection modes, senses, and action qualifications. All operations use the same priority-based stacking system: when multiple operations target the same pair, every active operation is applied cumulatively in descending priority order.
 
 ## Core Concepts
 
@@ -68,7 +68,7 @@ Adjusts a target's effective cover at roll time without permanently changing sto
 **One step less cover (step-based, while-active):**
 ```json
 {
-  "key": "SF2eVisionerEffect",
+  "key": "SF2eSightlinesEffect",
   "operations": [
     {
       "type": "adjustCover",
@@ -89,7 +89,7 @@ All observers treat the target as having one less step of cover (e.g., standard 
 **A weapon that punches through cover (bonus-based, next-attack, with predicate):**
 ```json
 {
-  "key": "SF2eVisionerEffect",
+  "key": "SF2eSightlinesEffect",
   "operations": [
     {
       "type": "adjustCover",
@@ -111,7 +111,7 @@ When rolling an attack with the item whose slug is `cover-piercing-weapon`, the 
 **A defensive stance (minimum, while-active):**
 ```json
 {
-  "key": "SF2eVisionerEffect",
+  "key": "SF2eSightlinesEffect",
   "operations": [
     {
       "type": "adjustCover",
@@ -129,7 +129,7 @@ When rolling an attack with the item whose slug is `cover-piercing-weapon`, the 
 
 The creature carrying the effect has at least lesser cover against every attacker while the effect exists. Existing standard or greater cover is kept. Removing the effect removes the adjustment.
 
-Other modules can check support with `game.modules.get("sf2e-visioner").api.coverAdjustmentModes`, which returns `["step", "bonus", "minimum"]`.
+Other modules can check support with `game.modules.get("sf2e-sightlines").api.coverAdjustmentModes`, which returns `["step", "bonus", "minimum"]`.
 
 **Scoped to a specific creature:**
 
@@ -138,7 +138,7 @@ Use `"specific"` with `tokenIds` (scene token ids) to adjust cover for one chose
 Effect on the attacker — reduce one specific defender's cover from this attacker only:
 ```json
 {
-  "key": "SF2eVisionerEffect",
+  "key": "SF2eSightlinesEffect",
   "operations": [
     {
       "type": "adjustCover",
@@ -158,7 +158,7 @@ Effect on the attacker — reduce one specific defender's cover from this attack
 Effect on the defender — reduce its cover only against one specific attacker:
 ```json
 {
-  "key": "SF2eVisionerEffect",
+  "key": "SF2eSightlinesEffect",
   "operations": [
     {
       "type": "adjustCover",
@@ -209,7 +209,7 @@ An effect on the defender can apply Concealed only during incoming ranged attack
 
 ```json
 {
-  "key": "SF2eVisionerEffect",
+  "key": "SF2eSightlinesEffect",
   "operations": [
     {
       "type": "overrideVisibility",
@@ -223,4 +223,4 @@ An effect on the defender can apply Concealed only during incoming ranged attack
 }
 ```
 
-`selectors` declares the system's roll contexts in which Visioner evaluates the operation. Its `predicate` is passed unchanged to the system's predicates, so any roll options available to that context can qualify the visibility state. This example supplies `target:condition:concealed` for ranged attacks while leaving the token's normal observer-target state unchanged.
+`selectors` declares the system's roll contexts in which Sightlines evaluates the operation. Its `predicate` is passed unchanged to the system's predicates, so any roll options available to that context can qualify the visibility state. This example supplies `target:condition:concealed` for ranged attacks while leaving the token's normal observer-target state unchanged.

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -53,8 +53,8 @@ export function canvasToClient(point) {
 }
 
 async function factorsBetween(observerId, targetId) {
-  const { Sf2eVisionerApi } = await import('../../api.js');
-  return Sf2eVisionerApi.getVisibilityFactors(observerId, targetId);
+  const { Sf2eSightlinesApi } = await import('../../api.js');
+  return Sf2eSightlinesApi.getVisibilityFactors(observerId, targetId);
 }
 
 function buildController(tooltips) {

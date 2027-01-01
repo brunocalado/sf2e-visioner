@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ export function onRenderTileHUD(app, html) {
   const column = html?.querySelector?.('div.col.left');
   if (!column) return;
 
-  const action = 'sf2e-visioner-search-exploration-tile';
+  const action = 'sf2e-sightlines-search-exploration-tile';
   column.querySelector(`[data-action="${action}"]`)?.remove();
 
   const tile = app?.object;
@@ -32,7 +32,7 @@ export function onRenderTileHUD(app, html) {
     try {
       await runSearchExplorationForTile(tile);
     } catch (error) {
-      console.error('SF2e Visioner: Error rolling hidden tile Search exploration:', error);
+      console.error('SF2e Sightlines: Error rolling hidden tile Search exploration:', error);
     }
   });
   column.appendChild(button);

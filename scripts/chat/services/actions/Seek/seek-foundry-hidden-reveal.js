@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -70,7 +70,7 @@ export async function revealFoundryHiddenSeekTargets(tokenChanges, deps = {}) {
       await keepOtherPlayersUnseen(target, observerIds, resolved);
       await target.document.update({ hidden: false });
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to reveal Foundry-hidden Seek target:', error);
+      console.warn('SF2e Sightlines | Failed to reveal Foundry-hidden Seek target:', error);
     }
   }
 }

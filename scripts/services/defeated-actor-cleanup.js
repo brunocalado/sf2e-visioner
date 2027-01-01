@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -64,7 +64,7 @@ async function clearVisionSharingForDefeatedTokens(defeatedTokens, allTokens, { 
         await token.document.unsetFlag(MODULE_ID, flag);
       }
     } catch (error) {
-      warn(`[SF2e Visioner] Failed to cleanup vision sharing for ${token?.name}:`, error);
+      warn(`[SF2e Sightlines] Failed to cleanup vision sharing for ${token?.name}:`, error);
     }
   }
 }
@@ -101,7 +101,7 @@ export async function cleanupAvsOverridesForDefeatedActor(
 
     updatePerception({ initializeVision: true, refreshLighting: true });
   } catch (caughtError) {
-    error('SF2e Visioner | Failed to clean up AVS overrides for defeated actor:', caughtError);
+    error('SF2e Sightlines | Failed to clean up AVS overrides for defeated actor:', caughtError);
   }
 }
 
@@ -144,7 +144,7 @@ export async function handleDefeatEffectCreated(
     await cleanup(actor);
     return { cleaned: true };
   } catch (caughtError) {
-    warn('SF2e Visioner | Error handling ActiveEffect creation:', caughtError);
+    warn('SF2e Sightlines | Error handling ActiveEffect creation:', caughtError);
     return { cleaned: false, reason: 'error' };
   }
 }

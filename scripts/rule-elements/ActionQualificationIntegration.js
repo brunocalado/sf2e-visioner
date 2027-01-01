@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,14 +21,14 @@ export class ActionQualificationIntegration {
         qualification.bothQualify = false;
         qualification.reason = result.messages.length > 0
           ? result.messages.join(', ')
-          : game.i18n.localize('SF2E_VISIONER.RULE_ELEMENTS.EFFECT.MESSAGES.CONCEALMENT_QUALIFICATION_FAILED');
+          : game.i18n.localize('SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.MESSAGES.CONCEALMENT_QUALIFICATION_FAILED');
       }
 
       if (result.messages.length > 0) {
         qualification.ruleElementMessages = result.messages;
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking hide qualifications:', error);
+      console.warn('SF2e Sightlines | Error checking hide qualifications:', error);
     }
 
     return qualification;
@@ -57,7 +57,7 @@ export class ActionQualificationIntegration {
         qualification.ruleElementMessages = result.messages;
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking sneak qualifications:', error);
+      console.warn('SF2e Sightlines | Error checking sneak qualifications:', error);
     }
 
     return qualification;
@@ -86,7 +86,7 @@ export class ActionQualificationIntegration {
         qualifyingSources: qualifyingSources.length
       };
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking source qualifications:', error);
+      console.warn('SF2e Sightlines | Error checking source qualifications:', error);
       return { qualifies: true, messages: [] };
     }
   }

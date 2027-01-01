@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ export class SeekTemplateConfigDialog extends foundry.applications.api.Handlebar
     super({
       classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'pv-dialog'],
       window: {
-        title: game.i18n.localize('SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.TITLE'),
+        title: game.i18n.localize('SF2E_SIGHTLINES.SEEK_TEMPLATE_CONFIG.TITLE'),
         icon: 'fas fa-bullseye',
         contentClasses: ['seek-template-config-dialog'],
       },
@@ -56,9 +56,9 @@ export class SeekTemplateConfigDialog extends foundry.applications.api.Handlebar
     const updateLabel = (templateType) => {
       const labelText = root.querySelector('#template-size-label-text');
       if (labelText) {
-        let labelKey = 'SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.RADIUS';
+        let labelKey = 'SF2E_SIGHTLINES.SEEK_TEMPLATE_CONFIG.RADIUS';
         if (templateType === 'ray') {
-          labelKey = 'SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.LENGTH';
+          labelKey = 'SF2E_SIGHTLINES.SEEK_TEMPLATE_CONFIG.LENGTH';
         }
         labelText.textContent = game.i18n.localize(labelKey);
       }
@@ -90,7 +90,7 @@ export class SeekTemplateConfigDialog extends foundry.applications.api.Handlebar
 
         if (radius < 1 || radius > 1000) {
           const { notify } = await import('../services/infra/notifications.js');
-          notify.warn(game.i18n.localize('SF2E_VISIONER.SEEK_TEMPLATE_CONFIG.INVALID_RADIUS'));
+          notify.warn(game.i18n.localize('SF2E_SIGHTLINES.SEEK_TEMPLATE_CONFIG.INVALID_RADIUS'));
           return;
         }
 

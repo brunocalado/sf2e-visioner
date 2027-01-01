@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -416,7 +416,7 @@ export class OverrideValidationSystem {
                 }
               }
             } catch (error) {
-              console.warn('SF2e Visioner | Error checking vision capabilities:', error);
+              console.warn('SF2e Sightlines | Error checking vision capabilities:', error);
             }
           }
         }
@@ -443,7 +443,7 @@ export class OverrideValidationSystem {
 
       return null;
     } catch (error) {
-      console.warn('SF2e Visioner | Error validating override:', error);
+      console.warn('SF2e Sightlines | Error validating override:', error);
       return null;
     }
   }
@@ -517,7 +517,7 @@ export class OverrideValidationSystem {
               }
             }
             ui.notifications.info(
-              game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.AVS_ACCEPTED_PLURAL', {
+              game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_ACCEPTED_PLURAL', {
                 count: invalidOverrides.length,
                 plural: invalidOverrides.length > 1 ? 's' : '',
               }),
@@ -540,7 +540,7 @@ export class OverrideValidationSystem {
             }
             if (clearedCount > 0) {
               ui.notifications.info(
-                game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.AVS_CLEARED_PLURAL', {
+                game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_CLEARED_PLURAL', {
                   count: clearedCount,
                   plural: clearedCount > 1 ? 's' : '',
                 }),
@@ -551,15 +551,15 @@ export class OverrideValidationSystem {
 
           case 'keep':
             // Do nothing - keep all overrides
-            ui.notifications.info(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.AVS_REJECTED'));
+            ui.notifications.info(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_REJECTED'));
             break;
 
           default:
-            console.warn('SF2e Visioner | Unknown dialog action:', result.action);
+            console.warn('SF2e Sightlines | Unknown dialog action:', result.action);
         }
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error showing override validation dialog:', error);
+      console.error('SF2e Sightlines | Error showing override validation dialog:', error);
       // Fallback to simple confirmation for the first override
       const first = invalidOverrides[0];
       const observer = canvas.tokens?.get(first.observerId);
@@ -568,22 +568,22 @@ export class OverrideValidationSystem {
       if (observer && target) {
         const { escapeHTML } = foundry.utils;
         const result = await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.OVERRIDE_VALIDATION') },
+          window: { title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.OVERRIDE_VALIDATION') },
           classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark'],
-          content: game.i18n.format('SF2E_VISIONER.OVERRIDE_VALIDATION.FallbackBody', {
+          content: game.i18n.format('SF2E_SIGHTLINES.OVERRIDE_VALIDATION.FallbackBody', {
             observer: escapeHTML(observer.document.name),
             target: escapeHTML(target.document.name),
             reason: escapeHTML(String(first.reason ?? '')),
           }),
           // DialogV2 makes "no" the default button: Enter has to keep removing the override
           yes: {
-            label: 'SF2E_VISIONER.OVERRIDE_VALIDATION.Remove',
+            label: 'SF2E_SIGHTLINES.OVERRIDE_VALIDATION.Remove',
             icon: '',
             class: 'sf-btn is-primary',
             default: true,
           },
           no: {
-            label: 'SF2E_VISIONER.OVERRIDE_VALIDATION.Keep',
+            label: 'SF2E_SIGHTLINES.OVERRIDE_VALIDATION.Keep',
             icon: '',
             class: 'sf-btn',
             default: false,

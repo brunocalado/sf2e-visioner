@@ -4,11 +4,11 @@
 <table class="pv-results-table vm-cover-table">
   <thead>
     <tr class="sf-row-head">
-      <th>{{localize 'SF2E_VISIONER.UI.TOKEN'}}</th>
-      <th>{{localize 'SF2E_VISIONER.UI.NAME'}}</th>
-      <th>{{localize 'SF2E_VISIONER.TOKEN_MANAGER.COVER_STATE'}}</th>
-      <th>{{localize 'SF2E_VISIONER.UI.CURRENT_STATE'}}</th>
-      <th>{{localize 'SF2E_VISIONER.UI.EFFECTS'}}</th>
+      <th>{{localize 'SF2E_SIGHTLINES.UI.TOKEN'}}</th>
+      <th>{{localize 'SF2E_SIGHTLINES.UI.NAME'}}</th>
+      <th>{{localize 'SF2E_SIGHTLINES.TOKEN_MANAGER.COVER_STATE'}}</th>
+      <th>{{localize 'SF2E_SIGHTLINES.UI.CURRENT_STATE'}}</th>
+      <th>{{localize 'SF2E_SIGHTLINES.UI.EFFECTS'}}</th>
     </tr>
   </thead>
   <tbody>
@@ -19,7 +19,7 @@
             <span class="token-img-wrapper">
               <img src="{{target.img}}" alt="" />
               {{#if target.isFoundryHidden}}
-                <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
+                <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_SIGHTLINES.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
               {{/if}}
             </span>
           </td>
@@ -34,10 +34,10 @@
           </td>
           <td class="current-state">{{#each target.coverStates as |state|}}{{#if state.selected}}{{{stateChip state}}}{{/if}}{{/each}}</td>
           <td class="mechanical-effects">
-              {{#if (eq target.currentCoverState "none")}}<span data-tooltip="{{localize 'SF2E_VISIONER.MECHANICAL_EFFECTS.NO_COVER_TOOLTIP'}}">No cover</span>
-              {{else if (eq target.currentCoverState "lesser")}}<span data-tooltip="{{localize 'SF2E_VISIONER.MECHANICAL_EFFECTS.LESSER_COVER_TOOLTIP'}}">+1 AC</span>
-              {{else if (eq target.currentCoverState "standard")}}<span data-tooltip="{{localize 'SF2E_VISIONER.MECHANICAL_EFFECTS.STANDARD_COVER_TOOLTIP'}}">+2 AC, +2 Reflex, +2 Stealth</span>
-              {{else if (eq target.currentCoverState "greater")}}<span data-tooltip="{{localize 'SF2E_VISIONER.MECHANICAL_EFFECTS.GREATER_COVER_TOOLTIP'}}">+4 AC, +4 Reflex, +4 Stealth</span>{{/if}}
+              {{#if (eq target.currentCoverState "none")}}<span data-tooltip="{{localize 'SF2E_SIGHTLINES.MECHANICAL_EFFECTS.NO_COVER_TOOLTIP'}}">No cover</span>
+              {{else if (eq target.currentCoverState "lesser")}}<span data-tooltip="{{localize 'SF2E_SIGHTLINES.MECHANICAL_EFFECTS.LESSER_COVER_TOOLTIP'}}">+1 AC</span>
+              {{else if (eq target.currentCoverState "standard")}}<span data-tooltip="{{localize 'SF2E_SIGHTLINES.MECHANICAL_EFFECTS.STANDARD_COVER_TOOLTIP'}}">+2 AC, +2 Reflex, +2 Stealth</span>
+              {{else if (eq target.currentCoverState "greater")}}<span data-tooltip="{{localize 'SF2E_SIGHTLINES.MECHANICAL_EFFECTS.GREATER_COVER_TOOLTIP'}}">+4 AC, +4 Reflex, +4 Stealth</span>{{/if}}
           </td>
         </tr>
       {{/unless}}

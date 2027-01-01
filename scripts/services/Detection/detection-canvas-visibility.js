@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,7 +11,7 @@ import { MODULE_ID } from '../../constants.js';
 import { currentViewObservers } from './current-view-hard-hide.js';
 import {
   detectionFrameCache,
-  getVisionerVisibilityBetweenTokens,
+  getSightlinesVisibilityBetweenTokens,
   isAvsActiveGivenCombatGate,
 } from './detection-visibility-context.js';
 import { isSelectAllTokenVisibilityBypassActive } from './select-all-token-visibility-bypass.js';
@@ -26,10 +26,10 @@ import { getDetectionBetween } from '../../stores/detection-map.js';
 function alignHiddenHearingFilter(target, options) {
   const observers = options.source?.object ? [options.source.object] : currentViewObservers();
   const detecting = observers.filter((observer) => {
-    return ['observed', 'concealed', 'hidden'].includes(getVisionerVisibilityBetweenTokens(observer, target));
+    return ['observed', 'concealed', 'hidden'].includes(getSightlinesVisibilityBetweenTokens(observer, target));
   });
   if (!detecting.length || !detecting.every((observer) =>
-    getVisionerVisibilityBetweenTokens(observer, target) === 'hidden' &&
+    getSightlinesVisibilityBetweenTokens(observer, target) === 'hidden' &&
     !observer.actor?.hasCondition?.('deafened') &&
     getDetectionBetween(observer, target)?.sense === 'hearing')) return;
   const modes = globalThis.CONFIG?.Canvas?.detectionModes;
@@ -154,7 +154,7 @@ function coreVisibilityAllowedByActivePeek(points, options) {
   return observers.some((observer) => {
     const peek = peekRegistry.get(tokenIdOf(observer));
     if (!peek?.origin) return false;
-    if (getVisionerVisibilityBetweenTokens(observer, target) === 'hidden') return true;
+    if (getSightlinesVisibilityBetweenTokens(observer, target) === 'hidden') return true;
     if (peekFloorKeepsVisible(observer, target)) return true;
     return testPoints.some((point) => pointWithinPeekBounds(observer, peek, point));
   });
@@ -165,7 +165,7 @@ function currentViewObservesTargetPrecisely(target) {
   if (!observers.length) return false;
   for (const observer of observers) {
     if (observer === target) continue;
-    if (getVisionerVisibilityBetweenTokens(observer, target) !== 'observed') continue;
+    if (getSightlinesVisibilityBetweenTokens(observer, target) !== 'observed') continue;
 
     const detectionSense =
       detectionFrameCache.getPerceptionProfile(observer, target)?.detectionSense ?? getDetectionBetween(observer, target)?.sense ?? null;
@@ -184,7 +184,7 @@ function hasPreciseNonVisualObservation(target, options) {
   const observers = options.source?.object ? [options.source.object] : currentViewObservers();
   return observers.some(observer => {
     if (!observer?.vision?.active || observer === target) return false;
-    if (getVisionerVisibilityBetweenTokens(observer, target) !== 'observed') return false;
+    if (getSightlinesVisibilityBetweenTokens(observer, target) !== 'observed') return false;
     const sense = detectionFrameCache.getPerceptionProfile(observer, target)?.detectionSense ?? getDetectionBetween(observer, target)?.sense;
     return !!sense && !isVisualSenseType(sense);
   });
@@ -196,7 +196,7 @@ function preserveDeafenedHiddenMarker(target, options) {
   const observers = options.source?.object ? [options.source.object] : currentViewObservers();
   const knowsLocation = observers.some((observer) => {
     if (!observer?.vision?.active || !observer.actor?.hasCondition?.('deafened')) return false;
-    if (getVisionerVisibilityBetweenTokens(observer, target) !== 'hidden') return false;
+    if (getSightlinesVisibilityBetweenTokens(observer, target) !== 'hidden') return false;
     const override = target.document.getFlag?.(MODULE_ID, `avs-override-from-${tokenIdOf(observer)}`);
     return override?.state === 'hidden' && override.coverOnly !== true;
   });

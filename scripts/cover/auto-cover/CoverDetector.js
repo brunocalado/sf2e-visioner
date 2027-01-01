@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -73,7 +73,7 @@ export class CoverDetector {
       // Reuse the normal path using the pseudo attacker
       return this.detectBetweenTokens(pseudoAttacker, target, options);
     } catch (error) {
-      console.error('SF2e Visioner | CoverDetector.detectFromPoint error:', error);
+      console.error('SF2e Sightlines | CoverDetector.detectFromPoint error:', error);
       return 'none';
     }
   }
@@ -135,7 +135,7 @@ export class CoverDetector {
           return ruleElementCover;
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Error checking rule element cover:', error);
+        console.warn('SF2e Sightlines | Error checking rule element cover:', error);
       }
 
       const p1 = attacker.center ?? attacker.getCenterPoint();
@@ -282,7 +282,7 @@ export class CoverDetector {
       const finalCover = this._applyRegionCover(regionOrigin, regionTarget, calculatedCover);
       return finalCover;
     } catch (error) {
-      console.error('SF2e Visioner | CoverDetector.detectForAttack error:', error);
+      console.error('SF2e Sightlines | CoverDetector.detectForAttack error:', error);
       return 'none';
     }
   }
@@ -298,7 +298,7 @@ export class CoverDetector {
       return mode || 'tactical';
     } catch (error) {
       console.warn(
-        'SF2e Visioner | Could not read autoCoverTokenIntersectionMode setting, using default',
+        'SF2e Sightlines | Could not read autoCoverTokenIntersectionMode setting, using default',
         error,
       );
       return 'tactical';
@@ -414,7 +414,7 @@ export class CoverDetector {
 
       return wouldNaturallyBlock;
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking wall direction:', error);
+      console.warn('SF2e Sightlines | Error checking wall direction:', error);
       return true;
     }
   }
@@ -443,7 +443,7 @@ export class CoverDetector {
       }
       return adjusted;
     } catch (error) {
-      console.warn('SF2e Visioner | Error applying Levels cover adjustment:', error);
+      console.warn('SF2e Sightlines | Error applying Levels cover adjustment:', error);
       return baseCover;
     }
   }
@@ -459,7 +459,7 @@ export class CoverDetector {
       }
       return calculatedCover;
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking region cover:', error);
+      console.warn('SF2e Sightlines | Error checking region cover:', error);
       return calculatedCover;
     }
   }
@@ -475,7 +475,7 @@ export class CoverDetector {
         thresholds: this._getWallCoverThresholds(),
       });
     } catch (error) {
-      console.warn('SF2e Visioner | Error checking ledge cover:', error);
+      console.warn('SF2e Sightlines | Error checking ledge cover:', error);
       return 'none';
     }
   }
@@ -886,7 +886,7 @@ export class CoverDetector {
 
       return highestCover;
     } catch (error) {
-      console.error('SF2e Visioner | _checkWallCoverOverrides error', error);
+      console.error('SF2e Sightlines | _checkWallCoverOverrides error', error);
       return null;
     }
   }
@@ -1819,7 +1819,7 @@ export class CoverDetector {
       const result = any ? (standard ? 'standard' : 'lesser') : 'none';
       return { state: result, blockers: contributingBlockers };
     } catch (error) {
-      console.error('SF2e Visioner | Error in evaluateCreatureSizeCover:', error);
+      console.error('SF2e Sightlines | Error in evaluateCreatureSizeCover:', error);
       return { state: 'none', blockers: [] };
     }
   }
@@ -1980,7 +1980,7 @@ export class CoverDetector {
 
       return { state: bestCover, blockers: contributingBlockers };
     } catch (error) {
-      console.error('SF2e Visioner | Error in evaluateCoverByCoverage:', error);
+      console.error('SF2e Sightlines | Error in evaluateCoverByCoverage:', error);
       return { state: 'none', blockers: [] };
     }
   }

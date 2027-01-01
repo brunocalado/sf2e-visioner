@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -263,7 +263,7 @@ export class SeekActionHandler extends ActionHandlerBase {
         if (observerId) {
           await deferredSeekManager.storeDeferredResults(observerId, deferredResults);
           const { notify } = await import('../infra/notifications.js');
-          notify.info(game.i18n.format('SF2E_VISIONER.DIALOG_TITLES.SEEK_DEFERRED_COUNT', {
+          notify.info(game.i18n.format('SF2E_SIGHTLINES.DIALOG_TITLES.SEEK_DEFERRED_COUNT', {
             count: deferredResults.length,
           }));
         }

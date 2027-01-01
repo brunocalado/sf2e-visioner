@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -84,7 +84,7 @@ function isWatcherClient() {
 }
 
 function warnWriterUnresponsive(writerName) {
-  const message = game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.AVS_WRITER_UNRESPONSIVE', {
+  const message = game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_WRITER_UNRESPONSIVE', {
     name: writerName,
   });
   ui.notifications.warn(message, { permanent: true });
@@ -103,7 +103,7 @@ export function handleAvsWriterHeartbeat(payload) {
 }
 
 export function registerAvsWriterWatchdogHooks(sendHeartbeat) {
-  Hooks.on('sf2eVisionerAvsBatchComplete', () => {
+  Hooks.on('sf2eSightlinesAvsBatchComplete', () => {
     if (!isCurrentSceneAvsWriter()) return;
     sendHeartbeat({ sceneId: globalThis.canvas?.scene?.id ?? null });
   });

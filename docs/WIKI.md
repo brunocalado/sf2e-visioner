@@ -1,6 +1,6 @@
-# SF2e Visioner user guide
+# SF2e Sightlines user guide
 
-SF2e Visioner keeps track of who can see whom, and how much cover each target has, for every pair of tokens in a Starfinder 2e game.
+SF2e Sightlines keeps track of who can see whom, and how much cover each target has, for every pair of tokens in a Starfinder 2e game.
 
 This guide starts with a short first scene. After that, each section covers one part of the module, so you can jump to what you need.
 
@@ -34,10 +34,10 @@ You need Foundry VTT v14 (build 14.371 or later) and the Starfinder 2e system 1.
 2. Paste this link in **Manifest URL** and click **Install**. If Foundry does not install SF2e Toolkit with it, install it the same way from its own link, `https://github.com/brunocalado/sf2e-toolkit/releases/latest/download/module.json`.
 
 ```
-https://github.com/brunocalado/sf2e-visioner/releases/latest/download/module.json
+https://github.com/brunocalado/sf2e-sightlines/releases/latest/download/module.json
 ```
 
-3. Launch your world, open **Manage Modules** and enable **SF2e Visioner**.
+3. Launch your world, open **Manage Modules** and enable **SF2e Sightlines**.
 
 Do not run it with PF2e Visioner in the same world, because both would answer every roll. Perceptive is not supported next to it either. The GM sees a warning when one of them is on.
 
@@ -45,7 +45,7 @@ Do not run it with PF2e Visioner in the same world, because both would answer ev
 
 1. Put a few tokens on a scene that has walls. Automatic cover is already on.
 2. Select a token and target another one, then roll a Strike. If a creature or a wall is in the way, the target's AC includes the cover.
-3. Open **Game Settings → Configure Settings → SF2e Visioner** and open **SF2e Visioner Settings**. In the **A.V.S. Settings** tab, turn on **Enable Auto-Visibility System** if you want visibility worked out for you too. It starts off.
+3. Open **Game Settings → Configure Settings → SF2e Sightlines** and open **SF2e Sightlines Settings**. In the **A.V.S. Settings** tab, turn on **Enable Auto-Visibility System** if you want visibility worked out for you too. It starts off.
 4. Hover over a token. Badges on the other tokens show how each of them sees the one under the mouse.
 5. Select a token and press **Ctrl+Shift+V**. The Token Manager opens, and there you can change any of those states.
 
@@ -103,7 +103,7 @@ Only the GM can change states.
 
 ### Token Manager
 
-Open it with **Ctrl+Shift+V**, or with the button on the token's HUD. The title of its window is Visioner Manager. It shows one token and its relation to every other one.
+Open it with **Ctrl+Shift+V**, or with the button on the token's HUD. The title of its window is Sightlines Manager. It shows one token and its relation to every other one.
 
 ![The Token Manager in the Visibility tab](token-manager.webp)
 
@@ -123,7 +123,7 @@ The Quick Panel is a small window for fast changes. Open it with the bolt tool i
 
 ### Clear everything
 
-The trash can in the Token Controls deletes what Visioner stored for the selected tokens. With nothing selected it clears the whole scene. This cannot be undone.
+The trash can in the Token Controls deletes what Sightlines stored for the selected tokens. With nothing selected it clears the whole scene. This cannot be undone.
 
 ## Automatic cover
 
@@ -194,7 +194,7 @@ When someone rolls Seek, Hide, Sneak, Create a Diversion, Point Out or Take Cove
 
 **Attacks and other actions from hiding.** When a hidden or undetected creature attacks, the chat card offers **Open Attack Consequences**, where the GM applies how the others see it now. When it takes another action that gives it away, the card offers **Open Stealth Break**. Hide, Sneak, Step and a few others, such as Seek and Take Cover, don't give it away. You can turn that second panel off with **Reveal stealthed creatures after other actions**.
 
-**Feats the module knows.** Swift Sneak and Legendary Sneak are taken into account. Instinctive Camouflage, Camouvisage, Natural Camouflage and Meld with Nature let a creature Hide and Sneak without cover. For abilities that have to be switched on, use the **Apply Visioner Effect** button on their chat card. Canny Survivor, Dramatic Blocking and Chronoculus Eye keep a creature from being off-guard to hidden and undetected attackers.
+**Feats the module knows.** Swift Sneak and Legendary Sneak are taken into account. Instinctive Camouflage, Camouvisage, Natural Camouflage and Meld with Nature let a creature Hide and Sneak without cover. For abilities that have to be switched on, use the **Apply Sightlines Effect** button on their chat card. Canny Survivor, Dramatic Blocking and Chronoculus Eye keep a creature from being off-guard to hidden and undetected attackers.
 
 **Stealth for initiative.** With **Encounter Stealth Initiative Visibility**, who rolled Stealth for initiative starts undetected by the creatures whose Perception DC they beat, and is hidden from them in the combat tracker. An enemy's Stealth roll for initiative goes to the GM only. It is off by default.
 
@@ -218,7 +218,7 @@ In the token's configuration, the **Vision** tab has a **Stealth DC** for loot, 
 
 ### Walls
 
-1. Open the wall's configuration and click **Open Visioner Wall Settings**.
+1. Open the wall's configuration and click **Open Sightlines Wall Settings**.
 2. Turn on **Hidden Wall**. Give it a name in **Wall Identifier** and, if you want, its own Stealth DC. An empty DC uses **Wall Stealth DC**, which is 15.
 3. In **Connected Walls**, write the names of the walls that are found together with this one.
 
@@ -234,11 +234,11 @@ The crossed-out eye in the Token Controls, **Hidden Scene Visibility**, sets all
 
 ## Walls and ledges
 
-**Wall Manager.** The first Visioner tool in the Wall Controls lists all walls in the scene. You can search and filter them, and change type, name, hidden, cover and Stealth DC for many at once.
+**Wall Manager.** The first Sightlines tool in the Wall Controls lists all walls in the scene. You can search and filter them, and change type, name, hidden, cover and Stealth DC for many at once.
 
 **Cover of a wall.** A wall can calculate its cover, never give any, or be limited to lesser, standard or greater. The shield tool in the Wall Controls goes through the choices for the selected walls.
 
-**Ledge.** In a wall's Visioner settings, **Ledge** treats the wall as the edge of a raised floor. Creatures above and below get cover from how much of them the edge hides. Write the height in **Ledge elevation (ft)**, or leave it empty to use the level the wall belongs to. A ledge without a height does nothing.
+**Ledge.** In a wall's Sightlines settings, **Ledge** treats the wall as the edge of a raised floor. Creatures above and below get cover from how much of them the edge hides. Write the height in **Ledge elevation (ft)**, or leave it empty to use the level the wall belongs to. A ledge without a height does nothing.
 
 **Blocks scent** stops scent at that wall. An open door lets it through.
 
@@ -250,7 +250,7 @@ Add these behaviors to a Foundry region:
 
 | Behavior | What it does |
 | --- | --- |
-| Visioner Visibility | Sets a visibility state between who is inside and who is outside. |
+| Sightlines Visibility | Sets a visibility state between who is inside and who is outside. |
 | AVS Concealment | Conceals a target when the line of sight crosses the region. |
 | Region Cover | Gives cover. Choose if tokens inside always have it, only when the line crosses the edge, or only when seen from outside. |
 | Sense Suppression | Turns off chosen senses for who is inside, or makes who is inside impossible to notice with them. |
@@ -266,7 +266,7 @@ A player can look through a closed door or around a corner without moving the to
 
 **Through a door**
 
-1. The GM opens the door's configuration, clicks **Open Visioner Wall Settings** and turns on **Allow Peeking**. To allow every door in the world, turn on **Make All Doors Peekable**.
+1. The GM opens the door's configuration, clicks **Open Sightlines Wall Settings** and turns on **Allow Peeking**. To allow every door in the world, turn on **Make All Doors Peekable**.
 2. The player selects one token next to the door, points at the door control and presses the key.
 3. The player moves the mouse to aim, and presses the key again to stop.
 
@@ -291,7 +291,7 @@ Players need permission to use doors, a connected GM and a game that is not paus
 
 ### Sounds
 
-In the door's **Open Visioner Wall Settings** window:
+In the door's **Open Sightlines Wall Settings** window:
 
 1. Turn on **Slow Door Sounds**. It is off by default.
 2. Choose a short clip in **Slow Door Sound File** and set the volume.
@@ -313,18 +313,18 @@ A floating button shows when the selected token shares vision. Click it to go to
 
 Press **Ctrl+G** for the **GM Observer View**. It lightens the scene and shows hidden, undetected and unnoticed creatures with a badge for their state. The rules don't change, and players see nothing different. It is also a tool in the Lighting Controls.
 
-While Visioner is active, **Ctrl+G** belongs to this view and not to the system's own GM Vision. The two are not the same: GM Vision stops automatic visibility from working, and the module warns you about it.
+While Sightlines is active, **Ctrl+G** belongs to this view and not to the system's own GM Vision. The two are not the same: GM Vision stops automatic visibility from working, and the module warns you about it.
 
 ## Immersive vision
 
 These effects make darkness and sight feel more physical. They never change visibility states or the rules. All of them start off, except **Animater Window Light**.
 
-**Each player** can turn on two of them, in **Configure Settings → SF2e Visioner**:
+**Each player** can turn on two of them, in **Configure Settings → SF2e Sightlines**:
 
 - **Peripheral Vision** blurs, grays and darkens the edges of the screen around your token. **Peripheral Vision Strength** says how much.
 - **Vision Edge Softness** softens the edges of what you see at walls.
 
-**The GM** sets the others in **SF2e Visioner Settings → Vision → Immersive Vision**:
+**The GM** sets the others in **SF2e Sightlines Settings → Vision → Immersive Vision**:
 
 - **Creature Vision Profiles** colors each player's view to match the eyes of their token.
 - **Default Vision Profile** is for tokens that don't choose a profile. **Automatic (from traits)** picks Elf or Dwarf from the creature's traits, and the module's default for everyone else.
@@ -370,7 +370,7 @@ Set these with an override in the Token Manager, a [region](#regions), or an eff
 
 ## Settings
 
-Open **Game Settings → Configure Settings → SF2e Visioner**. A few settings are in that list. The others are in the **SF2e Visioner Settings** window, which only the GM can open.
+Open **Game Settings → Configure Settings → SF2e Sightlines**. A few settings are in that list. The others are in the **SF2e Sightlines Settings** window, which only the GM can open.
 
 ### For each person
 
@@ -394,12 +394,12 @@ These are in the list, and each person has their own value.
 | Allow Player Tooltips | On | Players can see badges too. |
 | Let Players See Hover Explanations | Off | Players can use Explain Visibility on Hover. |
 | Remove Target Hover Tooltips from Players | On | Players don't see how others see their tokens. |
-| System conditions act as Visioner overrides | Off | The Hidden, Concealed and Undetected conditions set the state for the creature's enemies. |
+| System conditions act as Sightlines overrides | Off | The Hidden, Concealed and Undetected conditions set the state for the creature's enemies. |
 | Require GM Approval for Door Peek | Off | Players ask before peeking through a door. |
 | Enable Corner Peeking | On | Players can peek around corners. |
 | Debug Mode | Off | Writes details to the browser console. |
 
-### SF2e Visioner Settings window
+### SF2e Sightlines Settings window
 
 **General**
 
@@ -407,14 +407,14 @@ These are in the list, and each person has their own value.
 | --- | --- | --- |
 | Token HUD Button | On | Adds the Token Manager button to the token's HUD. When off, a floating button appears instead. |
 | Search Exploration HUD Button | On | Adds the magnifier to the HUD of hidden creatures and objects. |
-| Visioner Scene Controls | On | Adds Visioner's tools to the Token, Wall and Lighting Controls. |
-| Visioner Quick Edit Tool | On | Adds the Quick Panel to the Token Controls. |
+| Sightlines Scene Controls | On | Adds Sightlines' tools to the Token, Wall and Lighting Controls. |
+| Sightlines Quick Edit Tool | On | Adds the Quick Panel to the Token Controls. |
 | Hide Health Estimates on Hidden Tokens | Off | Hides health estimates from PF2e HUD and PF2e Docker on tokens that are not seen. |
 | Hidden Wall Indicator Width | 10 | Width of the mark on a hidden wall, in pixels. |
 | Dim Lighting Threshold | 0.25 | Light level below which a place is dim. |
 | Extinguish Held Light When Swimming | Off | Turns off held lights when a token starts to swim. |
 | Relight Held Light When Leaving Swimming | Off | Turns them on again afterwards. |
-| Visioner Manager Roll Comparison | Off | Adds the last roll against the DC to the Token Manager. |
+| Sightlines Manager Roll Comparison | Off | Adds the last roll against the DC to the Token Manager. |
 | Set Default "Encounter Only" State | On | Windows start with only the tokens in the encounter. |
 | Set Default "Ignore Allies" State | On | Windows start without allies. |
 | Set Default "Hide Foundry Hidden" State | On | Windows start without tokens hidden in Foundry. |
@@ -487,12 +487,12 @@ Change shortcuts in Foundry's **Configure Controls**.
 
 | Shortcut | Default | What it does | Who |
 | --- | --- | --- | --- |
-| Open Visioner Manager | Ctrl+Shift+V | Opens the Token Manager | GM |
+| Open Sightlines Manager | Ctrl+Shift+V | Opens the Token Manager | GM |
 | Toggle Observer Mode for Hover Tooltips | O (hold) | Shows how the token sees the others | Everyone |
 | Show Auto-Cover Overlay | G (hold) | Shows cover badges | Everyone |
 | Hold for Cover Visualization | Y (hold) | Draws cover on the map | Everyone |
 | Toggle GM Observer View | Ctrl+G | Shows everything to the GM | GM |
-| Open Visioner Quick Panel | None | Opens the Quick Panel | GM |
+| Open Sightlines Quick Panel | None | Opens the Quick Panel | GM |
 | Hold to Override Cover on Quick Rolls | None | Asks for the cover when you roll without the dialog | Everyone |
 | Toggle Peek (Corner) | None | Peeks around a corner | Everyone |
 | Door Peek | None | Peeks through a door | Everyone |
@@ -509,7 +509,7 @@ Change shortcuts in Foundry's **Configure Controls**.
 | Wall Controls | Wall Manager, Simplify Walls, cycle wall cover, hide the selected walls, roll Search |
 | Lighting Controls | GM Observer View, Simplify Lights, darkness mode |
 
-The **SF2e Visioner Macros** compendium has two macros: one opens the Token Manager for the selected token, and one clears the scene's data.
+The **SF2e Sightlines Macros** compendium has two macros: one opens the Token Manager for the selected token, and one clears the scene's data.
 
 ## Troubleshooting
 
@@ -540,8 +540,8 @@ The calculation runs in the browser of one GM, and that browser stopped answerin
 **The smoke is gone but creatures are still concealed.**
 Delete the area from the map. The system leaves it there when the effect ends.
 
-**Visioner's tools are missing from the Token Controls.**
-Turn on **Visioner Scene Controls** in the General tab of the settings window.
+**Sightlines' tools are missing from the Token Controls.**
+Turn on **Sightlines Scene Controls** in the General tab of the settings window.
 
 **My settings from PF2e Visioner are gone.**
-SF2e Visioner is a separate module. It does not read what PF2e Visioner stored.
+SF2e Sightlines is a separate module. It does not read what PF2e Visioner stored.

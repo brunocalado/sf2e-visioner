@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -52,7 +52,7 @@ export class SneakDialogService {
 
       if (!token) {
         console.error(
-          'SF2e Visioner | Cannot start sneak - token not found in actionData:',
+          'SF2e Sightlines | Cannot start sneak - token not found in actionData:',
           actionData,
         );
         return;
@@ -95,7 +95,7 @@ export class SneakDialogService {
               try {
                 await actor.deleteEmbeddedDocuments('Item', [waiting.id]);
               } catch (e) {
-                console.warn('SF2e Visioner | Failed to remove waiting-for-sneak-start effect:', e);
+                console.warn('SF2e Sightlines | Failed to remove waiting-for-sneak-start effect:', e);
               }
             }
           }
@@ -108,7 +108,7 @@ export class SneakDialogService {
             await token.document.unsetFlag(MODULE_ID, 'waitingSneak');
           } catch { }
         } catch (cleanupErr) {
-          console.warn('SF2e Visioner | Cleanup waiting effect failed:', cleanupErr);
+          console.warn('SF2e Sightlines | Cleanup waiting effect failed:', cleanupErr);
         }
       }
 
@@ -133,7 +133,7 @@ export class SneakDialogService {
               );
             } catch (error) {
               console.warn(
-                `SF2e Visioner | Failed fresh visibility calculation, using stored state:`,
+                `SF2e Sightlines | Failed fresh visibility calculation, using stored state:`,
                 error,
               );
               visibilityState = getVisibilityBetween(observer, token) || 'observed';
@@ -164,7 +164,7 @@ export class SneakDialogService {
           };
         } catch (error) {
           console.warn(
-            `SF2e Visioner | Failed to capture start state for ${observer.name}:`,
+            `SF2e Sightlines | Failed to capture start state for ${observer.name}:`,
             error,
           );
           startStates[observer.id] = {
@@ -206,7 +206,7 @@ export class SneakDialogService {
           actionData.storedStartPosition = pos;
         }
       } catch (posErr) {
-        console.warn('SF2e Visioner | Failed to store sneak start position:', posErr);
+        console.warn('SF2e Sightlines | Failed to store sneak start position:', posErr);
       }
 
       // Set sneak flag on the token to indicate it's currently sneaking (only if AVS enabled)
@@ -219,7 +219,7 @@ export class SneakDialogService {
         const { SneakSpeedService } = await import('../SneakSpeedService.js');
         await SneakSpeedService.applySneakStartEffect(token);
       } catch (speedErr) {
-        console.warn('SF2e Visioner | Failed to apply sneak walk speed:', speedErr);
+        console.warn('SF2e Sightlines | Failed to apply sneak walk speed:', speedErr);
       }
 
       // Store start states in message flags for persistence
@@ -227,17 +227,17 @@ export class SneakDialogService {
         try {
           await message.setFlag(MODULE_ID, 'startStates', startStates);
         } catch (error) {
-          console.warn('SF2e Visioner | Failed to store start states in message flags:', error);
+          console.warn('SF2e Sightlines | Failed to store start states in message flags:', error);
         }
       }
 
       // Refresh the UI to show "Open Results" button instead of "Start Sneak"
       try {
-        // Panel container class is 'sf2e-visioner-automation-panel'
-        const parent = _button?.closest?.('.sf2e-visioner-automation-panel');
+        // Panel container class is 'sf2e-sightlines-automation-panel'
+        const parent = _button?.closest?.('.sf2e-sightlines-automation-panel');
         if (parent && messageId) {
           const message = game.messages.get(messageId);
-          const html = parent.closest('[data-message-id]:not(.sf2e-visioner-automation-panel)');
+          const html = parent.closest('[data-message-id]:not(.sf2e-sightlines-automation-panel)');
           if (message && html) {
             parent.remove();
 
@@ -248,10 +248,10 @@ export class SneakDialogService {
           }
         }
       } catch (refreshError) {
-        console.warn('SF2e Visioner | Failed to refresh UI after starting sneak:', refreshError);
+        console.warn('SF2e Sightlines | Failed to refresh UI after starting sneak:', refreshError);
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error starting sneak:', error);
+      console.error('SF2e Sightlines | Error starting sneak:', error);
       const { notify } = await import('../infra/notifications.js');
       notify.error('Failed to start sneak - see console for details');
     }
@@ -293,11 +293,11 @@ export class SneakDialogService {
       const token = canvas.tokens.placeables.find((t) => t.id === tokenId);
       if (!token) {
         console.error(
-          'SF2e Visioner | Cannot open sneak results - token not found for ID:',
+          'SF2e Sightlines | Cannot open sneak results - token not found for ID:',
           tokenId,
         );
         console.error(
-          'SF2e Visioner | Available token IDs:',
+          'SF2e Sightlines | Available token IDs:',
           canvas.tokens.placeables.map((t) => t.id),
         );
         return;
@@ -308,7 +308,7 @@ export class SneakDialogService {
 
       if (!startStates || Object.keys(startStates).length === 0) {
         console.error(
-          'SF2e Visioner | Cannot open sneak results - no start states found in message flags',
+          'SF2e Sightlines | Cannot open sneak results - no start states found in message flags',
         );
         const { notify } = await import('../infra/notifications.js');
         notify.error('No sneak start states found - please use "Start Sneak" first');
@@ -360,7 +360,7 @@ export class SneakDialogService {
       });
       await dialog.render(true);
     } catch (error) {
-      console.error('SF2e Visioner | Error opening sneak results dialog:', error);
+      console.error('SF2e Sightlines | Error opening sneak results dialog:', error);
       const { notify } = await import('../infra/notifications.js');
       notify.error('Failed to open sneak results dialog - see console for details');
     }
@@ -374,7 +374,7 @@ export class SneakDialogService {
     try {
       const token = canvas.tokens.get(tokenId);
       if (!token) {
-        console.warn('SF2e Visioner | Token not found:', tokenId);
+        console.warn('SF2e Sightlines | Token not found:', tokenId);
         return;
       }
 
@@ -383,7 +383,7 @@ export class SneakDialogService {
         return;
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error initializing sneak visibility:', error);
+      console.error('SF2e Sightlines | Error initializing sneak visibility:', error);
     }
   }
 
@@ -401,7 +401,7 @@ export class SneakDialogService {
         await this.initializeSneakVisibility(token.id);
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error initializing sneaking tokens:', error);
+      console.error('SF2e Sightlines | Error initializing sneaking tokens:', error);
     }
   }
 }

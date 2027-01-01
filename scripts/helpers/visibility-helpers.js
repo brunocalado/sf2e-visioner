@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ function getPF2eConditionIcon(visibilityState) {
     // Fallback to direct path
     return `systems/${SYSTEM_ID}/icons/conditions/${visibilityState}.webp`;
   } catch (error) {
-    console.error(`SF2e Visioner: Failed to get condition icon for ${visibilityState}:`, error);
+    console.error(`SF2e Sightlines: Failed to get condition icon for ${visibilityState}:`, error);
     // Ultimate fallback to a generic effect icon
     return 'icons/svg/aura.svg';
   }

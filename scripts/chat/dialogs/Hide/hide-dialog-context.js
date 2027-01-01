@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -381,9 +381,9 @@ function addStaticFeatBadges(badges, has) {
     badges.push({
       key: 'legendary-sneak',
       icon: 'fas fa-shoe-prints',
-      label: game.i18n.localize('SF2E_VISIONER.HIDE_AUTOMATION.BADGES.LEGENDARY_SNEAK_LABEL'),
+      label: game.i18n.localize('SF2E_SIGHTLINES.HIDE_AUTOMATION.BADGES.LEGENDARY_SNEAK_LABEL'),
       tooltip: game.i18n.localize(
-        'SF2E_VISIONER.HIDE_AUTOMATION.BADGES.LEGENDARY_SNEAK_TOOLTIP',
+        'SF2E_SIGHTLINES.HIDE_AUTOMATION.BADGES.LEGENDARY_SNEAK_TOOLTIP',
       ),
     });
   }
@@ -395,7 +395,7 @@ function addStealthItemBadges(app, badges) {
       key: `stealth-item-${effect.id}`,
       icon: 'fas fa-user-secret',
       label: effect.name,
-      tooltip: game.i18n.localize('SF2E_VISIONER.STEALTH_PREREQ_ITEMS.BADGE_TOOLTIP'),
+      tooltip: game.i18n.localize('SF2E_SIGHTLINES.STEALTH_PREREQ_ITEMS.BADGE_TOOLTIP'),
     });
   }
 }
@@ -409,7 +409,7 @@ function addHideRuleElementBadges(app, badges) {
       badges.push({
         key: 'rule-element-hide',
         icon: 'fas fa-scroll',
-        label: game.i18n.localize('SF2E_VISIONER.RULE_ELEMENTS.BADGE.LABEL'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.RULE_ELEMENTS.BADGE.LABEL'),
         tooltip: message,
       });
     });

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -177,7 +177,7 @@ async function applyHidePositionVisibility(app, outcome) {
     const { setVisibilityBetween } = await import('../../../stores/visibility-map.js');
     await setVisibilityBetween(observerToken, hidingToken, effectiveVisibility);
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to apply immediate visibility change:', error);
+    console.warn('SF2e Sightlines | Failed to apply immediate visibility change:', error);
   }
 }
 
@@ -197,7 +197,7 @@ async function applyHidePositionAvsOverride(observerToken, hidingToken, effectiv
     );
   } catch (error) {
     console.warn(
-      'SF2e Visioner | Failed to set AVS override for hide prerequisite toggle:',
+      'SF2e Sightlines | Failed to set AVS override for hide prerequisite toggle:',
       error,
     );
   }

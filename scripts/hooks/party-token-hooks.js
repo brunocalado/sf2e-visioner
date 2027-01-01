@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -53,6 +53,6 @@ async function onUpdateActor(actor, updateData, options, userId) {
       // Note: Members being added back will be handled by the token creation hook
     }
   } catch (error) {
-    console.error('SF2e Visioner: Error handling party actor update:', error);
+    console.error('SF2e Sightlines: Error handling party actor update:', error);
   }
 }

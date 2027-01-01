@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ export class EncounterMasterDialog extends foundry.applications.api.ApplicationV
     id: 'pv-encounter-master-dialog',
     tag: 'div',
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.UI.ENCOUNTER_MASTER_DIALOG_TITLE'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_DIALOG_TITLE'),
       icon: 'fas fa-users',
       resizable: true,
     },
@@ -83,8 +83,8 @@ export class EncounterMasterDialog extends foundry.applications.api.ApplicationV
 
   async _renderHTML(_context, _options) {
     const tokens = this._getSceneTokens();
-    const noneLabel = game.i18n.localize('SF2E_VISIONER.UI.ENCOUNTER_MASTER_NONE');
-    const panLabel = game.i18n.localize('SF2E_VISIONER.UI.ENCOUNTER_MASTER_PAN');
+    const noneLabel = game.i18n.localize('SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_NONE');
+    const panLabel = game.i18n.localize('SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_PAN');
     const cancelLabel = game.i18n.localize('Cancel');
 
     const tokensByActor = new Map();

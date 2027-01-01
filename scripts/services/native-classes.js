@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -68,7 +68,7 @@ function installTokenClasses() {
   const lightSourceData = createPeekLightSourceDataWrapper(peekVisionController);
   const prepareDetectionModes = createSenseSuppressionDetectionModesWrapper();
 
-  CONFIG.Token.objectClass = class VisionerToken extends CONFIG.Token.objectClass {
+  CONFIG.Token.objectClass = class SightlinesToken extends CONFIG.Token.objectClass {
     _canHover(...args) {
       return wrapTokenCanHover.call(this, (...a) => super._canHover(...a), ...args);
     }
@@ -137,7 +137,7 @@ function installTokenClasses() {
     }
   };
 
-  CONFIG.Token.documentClass = class VisionerTokenDocument extends CONFIG.Token.documentClass {
+  CONFIG.Token.documentClass = class SightlinesTokenDocument extends CONFIG.Token.documentClass {
     static deleteDocuments(...args) {
       return trackTokenDeletion.call(this, (...a) => super.deleteDocuments(...a), ...args);
     }
@@ -170,7 +170,7 @@ function installTokenClasses() {
     if (!meshClasses.has(base)) {
       meshClasses.set(
         base,
-        class VisionerTokenMesh extends base {
+        class SightlinesTokenMesh extends base {
           _render(...args) {
             return wrapPrimaryTokenMeshRender.call(this, (...a) => super._render(...a), ...args);
           }
@@ -186,7 +186,7 @@ function installSourceClasses() {
   const initializeSource = createPeekSourceInitializeWrapper(peekVisionController);
   const polygonConfiguration = createPeekVisionPolygonConfigurationWrapper(peekVisionController);
 
-  canvasConfig.visionSourceClass = class VisionerVisionSource extends canvasConfig.visionSourceClass {
+  canvasConfig.visionSourceClass = class SightlinesVisionSource extends canvasConfig.visionSourceClass {
     add(...args) {
       return wrapGmObserverVisionSourceAdd.call(this, (...a) => super.add(...a), ...args);
     }
@@ -200,13 +200,13 @@ function installSourceClasses() {
     }
   };
 
-  canvasConfig.lightSourceClass = class VisionerLightSource extends canvasConfig.lightSourceClass {
+  canvasConfig.lightSourceClass = class SightlinesLightSource extends canvasConfig.lightSourceClass {
     initialize(...args) {
       return initializeSource.call(this, (...a) => super.initialize(...a), ...args);
     }
   };
 
-  canvasConfig.darknessSourceClass = class VisionerDarknessSource extends (
+  canvasConfig.darknessSourceClass = class SightlinesDarknessSource extends (
     canvasConfig.darknessSourceClass
   ) {
     initialize(...args) {
@@ -218,13 +218,13 @@ function installSourceClasses() {
 function installCanvasClasses() {
   const canvasConfig = CONFIG.Canvas;
 
-  CONFIG.Wall.objectClass = class VisionerWall extends CONFIG.Wall.objectClass {
+  CONFIG.Wall.objectClass = class SightlinesWall extends CONFIG.Wall.objectClass {
     _getWallColor(...args) {
       return ledgeWallColorWrapper.call(this, (...a) => super._getWallColor(...a), ...args);
     }
   };
 
-  canvasConfig.doorControlClass = class VisionerDoorControl extends canvasConfig.doorControlClass {
+  canvasConfig.doorControlClass = class SightlinesDoorControl extends canvasConfig.doorControlClass {
     draw(...args) {
       return wrapDoorControlDraw.call(this, (...a) => super.draw(...a), ...args);
     }
@@ -239,7 +239,7 @@ function installCanvasClasses() {
   };
 
   const visibilityGroup = canvasConfig.groups.visibility;
-  visibilityGroup.groupClass = class VisionerCanvasVisibility extends visibilityGroup.groupClass {
+  visibilityGroup.groupClass = class SightlinesCanvasVisibility extends visibilityGroup.groupClass {
     testVisibility(...args) {
       return wrapCanvasVisibilityTest.call(this, (...a) => super.testVisibility(...a), ...args);
     }
@@ -252,7 +252,7 @@ function installDetectionModes() {
   for (const [id, mode] of Object.entries(modes)) {
     const threshold = CAN_DETECT_THRESHOLDS[id];
     const canDetect = threshold ? createCanDetectVisibilityWrapper(threshold) : null;
-    modes[id] = new (class VisionerDetectionMode extends mode.constructor {
+    modes[id] = new (class SightlinesDetectionMode extends mode.constructor {
       testVisibility(...args) {
         return testDetectionModeVisibility.call(this, ...args);
       }
@@ -266,7 +266,7 @@ function installDetectionModes() {
 }
 
 function installMovementClasses() {
-  CONFIG.Token.rulerClass = class VisionerTokenRuler extends CONFIG.Token.rulerClass {
+  CONFIG.Token.rulerClass = class SightlinesTokenRuler extends CONFIG.Token.rulerClass {
     _getWaypointLabelContext(...args) {
       return wrapWaypointLabelContext.call(
         this,
@@ -278,7 +278,7 @@ function installMovementClasses() {
 
   const movement = CONFIG.Token.movement;
   const SystemTerrainData = movement.TerrainData;
-  movement.TerrainData = class VisionerTerrainData extends SystemTerrainData {
+  movement.TerrainData = class SightlinesTerrainData extends SystemTerrainData {
     static getMovementCostFunction(...args) {
       // Not through `super`: the system's function reads a private static of its own class, which
       // throws when `this` is a subclass.

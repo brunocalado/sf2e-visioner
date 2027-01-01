@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,22 +12,22 @@ export function buildHidePanel() {
   const title = 'Hide Results';
   const icon = 'fas fa-mask';
   const actionName = 'open-hide-results';
-  const buttonClass = 'visioner-btn-hide';
+  const buttonClass = 'sightlines-btn-hide';
   const panelClass = 'hide-panel';
 
   let actionButtonsHtml = '';
   if (game.user.isGM) {
     actionButtonsHtml = `
       <button type="button" 
-              class="visioner-btn ${buttonClass}" 
+              class="sightlines-btn ${buttonClass}" 
               data-action="${actionName}"
               data-tooltip="${tooltip}">
         <i class="${icon}"></i> ${label}
       </button>
       <button type="button"
-              class="visioner-btn ${buttonClass} apply-now"
+              class="sightlines-btn ${buttonClass} apply-now"
               data-action="apply-now-hide"
-              data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.APPLY_WITHOUT_DIALOG')}">
+              data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_WITHOUT_DIALOG')}">
         <i class="fas fa-check-double"></i> Apply Changes
       </button>`;
   }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,13 +29,13 @@ import {
 import {
   captureActorPreparedSenseSnapshot,
   handleActorSenseChangeItemEvent,
-  handleVisionerRuleElementItemUpdate,
+  handleSightlinesRuleElementItemUpdate,
   scheduleActorPreparedSensesAvsRefresh,
   watchActorPreparedSenses,
   watchCurrentScenePreparedSenses,
 } from '../rule-elements/item-update-refresh.js';
 import { cleanupDeletedEffectItem } from '../services/deleted-effect-cleanup.js';
-import { applyPlayerCreatedVisionerRules } from '../rule-elements/created-item-refresh.js';
+import { applyPlayerCreatedSightlinesRules } from '../rule-elements/created-item-refresh.js';
 import { createVisionMasterTokenRefresh } from '../services/vision-master-token-refresh.js';
 import { handleSceneDisableAvsRefresh } from '../services/scene-disable-avs-refresh.js';
 import { handlePreCreateChatMessage } from '../chat/services/pre-create-message.js';
@@ -186,7 +186,7 @@ export async function registerHooks() {
   // Register item update hooks for rule element updates
   Hooks.on('updateItem', async (item, changes, options, userId) => {
     clearActorFeatureCacheForItem(item);
-    handleVisionerRuleElementItemUpdate(item, changes, options, userId);
+    handleSightlinesRuleElementItemUpdate(item, changes, options, userId);
     handleActorSenseChangeItemEvent(item, changes, options, userId);
   });
 
@@ -194,7 +194,7 @@ export async function registerHooks() {
     clearActorFeatureCacheForItem(item);
     handleActorSenseChangeItemEvent(item, null, options, userId);
     handleConditionItemChange(item);
-    await applyPlayerCreatedVisionerRules(item, userId);
+    await applyPlayerCreatedSightlinesRules(item, userId);
   });
 
   // Wall lifecycle: refresh indicators and see-through state when walls change
@@ -266,7 +266,7 @@ export async function registerHooks() {
     }
   });
 
-  Hooks.on('sf2eVisionerAvsBatchComplete', async () => {
+  Hooks.on('sf2eSightlinesAvsBatchComplete', async () => {
     await handleAvsBatchCompleteRefresh();
   });
 

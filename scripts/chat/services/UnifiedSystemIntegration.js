@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -60,7 +60,7 @@ export class UnifiedSystemIntegration {
       
       return true;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to initialize UnifiedSystemIntegration:', error);
+      console.warn('SF2e Sightlines | Failed to initialize UnifiedSystemIntegration:', error);
       return false;
     }
   }
@@ -231,7 +231,7 @@ export class UnifiedSystemIntegration {
 
       return null;
     } catch (error) {
-      console.error('SF2e Visioner | AVS detection failed:', error);
+      console.error('SF2e Sightlines | AVS detection failed:', error);
       return null;
     }
   }
@@ -262,7 +262,7 @@ export class UnifiedSystemIntegration {
 
       return null;
     } catch (error) {
-      console.error('SF2e Visioner | Auto-Cover detection failed:', error);
+      console.error('SF2e Sightlines | Auto-Cover detection failed:', error);
       return null;
     }
   }
@@ -290,7 +290,7 @@ export class UnifiedSystemIntegration {
       
       return visibility;
     } catch (error) {
-      console.error('SF2e Visioner | Stored position visibility detection failed:', error);
+      console.error('SF2e Sightlines | Stored position visibility detection failed:', error);
       return null;
     }
   }
@@ -318,7 +318,7 @@ export class UnifiedSystemIntegration {
       
       return cover;
     } catch (error) {
-      console.error('SF2e Visioner | Stored position cover detection failed:', error);
+      console.error('SF2e Sightlines | Stored position cover detection failed:', error);
       return null;
     }
   }

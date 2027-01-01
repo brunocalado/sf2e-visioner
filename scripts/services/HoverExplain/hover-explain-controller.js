@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -9,7 +9,7 @@
 import { MODULE_ID, TOOLKIT_ID } from '../../constants.js';
 import { buildExplainView, explainEntry } from './hover-explain-view.js';
 
-export const HOVER_EXPLAIN_CLASS = 'sf2e-visioner-hover-explain';
+export const HOVER_EXPLAIN_CLASS = 'sf2e-sightlines-hover-explain';
 export const HOVER_EXPLAIN_REPOSITION_MS = 250;
 
 export function tokenCornerPoint(token, toScreen) {

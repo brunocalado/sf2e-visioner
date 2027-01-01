@@ -1,9 +1,9 @@
-# SF2e Visioner API Definition
+# SF2e Sightlines API Definition
 
 External modules can access the API after Foundry `ready`:
 
 ```js
-const visioner = game.modules.get('sf2e-visioner')?.api;
+const sightlines = game.modules.get('sf2e-sightlines')?.api;
 ```
 
 TypeScript-style definition:
@@ -83,7 +83,7 @@ interface MovementPerformanceSnapshot {
   [key: string]: unknown;
 }
 
-interface Sf2eVisionerAutoVisibilityApi {
+interface Sf2eSightlinesAutoVisibilityApi {
   enable(): unknown;
   disable(): unknown;
   recalculateAll(force?: boolean): unknown;
@@ -127,8 +127,8 @@ interface Sf2eVisionerAutoVisibilityApi {
   getVisionSharingMode(token: Token): string | null;
 }
 
-interface Sf2eVisionerApi {
-  autoVisibility: Sf2eVisionerAutoVisibilityApi;
+interface Sf2eSightlinesApi {
+  autoVisibility: Sf2eSightlinesAutoVisibilityApi;
   levels: unknown;
 
   openTokenManager(observer?: Token | null, options?: { mode?: string }): Promise<unknown>;
@@ -198,13 +198,13 @@ interface Sf2eVisionerApi {
   getAVSOverrides(token: TokenLike): AvsOverrideSummary[];
 }
 
-declare const visioner: Sf2eVisionerApi | undefined;
+declare const sightlines: Sf2eSightlinesApi | undefined;
 ```
 
 Preferred v2 usage:
 
 ```js
-const api = game.modules.get('sf2e-visioner')?.api;
+const api = game.modules.get('sf2e-sightlines')?.api;
 
 await api.autoVisibility.setPerceptionProfile(observer.id, target.id, {
   detectionState: 'hidden',

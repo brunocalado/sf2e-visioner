@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,7 +12,7 @@ import {
   tokenHasActiveTakeCoverState,
 } from '../take-cover-expiration-service.js';
 
-export function isVisionerAutomationEnabled() {
+export function isSightlinesAutomationEnabled() {
   return !!game?.settings?.get?.(MODULE_ID, 'autoVisibilityEnabled');
 }
 
@@ -27,7 +27,7 @@ export function normalizeCanvasToken(token) {
   return token?.actor ? token : null;
 }
 
-export async function openVisionerTakeCoverPreview(actorToken, options = {}) {
+export async function openSightlinesTakeCoverPreview(actorToken, options = {}) {
   actorToken = normalizeCanvasToken(actorToken) || actorToken;
 
   if (!game.user?.isGM) {
@@ -67,14 +67,14 @@ export async function openVisionerTakeCoverPreview(actorToken, options = {}) {
  * charge the action. 'unavailable' tells the caller to use the system's own Take Cover instead.
  * @returns {Promise<'handled'|'active'|'unavailable'>}
  */
-export async function takeCoverWithVisioner(token) {
+export async function takeCoverWithSightlines(token) {
   const actorToken = normalizeCanvasToken(token);
-  if (!actorToken || !isVisionerAutomationEnabled()) return 'unavailable';
+  if (!actorToken || !isSightlinesAutomationEnabled()) return 'unavailable';
   if (!game.user?.isGM && !game.users?.activeGM) return 'unavailable';
   if (tokenHasActiveTakeCoverState(actorToken)) {
     notifyTakeCoverAlreadyActive(actorToken);
     return 'active';
   }
-  const opened = await openVisionerTakeCoverPreview(actorToken, { source: 'api' });
+  const opened = await openSightlinesTakeCoverPreview(actorToken, { source: 'api' });
   return opened === false ? 'unavailable' : 'handled';
 }

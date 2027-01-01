@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -133,7 +133,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
         ({ chosen }) => {
           if (!dialog?.check || !Array.isArray(dialog.check.modifiers)) return;
           const mods = dialog.check.modifiers;
-          const existing = mods.find((m) => m?.slug === 'sf2e-visioner-cover');
+          const existing = mods.find((m) => m?.slug === 'sf2e-sightlines-cover');
 
           const bonus = this.autoCoverSystem.getCoverBonusByState(chosen);
           const label = getCoverLabel(chosen);
@@ -161,14 +161,14 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
               try {
                 if (game?.pf2e?.Modifier) {
                   coverModifier = new game.pf2e.Modifier({
-                    slug: 'sf2e-visioner-cover',
+                    slug: 'sf2e-sightlines-cover',
                     label,
                     modifier: bonus,
                     type: 'circumstance',
                   });
                 } else {
                   coverModifier = {
-                    slug: 'sf2e-visioner-cover',
+                    slug: 'sf2e-sightlines-cover',
                     label,
                     modifier: bonus,
                     type: 'circumstance',
@@ -180,7 +180,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
                   mods.push(coverModifier);
                 }
               } catch (e) {
-                console.warn('SF2e Visioner | Failed to create cover modifier:', e);
+                console.warn('SF2e Sightlines | Failed to create cover modifier:', e);
               }
             }
           } else if (existing) {
@@ -191,7 +191,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
           try {
             if (typeof dialog.check.calculateTotal === 'function') dialog.check.calculateTotal();
           } catch (e) {
-            console.warn('SF2e Visioner | Failed to recalculate dialog total:', e);
+            console.warn('SF2e Sightlines | Failed to recalculate dialog total:', e);
           }
 
           // No render here: it would replace the form between this click and its submit event, and the
@@ -199,7 +199,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
         },
       );
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to inject dialog cover UI via CoverUIManager:', e);
+      console.warn('SF2e Sightlines | Failed to inject dialog cover UI via CoverUIManager:', e);
     }
   }
 
@@ -271,7 +271,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
                 }
               }
             } catch (e) {
-              console.error('SF2e Visioner | Error cleaning up template data:', e);
+              console.error('SF2e Sightlines | Error cleaning up template data:', e);
             }
           }, 5000); // Give a 5 second buffer to ensure all related operations complete
         }
@@ -357,9 +357,9 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
       // Persist cover info early so it's available for final safety injection
       try {
         const earlyBonus = this.autoCoverSystem.getCoverBonusByState(state) || 0;
-        context._visionerCover = { state, bonus: earlyBonus };
+        context._sightlinesCover = { state, bonus: earlyBonus };
       } catch (e) {
-        console.error('SF2e Visioner | Error persisting cover info:', e);
+        console.error('SF2e Sightlines | Error persisting cover info:', e);
       }
 
       let chosen = null;
@@ -372,7 +372,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
         );
         chosen = highestFoundManualCover !== 'none' ? highestFoundManualCover : popupResult.chosen;
       } catch (e) {
-        console.warn('SF2e Visioner | Popup error (delegated):', e);
+        console.warn('SF2e Sightlines | Popup error (delegated):', e);
       }
 
       // If popup was used and a choice was made, use it; otherwise, use detected state
@@ -453,7 +453,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
 
           // Store computed cover for final pre-roll safety injection
           try {
-            context._visionerCover = { state, bonus };
+            context._sightlinesCover = { state, bonus };
           } catch (_) {}
 
           // CRITICAL: Mark this reflex save as handled by popup wrapper
@@ -503,7 +503,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
               try {
                 const alreadyHas =
                   Array.isArray(check?.modifiers) &&
-                  check.modifiers.some((m) => m?.slug === 'sf2e-visioner-cover');
+                  check.modifiers.some((m) => m?.slug === 'sf2e-sightlines-cover');
                 if (!alreadyHas && (bonus || 0) > 0) {
                   const label =
                     state === 'greater'
@@ -515,14 +515,14 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
                   try {
                     pf2eMod = game?.pf2e?.Modifier
                       ? new game.pf2e.Modifier({
-                          slug: 'sf2e-visioner-cover',
+                          slug: 'sf2e-sightlines-cover',
                           label,
                           modifier: bonus,
                           type: 'circumstance',
                           predicate: { any: ['area-effect'] },
                         })
                       : {
-                          slug: 'sf2e-visioner-cover',
+                          slug: 'sf2e-sightlines-cover',
                           label,
                           modifier: bonus,
                           type: 'circumstance',
@@ -530,7 +530,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
                         };
                   } catch (_) {
                     pf2eMod = {
-                      slug: 'sf2e-visioner-cover',
+                      slug: 'sf2e-sightlines-cover',
                       label,
                       modifier: bonus,
                       type: 'circumstance',
@@ -542,28 +542,28 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
                 }
               } catch (injErr) {
                 console.error(
-                  'SF2e Visioner | ⚠️ Failed fallback injection of cover modifier:',
+                  'SF2e Sightlines | ⚠️ Failed fallback injection of cover modifier:',
                   injErr,
                 );
               }
             }
           } catch (rebuildErr) {
             console.error(
-              'SF2e Visioner | ❌ Failed to rebuild CheckModifier for reflex save:',
+              'SF2e Sightlines | ❌ Failed to rebuild CheckModifier for reflex save:',
               rebuildErr,
             );
           }
         }
       }
     } catch (e) {
-      console.error('SF2e Visioner | ❌ Error in popup wrapper:', e);
+      console.error('SF2e Sightlines | ❌ Error in popup wrapper:', e);
     }
 
     // (Moved earlier) off-guard ephemerals ensured before calculation
 
     // FINAL REFLEX COVER INJECTION (minimal): push cover modifier into the Check
     try {
-      const coverInfo = context?._visionerCover;
+      const coverInfo = context?._sightlinesCover;
       const bonus = Number(coverInfo?.bonus) || 0;
       if (bonus > 1) {
         const state = coverInfo?.state ?? 'standard';
@@ -589,14 +589,14 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
         try {
           pf2eMod = game?.pf2e?.Modifier
             ? new game.pf2e.Modifier({
-                slug: 'sf2e-visioner-cover',
+                slug: 'sf2e-sightlines-cover',
                 label,
                 modifier: bonus,
                 type: 'circumstance',
                 predicate: ['area-effect'],
               })
             : {
-                slug: 'sf2e-visioner-cover',
+                slug: 'sf2e-sightlines-cover',
                 label,
                 modifier: bonus,
                 type: 'circumstance',
@@ -605,7 +605,7 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
               };
         } catch (_) {
           pf2eMod = {
-            slug: 'sf2e-visioner-cover',
+            slug: 'sf2e-sightlines-cover',
             label,
             modifier: bonus,
             type: 'circumstance',
@@ -616,14 +616,14 @@ class SavingThrowUseCase extends BaseAutoCoverUseCase {
         const already = !!(
           check?.modifiers &&
           typeof check.modifiers.some === 'function' &&
-          check.modifiers.some((m) => m?.slug === 'sf2e-visioner-cover')
+          check.modifiers.some((m) => m?.slug === 'sf2e-sightlines-cover')
         );
         if (!already && check && typeof check.push === 'function') {
           check.push(pf2eMod);
         }
       }
     } catch (finalErr) {
-      console.error('SF2e Visioner | ⚠️ Minimal reflex injection failed', finalErr);
+      console.error('SF2e Sightlines | ⚠️ Minimal reflex injection failed', finalErr);
     }
   }
 

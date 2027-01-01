@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -182,7 +182,7 @@ export class TakeCoverActionHandler extends ActionHandlerBase {
             await coverEffect.delete();
           } catch (error) {
             console.warn(
-              `[SF2e Visioner] Failed to remove PF2e cover effect from ${actorTakingCover.name}:`,
+              `[SF2e Sightlines] Failed to remove PF2e cover effect from ${actorTakingCover.name}:`,
               error,
             );
           }

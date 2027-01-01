@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,10 +11,10 @@ const RegionBehaviorBase =
     ? foundry.data.regionBehaviors.RegionBehaviorType
     : class {};
 
-const PREFIX = 'SF2E_VISIONER.REGION_BEHAVIOR.DAYLIGHT_OPENING';
+const PREFIX = 'SF2E_SIGHTLINES.REGION_BEHAVIOR.DAYLIGHT_OPENING';
 
 export class DaylightOpeningRegionBehavior extends RegionBehaviorBase {
-  static LOCALIZATION_PREFIXES = ['SF2E_VISIONER.REGION_BEHAVIOR'];
+  static LOCALIZATION_PREFIXES = ['SF2E_SIGHTLINES.REGION_BEHAVIOR'];
 
   static defineSchema() {
     const fields = foundry.data.fields;

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,9 +26,9 @@ export class LightSimplifyDialog extends foundry.applications.api.HandlebarsAppl
     super({
       classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'pv-dialog'],
       window: {
-        title: game.i18n.localize('SF2E_VISIONER.LIGHT_SIMPLIFY.TITLE'),
+        title: game.i18n.localize('SF2E_SIGHTLINES.LIGHT_SIMPLIFY.TITLE'),
         icon: 'fas fa-lightbulb',
-        contentClasses: ['visioner-confirm-dialog'],
+        contentClasses: ['sightlines-confirm-dialog'],
       },
       position: { width: 520 },
     });
@@ -81,7 +81,7 @@ export class LightSimplifyDialog extends foundry.applications.api.HandlebarsAppl
     const plan = this._currentPlan();
     const preview = this.element?.querySelector?.('[data-role="preview"]');
     if (preview) {
-      preview.textContent = game.i18n.format('SF2E_VISIONER.LIGHT_SIMPLIFY.PREVIEW', {
+      preview.textContent = game.i18n.format('SF2E_SIGHTLINES.LIGHT_SIMPLIFY.PREVIEW', {
         before: plan.before,
         after: plan.after,
         removed: plan.before - plan.after,
@@ -98,15 +98,15 @@ export class LightSimplifyDialog extends foundry.applications.api.HandlebarsAppl
       const { plan, applied } = await applyLightSimplification(this._scene, this._tolerance);
       if (applied) {
         ui.notifications.info(
-          game.i18n.format('SF2E_VISIONER.LIGHT_SIMPLIFY.APPLIED', {
+          game.i18n.format('SF2E_SIGHTLINES.LIGHT_SIMPLIFY.APPLIED', {
             before: plan.before,
             after: plan.after,
           }),
         );
       }
     } catch (error) {
-      console.error('[sf2e-visioner] light simplify failed', error);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.LIGHT_SIMPLIFY.FAILED'));
+      console.error('[sf2e-sightlines] light simplify failed', error);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.LIGHT_SIMPLIFY.FAILED'));
     } finally {
       this._busy = false;
     }
@@ -118,11 +118,11 @@ export class LightSimplifyDialog extends foundry.applications.api.HandlebarsAppl
     this._busy = true;
     try {
       if (await undoLightSimplification(this._scene)) {
-        ui.notifications.info(game.i18n.localize('SF2E_VISIONER.LIGHT_SIMPLIFY.UNDONE'));
+        ui.notifications.info(game.i18n.localize('SF2E_SIGHTLINES.LIGHT_SIMPLIFY.UNDONE'));
       }
     } catch (error) {
-      console.error('[sf2e-visioner] light simplify undo failed', error);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.LIGHT_SIMPLIFY.FAILED'));
+      console.error('[sf2e-sightlines] light simplify undo failed', error);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.LIGHT_SIMPLIFY.FAILED'));
     } finally {
       this._busy = false;
     }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -53,8 +53,8 @@ function resolvePointOutTarget(message, tokens, deps) {
   target ||= resolveTargetFromUser(message, deps);
   if (target) return target;
 
-  const visionerTargetId = message?.flags?.[MODULE_ID]?.pointOut?.targetTokenId;
-  if (visionerTargetId) target = tokens?.get?.(visionerTargetId) || null;
+  const sightlinesTargetId = message?.flags?.[MODULE_ID]?.pointOut?.targetTokenId;
+  if (sightlinesTargetId) target = tokens?.get?.(sightlinesTargetId) || null;
   if (target) return target;
 
   const pf2eTargetId = message?.flags?.[SYSTEM_ID]?.target?.token;

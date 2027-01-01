@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,8 +31,8 @@ async function refreshFilteredOutcomes(app) {
 }
 
 export function bindSeekInlineControls(app, content) {
-  if (!content || content._sf2eVisionerSeekInlineControlsBound) return;
-  content._sf2eVisionerSeekInlineControlsBound = true;
+  if (!content || content._sf2eSightlinesSeekInlineControlsBound) return;
+  content._sf2eSightlinesSeekInlineControlsBound = true;
 
   content.addEventListener('change', async (event) => {
     const input = event.target?.closest?.('input[data-action]');

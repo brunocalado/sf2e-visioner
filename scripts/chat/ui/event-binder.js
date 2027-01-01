@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -230,10 +230,10 @@ export function bindAutomationEvents(panel, message, actionData) {
       } else if (action === 'remove-seek-template' && actionData.actionType === 'seek') {
         await removeSeekTemplate(actionData);
         try {
-          const parent = button.closest('.sf2e-visioner-automation-panel');
+          const parent = button.closest('.sf2e-sightlines-automation-panel');
           if (parent) {
             const message = game.messages.get(parent.dataset.messageId);
-            const html = parent.closest('[data-message-id]:not(.sf2e-visioner-automation-panel)');
+            const html = parent.closest('[data-message-id]:not(.sf2e-sightlines-automation-panel)');
             if (message && html) {
               parent.remove();
               await injectAutomationUI(message, html, actionData);
@@ -405,7 +405,7 @@ export function bindAutomationEvents(panel, message, actionData) {
             }
           } catch (hideValidationErr) {
             console.warn(
-              'SF2e Visioner | Hide validation failed, blocking apply:',
+              'SF2e Sightlines | Hide validation failed, blocking apply:',
               hideValidationErr,
             );
             notify.warn('Unable to validate Hide targets');

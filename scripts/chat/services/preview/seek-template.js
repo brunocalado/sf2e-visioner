@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -72,7 +72,7 @@ function buildSeekRegionData(actionData, { templateType, radiusFeet, levels }) {
     },
   };
   return {
-    name: game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.SETUP_TEMPLATE'),
+    name: game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.SETUP_TEMPLATE'),
     // Saved in the region, so it is a value and not a token
     color: game.user?.color || '#ff9800',
     shapes: [shapes[templateType] ?? shapes.circle],
@@ -325,7 +325,7 @@ export async function setupSeekTemplate(actionData, skipDialog = false) {
     }
   }
 
-  notify.info(game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.SETUP_TEMPLATE_TOOLTIP'));
+  notify.info(game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.SETUP_TEMPLATE_TOOLTIP'));
 
   await cleanupOrphanedSeekTemplates(actionData.actor?.id, game.userId);
 
@@ -465,7 +465,7 @@ export async function removeSeekTemplate(actionData) {
     } catch (_) {}
 
     const { notify } = await import('../infra/notifications.js');
-    notify.info(game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.REMOVE_TEMPLATE'));
+    notify.info(game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.REMOVE_TEMPLATE'));
 
     // Button state update is now handled in the event binder after UI re-injection
 
@@ -500,18 +500,18 @@ async function cleanupOrphanedSeekTemplates(actorId, userId) {
 export function updateSeekTemplateButton(actionData, hasTemplate) {
   try {
     const btn = document.querySelector(
-      `.sf2e-visioner-automation-panel[data-message-id="${actionData.messageId}"] button.setup-template`,
+      `.sf2e-sightlines-automation-panel[data-message-id="${actionData.messageId}"] button.setup-template`,
     );
     if (!btn) {
       console.warn('No Seek template button found for message:', actionData.messageId);
       return;
     }
-    btn.title = game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.SETUP_TEMPLATE_TOOLTIP');
+    btn.title = game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.SETUP_TEMPLATE_TOOLTIP');
 
     btn.dataset.action = hasTemplate ? 'remove-seek-template' : 'setup-seek-template';
     const label = hasTemplate
-      ? 'SF2E_VISIONER.SEEK_AUTOMATION.REMOVE_TEMPLATE'
-      : 'SF2E_VISIONER.SEEK_AUTOMATION.SETUP_TEMPLATE';
+      ? 'SF2E_SIGHTLINES.SEEK_AUTOMATION.REMOVE_TEMPLATE'
+      : 'SF2E_SIGHTLINES.SEEK_AUTOMATION.SETUP_TEMPLATE';
     btn.innerHTML = `<i class="fas fa-bullseye"></i> ${game.i18n.localize(label)}`;
   } catch (error) {
     console.error('Error updating seek template button:', error);

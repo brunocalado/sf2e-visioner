@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ export async function requestConsequencesTakeCoverExpiration(actionData) {
     );
     await requestTakeCoverExpirationForToken(attacker, 'attack');
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to request Take Cover expiration prompt:', error);
+    console.warn('SF2e Sightlines | Failed to request Take Cover expiration prompt:', error);
   }
 }
 
@@ -101,7 +101,7 @@ async function removeOverridesForConsequences(attacker, observers, avsOverrideMa
         removedPairs.push([attackerId, observerId]);
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Consequences override removal issue:', error);
+      console.warn('SF2e Sightlines | Consequences override removal issue:', error);
     }
   }
   return removedPairs;
@@ -168,7 +168,7 @@ async function createConsequencesOverrides({ changed, attacker, avsOverrideManag
         state: newVisibility,
       });
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to create AVS override for consequences:', error);
+      console.warn('SF2e Sightlines | Failed to create AVS override for consequences:', error);
     }
   }
 
@@ -184,7 +184,7 @@ async function refreshConsequencesOverrideIndicator(overrideIndicator, removedPa
       indicator.removeOverridePair?.(observerId, targetId);
     }
   } catch (error) {
-    console.warn('SF2e Visioner | Consequences: indicator refresh failed:', error);
+    console.warn('SF2e Sightlines | Consequences: indicator refresh failed:', error);
   }
 }
 
@@ -296,7 +296,7 @@ export async function revertConsequencesAvs({
       const removed = await manager.removeOverride(entry.observerId, entry.targetId);
       if (removed) actionsPerformed++;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to remove created AVS override:', error);
+      console.warn('SF2e Sightlines | Failed to remove created AVS override:', error);
     }
   }
 
@@ -322,7 +322,7 @@ export async function revertConsequencesAvs({
       });
       actionsPerformed++;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to restore AVS override:', error);
+      console.warn('SF2e Sightlines | Failed to restore AVS override:', error);
     }
   }
 

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -121,20 +121,20 @@ export function updateBulkActionButtons(rootElement, bulkActionState) {
     case 'initial':
       applyAllButton.disabled = false;
       revertAllButton.disabled = true;
-      applyAllButton.innerHTML = `<i class="fas fa-check-circle"></i> ${localize('SF2E_VISIONER.UI.APPLY_ALL_BUTTON')}`;
-      revertAllButton.innerHTML = `<i class="fas fa-undo"></i> ${localize('SF2E_VISIONER.UI.REVERT_ALL_BUTTON')}`;
+      applyAllButton.innerHTML = `<i class="fas fa-check-circle"></i> ${localize('SF2E_SIGHTLINES.UI.APPLY_ALL_BUTTON')}`;
+      revertAllButton.innerHTML = `<i class="fas fa-undo"></i> ${localize('SF2E_SIGHTLINES.UI.REVERT_ALL_BUTTON')}`;
       break;
     case 'applied':
       applyAllButton.disabled = true;
       revertAllButton.disabled = false;
-      applyAllButton.innerHTML = `<i class="fas fa-check-circle"></i> ${localize('SF2E_VISIONER.UI.APPLIED_BUTTON')}`;
-      revertAllButton.innerHTML = `<i class="fas fa-undo"></i> ${localize('SF2E_VISIONER.UI.REVERT_ALL_BUTTON')}`;
+      applyAllButton.innerHTML = `<i class="fas fa-check-circle"></i> ${localize('SF2E_SIGHTLINES.UI.APPLIED_BUTTON')}`;
+      revertAllButton.innerHTML = `<i class="fas fa-undo"></i> ${localize('SF2E_SIGHTLINES.UI.REVERT_ALL_BUTTON')}`;
       break;
     case 'reverted':
       applyAllButton.disabled = false;
       revertAllButton.disabled = true;
-      applyAllButton.innerHTML = `<i class="fas fa-check-circle"></i> ${localize('SF2E_VISIONER.UI.APPLY_ALL_BUTTON')}`;
-      revertAllButton.innerHTML = `<i class="fas fa-undo"></i> ${localize('SF2E_VISIONER.UI.REVERTED_BUTTON')}`;
+      applyAllButton.innerHTML = `<i class="fas fa-check-circle"></i> ${localize('SF2E_SIGHTLINES.UI.APPLY_ALL_BUTTON')}`;
+      revertAllButton.innerHTML = `<i class="fas fa-undo"></i> ${localize('SF2E_SIGHTLINES.UI.REVERTED_BUTTON')}`;
       break;
   }
 }

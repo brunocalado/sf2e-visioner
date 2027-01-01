@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,7 +11,7 @@ import { MODULE_ID } from '../constants.js';
 import { SenseSuppressionRegionBehavior } from './SenseSuppressionRegionBehavior.js';
 
 const VISUAL_SUPPRESSION_SENSES = new Set(['darkvision', 'greater-darkvision', 'low-light-vision']);
-const SENSE_SUPPRESSION_BEHAVIOR_TYPE = `${MODULE_ID}.Sf2eVisionerSenseSuppression`;
+const SENSE_SUPPRESSION_BEHAVIOR_TYPE = `${MODULE_ID}.Sf2eSightlinesSenseSuppression`;
 const BOOLEAN_OVERRIDE_DESCRIPTORS = new WeakMap();
 
 let refreshHooksRegistered = false;

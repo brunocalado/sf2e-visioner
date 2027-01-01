@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ import { initCoverVisualization } from './cover/CoverVisualization.js';
 import './regions/register.js';
 // Import Levels integration
 import { LevelsIntegration } from './services/LevelsIntegration.js';
-import { exposeVisionerGlobalsAsync } from './services/visioner-globals.js';
+import { exposeSightlinesGlobalsAsync } from './services/sightlines-globals.js';
 import { createPeekManager } from './services/Peek/peek-bootstrap.js';
 import { registerSocket } from './services/socket.js';
 import {
@@ -40,8 +40,8 @@ import { registerConcealingAreas } from './regions/concealing-areas.js';
 
 let initializedAutoVisibilitySystem = null;
 
-async function refreshVisionerGlobals() {
-  await exposeVisionerGlobalsAsync({
+async function refreshSightlinesGlobals() {
+  await exposeSightlinesGlobalsAsync({
     autoVisibilitySystem: initializedAutoVisibilitySystem,
     AuraVisibility,
     loadAutoVisibilitySystem: async () => {
@@ -117,27 +117,27 @@ Hooks.once('init', async () => {
 
     // Expose AVS and other services globally for rule element system
     initializedAutoVisibilitySystem = autoVisibilitySystem;
-    await refreshVisionerGlobals();
+    await refreshSightlinesGlobals();
 
     // Initialize Levels integration
     const levelsIntegration = LevelsIntegration.getInstance();
     levelsIntegration.initialize();
   } catch (error) {
-    console.error('SF2e Visioner: Initialization failed:', error.message);
-    console.error('SF2e Visioner: Full error details:', error);
-    console.error('SF2e Visioner: Stack trace:', error.stack);
+    console.error('SF2e Sightlines: Initialization failed:', error.message);
+    console.error('SF2e Sightlines: Full error details:', error);
+    console.error('SF2e Sightlines: Stack trace:', error.stack);
 
     // Try to show a user notification if possible
     if (typeof ui !== 'undefined' && ui.notifications) {
       ui.notifications.error(
-        game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.INIT_FAILED', { error: error.message }),
+        game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.INIT_FAILED', { error: error.message }),
       );
     }
   }
 });
 
 Hooks.once('canvasReady', () => {
-  refreshVisionerGlobals();
+  refreshSightlinesGlobals();
 });
 
 Hooks.once('ready', () => {
@@ -151,11 +151,11 @@ Hooks.once('ready', () => {
 // Clean up effects and start cover visualization on ready
 Hooks.once('ready', async () => {
   try {
-    refreshVisionerGlobals();
+    refreshSightlinesGlobals();
     showPerceptiveConflictBanner();
 
     if (game.user.isActiveGM && game.modules.get(UPSTREAM_MODULE_ID)?.active) {
-      ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.UPSTREAM_ACTIVE'), {
+      ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.UPSTREAM_ACTIVE'), {
         permanent: true,
       });
     }
@@ -172,7 +172,7 @@ Hooks.once('ready', async () => {
         const { cleanupOldPartyTokenStates } = await import('./services/party-token-state.js');
         await cleanupOldPartyTokenStates();
       } catch (error) {
-        console.error('SF2e Visioner: Failed to clean up cover effects:', error);
+        console.error('SF2e Sightlines: Failed to clean up cover effects:', error);
       }
     }
 
@@ -180,9 +180,9 @@ Hooks.once('ready', async () => {
     try {
       initCoverVisualization();
     } catch (error) {
-      console.error('SF2e Visioner: Failed to initialize cover visualization:', error);
+      console.error('SF2e Sightlines: Failed to initialize cover visualization:', error);
     }
   } catch (error) {
-    console.error('SF2e Visioner: Ready setup failed:', error);
+    console.error('SF2e Sightlines: Ready setup failed:', error);
   }
 });

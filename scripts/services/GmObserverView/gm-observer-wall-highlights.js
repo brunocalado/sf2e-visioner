@@ -1,12 +1,12 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3.
  */
 
-const HIGHLIGHT_NAME = 'SF2e Visioner GM Observer Wall Highlights';
+const HIGHLIGHT_NAME = 'SF2e Sightlines GM Observer Wall Highlights';
 
 let highlight = null;
 let highlightScene = null;

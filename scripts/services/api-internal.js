@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Internal helpers used by the public API (Sf2eVisionerApi)
+ * Internal helpers used by the public API (Sf2eSightlinesApi)
  */
 
 import { MODULE_ID } from '../constants.js';
@@ -25,14 +25,14 @@ export async function unsetMapsForTokens(scene, tokens) {
     if (!scene || !Array.isArray(tokens) || tokens.length === 0) return;
     const updates = tokens.map((t) => ({
       _id: t.id,
-      // Remove ALL visioner flags completely
+      // Remove ALL sightlines flags completely
       [`flags.${MODULE_ID}`]: null,
     }));
     
     
     const result = await scene.updateEmbeddedDocuments('Token', updates, { diff: false });
   } catch (error) {
-    console.error('SF2e Visioner | Error in unsetMapsForTokens:', error);
+    console.error('SF2e Sightlines | Error in unsetMapsForTokens:', error);
   }
 }
 

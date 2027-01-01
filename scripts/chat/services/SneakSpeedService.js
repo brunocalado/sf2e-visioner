@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -78,7 +78,7 @@ export class SneakSpeedService {
       const actor = SneakSpeedService.resolveActor(tokenOrActor);
       if (!actor) {
         console.warn(
-          'SF2e Visioner | applySneakWalkSpeed: Could not resolve actor from',
+          'SF2e Sightlines | applySneakWalkSpeed: Could not resolve actor from',
           tokenOrActor,
         );
         return;
@@ -99,8 +99,8 @@ export class SneakSpeedService {
         };
       }
     } catch (e) {
-      console.error('SF2e Visioner | applySneakWalkSpeed failed:', e);
-      console.error('SF2e Visioner | Stack trace:', e.stack);
+      console.error('SF2e Sightlines | applySneakWalkSpeed failed:', e);
+      console.error('SF2e Sightlines | Stack trace:', e.stack);
     }
   }
 
@@ -119,7 +119,7 @@ export class SneakSpeedService {
     const actor = SneakSpeedService.resolveActor(tokenOrActor);
     if (!actor) {
       console.warn(
-        'SF2e Visioner | applySneakStartEffect: Could not resolve actor from',
+        'SF2e Sightlines | applySneakStartEffect: Could not resolve actor from',
         tokenOrActor,
       );
       return;
@@ -192,10 +192,10 @@ export class SneakSpeedService {
           }
         }
       } catch (effectErr) {
-        console.error('SF2e Visioner | Could not create Sneak effect (continuing):', effectErr);
+        console.error('SF2e Sightlines | Could not create Sneak effect (continuing):', effectErr);
       }
     } catch (error) {
-      console.error('SF2e Visioner | Failed to apply sneak walk speed:', error);
+      console.error('SF2e Sightlines | Failed to apply sneak walk speed:', error);
     } finally {
       // Always clean up the mutex
       _activeEffectCreation.delete(actor.id);
@@ -246,7 +246,7 @@ export class SneakSpeedService {
           }
         }
       } catch (e) {
-        console.error('SF2e Visioner | Failed removing sneak speed effect (continuing):', e);
+        console.error('SF2e Sightlines | Failed removing sneak speed effect (continuing):', e);
       }
       // Clear legacy original speed flag if present (backward compatibility)
       const original = actorToUse.getFlag?.(MODULE_ID, ORIGINAL_SPEED_FLAG);
@@ -254,7 +254,7 @@ export class SneakSpeedService {
         await actorToUse.unsetFlag(MODULE_ID, ORIGINAL_SPEED_FLAG);
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to restore sneak walk speed:', error);
+      console.warn('SF2e Sightlines | Failed to restore sneak walk speed:', error);
     }
   }
 

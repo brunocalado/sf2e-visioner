@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -61,9 +61,9 @@ export async function discoverConsequencesSubjects(actionData) {
       }
     });
 
-  if (actionData) actionData._visionerConsequencesVisibility = visibilityBySubjectId;
+  if (actionData) actionData._sightlinesConsequencesVisibility = visibilityBySubjectId;
   if (potential.length === 0) {
-    notify.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.NO_VALID_CONSEQUENCES'));
+    notify.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.NO_VALID_CONSEQUENCES'));
   }
 
   return potential;
@@ -71,7 +71,7 @@ export async function discoverConsequencesSubjects(actionData) {
 
 export async function buildConsequencesOutcome(actionData, subject) {
   const subjectId = subject?.document?.id || subject?.id;
-  let currentVisibility = actionData?._visionerConsequencesVisibility?.get?.(subjectId);
+  let currentVisibility = actionData?._sightlinesConsequencesVisibility?.get?.(subjectId);
   if (!currentVisibility) {
     const { getVisibilityBetween } = await import('../../../../utils.js');
     currentVisibility = getVisibilityBetween(subject, actionData.actor);

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,9 +17,9 @@ function attackPanelText() {
 
 function stealthBreakPanelText() {
   return {
-    label: game.i18n.localize('SF2E_VISIONER.UI.STEALTH_BREAK_OPEN'),
-    tooltip: game.i18n.localize('SF2E_VISIONER.UI.STEALTH_BREAK_TOOLTIP'),
-    title: game.i18n.localize('SF2E_VISIONER.UI.STEALTH_BREAK_TITLE'),
+    label: game.i18n.localize('SF2E_SIGHTLINES.UI.STEALTH_BREAK_OPEN'),
+    tooltip: game.i18n.localize('SF2E_SIGHTLINES.UI.STEALTH_BREAK_TOOLTIP'),
+    title: game.i18n.localize('SF2E_SIGHTLINES.UI.STEALTH_BREAK_TITLE'),
     icon: 'fas fa-eye',
   };
 }
@@ -29,22 +29,22 @@ export function buildConsequencesPanel(actionData) {
     ? stealthBreakPanelText()
     : attackPanelText();
   const actionName = 'open-consequences-results';
-  const buttonClass = 'visioner-btn-consequences';
+  const buttonClass = 'sightlines-btn-consequences';
   const panelClass = 'consequences-panel';
 
   let actionButtonsHtml = '';
   if (game.user.isGM) {
     actionButtonsHtml = `
       <button type="button"
-              class="visioner-btn ${buttonClass}"
+              class="sightlines-btn ${buttonClass}"
               data-action="${actionName}"
               data-tooltip="${tooltip}">
         <i class="${icon}"></i> ${label}
       </button>
       <button type="button"
-              class="visioner-btn ${buttonClass} apply-now"
+              class="sightlines-btn ${buttonClass} apply-now"
               data-action="apply-now-consequences"
-              data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.APPLY_WITHOUT_DIALOG')}">
+              data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_WITHOUT_DIALOG')}">
         <i class="fas fa-check-double"></i> Apply Changes
       </button>`;
   }

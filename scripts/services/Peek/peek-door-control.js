@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,13 +40,13 @@ export async function handleDoorRightDown(manager, control) {
   const wallDoc = control?.wall?.document;
   if (!wallDoc) return false;
   if (!isDoorPeekAllowed(wallDoc)) {
-    globalThis.ui?.notifications?.warn?.(game.i18n.localize('SF2E_VISIONER.PEEK.NOT_ALLOWED'));
+    globalThis.ui?.notifications?.warn?.(game.i18n.localize('SF2E_SIGHTLINES.PEEK.NOT_ALLOWED'));
     return false;
   }
   const gridSize = canvas?.grid?.size ?? 100;
   const maxDistance = gridSize * 1.5;
   if (!isWithinDoorPeekRange(token.center, { c: wallDoc.c }, maxDistance)) {
-    globalThis.ui?.notifications?.warn?.(game.i18n.localize('SF2E_VISIONER.PEEK.TOO_FAR'));
+    globalThis.ui?.notifications?.warn?.(game.i18n.localize('SF2E_SIGHTLINES.PEEK.TOO_FAR'));
     return false;
   }
   await manager.tryStartDoorPeek(token, wallDoc, canvas?.mousePosition);

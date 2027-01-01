@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,7 +37,7 @@ async function clearDefaultAvsCaches() {
   );
 }
 
-async function clearDefaultVisionerVisibility() {
+async function clearDefaultSightlinesVisibility() {
   const [soundwaves, visualEffects, perceptionRefresh] = await Promise.all([
     import('./during-move-soundwave.js'),
     import('./visual-effects.js'),
@@ -46,7 +46,7 @@ async function clearDefaultVisionerVisibility() {
   const tokens = globalThis.canvas?.tokens?.placeables ?? [];
 
   soundwaves.clearDuringMoveSoundwaveState?.();
-  visualEffects.clearVisionerTokenVisibilityEffects?.(tokens, { forceTokenVisible: false });
+  visualEffects.clearSightlinesTokenVisibilityEffects?.(tokens, { forceTokenVisible: false });
   for (const token of tokens) {
     token?.renderFlags?.set?.({
       refreshState: true,
@@ -108,7 +108,7 @@ export async function handleSceneDisableAvsRefresh(
     getCurrentSceneId = getDefaultCurrentSceneId,
     loadAutoVisibility = loadDefaultAutoVisibility,
     clearCaches = clearDefaultAvsCaches,
-    clearVisibility = clearDefaultVisionerVisibility,
+    clearVisibility = clearDefaultSightlinesVisibility,
     warn = console.warn,
   } = {},
 ) {
@@ -130,7 +130,7 @@ export async function handleSceneDisableAvsRefresh(
     await autoVisibility?.recalculateAll?.(true);
     return { refreshed: true };
   } catch (error) {
-    warn('SF2e Visioner | Failed to handle scene visibility config update:', error);
+    warn('SF2e Sightlines | Failed to handle scene visibility config update:', error);
     return { refreshed: false, reason: 'error' };
   }
 }

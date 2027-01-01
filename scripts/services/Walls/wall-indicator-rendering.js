@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -186,7 +186,7 @@ function attachWallIndicatorAnimation({
 
       indicator._pvAnimationFrameId = scheduleFrame(animate, true) || null;
     } catch (error) {
-      console.error(`[SF2e Visioner] Animation error:`, error);
+      console.error(`[SF2e Sightlines] Animation error:`, error);
     }
   };
 

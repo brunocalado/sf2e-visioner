@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ const SETTINGS_GROUPS = {
       keys: [
         'useHudButton',
         'searchHudButton',
-        'showVisionerSceneTools',
+        'showSightlinesSceneTools',
         'showQuickEditTool',
         'hideHiddenTokenHealthEstimates',
         'hiddenWallIndicatorWidth',
@@ -35,7 +35,7 @@ const SETTINGS_GROUPS = {
       ],
     },
     {
-      title: 'Visioner Dialogs Settings',
+      title: 'Sightlines Dialogs Settings',
       keys: [
         'integrateRollOutcome',
         'defaultEncounterFilter',
@@ -158,7 +158,7 @@ function isGroupedKey(key) {
   return allGroupedKeys().includes(key);
 }
 
-let currentVisionerSettingsApp = null;
+let currentSightlinesSettingsApp = null;
 
 export function settingInputPresentation(config = {}) {
   let inputType = 'text';
@@ -174,12 +174,12 @@ export function settingInputPresentation(config = {}) {
   };
 }
 
-class VisionerSettingsForm extends foundry.applications.api.ApplicationV2 {
+class SightlinesSettingsForm extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = {
-    id: 'sf2e-visioner-settings',
+    id: 'sf2e-sightlines-settings',
     tag: 'div',
     window: {
-      title: 'SF2e Visioner Settings',
+      title: 'SF2e Sightlines Settings',
       icon: 'fas fa-sliders-h',
       resizable: true,
     },
@@ -191,11 +191,11 @@ class VisionerSettingsForm extends foundry.applications.api.ApplicationV2 {
       'themed',
       'theme-dark',
       'pv-dialog',
-      'sf2e-visioner-settings-window',
+      'sf2e-sightlines-settings-window',
     ],
     actions: {
-      submit: VisionerSettingsForm._onSubmit,
-      switchGroup: VisionerSettingsForm._onSwitchGroup,
+      submit: SightlinesSettingsForm._onSubmit,
+      switchGroup: SightlinesSettingsForm._onSwitchGroup,
     },
   };
 
@@ -203,7 +203,7 @@ class VisionerSettingsForm extends foundry.applications.api.ApplicationV2 {
     loadDialogCSS();
     loadSharedUICSS();
     super(options);
-    currentVisionerSettingsApp = this;
+    currentSightlinesSettingsApp = this;
     // Track unsaved edits across tab switches so the Save button applies all changes
     this._pendingChanges = {};
     // Default to the first defined group
@@ -380,7 +380,7 @@ class VisionerSettingsForm extends foundry.applications.api.ApplicationV2 {
       tabs.forEach((btn) => {
         btn.addEventListener('click', () => {
           try {
-            VisionerSettingsForm._onSwitchGroup(null, btn);
+            SightlinesSettingsForm._onSwitchGroup(null, btn);
           } catch { }
         });
       });
@@ -502,9 +502,9 @@ class VisionerSettingsForm extends foundry.applications.api.ApplicationV2 {
   static async _onSubmit(event, _button) {
     event;
     _button; // mark as used to satisfy linter
-    const app = currentVisionerSettingsApp || this;
+    const app = currentSightlinesSettingsApp || this;
     try {
-      const formEl = app.element.querySelector('form.sf2e-visioner-settings');
+      const formEl = app.element.querySelector('form.sf2e-sightlines-settings');
       if (!formEl) return app.close();
       // Capture any unsaved edits from the currently visible group before reading form data
       try {
@@ -551,7 +551,7 @@ class VisionerSettingsForm extends foundry.applications.api.ApplicationV2 {
     try {
       const key = button?.dataset?.key;
       if (!key) return;
-      const app = currentVisionerSettingsApp;
+      const app = currentSightlinesSettingsApp;
       if (!app) return;
       // Preserve edits from the current group before switching
       try {
@@ -564,9 +564,9 @@ class VisionerSettingsForm extends foundry.applications.api.ApplicationV2 {
 }
 
 // Instance helpers
-VisionerSettingsForm.prototype._capturePendingChanges = function _capturePendingChanges() {
+SightlinesSettingsForm.prototype._capturePendingChanges = function _capturePendingChanges() {
   try {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-settings');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-settings');
     if (!form) return;
     const inputs = form.querySelectorAll('[name^="settings."]');
     inputs.forEach((el) => {
@@ -696,8 +696,8 @@ export function registerSettings() {
               initializeHoverTooltips();
           } catch { }
         };
-      } else if (key === 'showVisionerSceneTools') {
-        // Rebuild scene controls to add/remove Visioner tools immediately
+      } else if (key === 'showSightlinesSceneTools') {
+        // Rebuild scene controls to add/remove Sightlines tools immediately
         settingConfig.onChange = () => {
           try {
             ui.controls.render();
@@ -731,15 +731,15 @@ export function registerSettings() {
           };
           const preset = presets[value] ?? presets.medium;
           document.documentElement.style.setProperty(
-            '--sf2e-visioner-tooltip-font-size',
+            '--sf2e-sightlines-tooltip-font-size',
             `${preset.font}px`,
           );
           document.documentElement.style.setProperty(
-            '--sf2e-visioner-tooltip-icon-size',
+            '--sf2e-sightlines-tooltip-icon-size',
             `${preset.icon}px`,
           );
           document.documentElement.style.setProperty(
-            '--sf2e-visioner-tooltip-badge-border',
+            '--sf2e-sightlines-tooltip-badge-border',
             `${preset.border}px`,
           );
         };
@@ -779,7 +779,7 @@ export function registerSettings() {
               autoVisibilitySystem.disable();
             }
           } catch (error) {
-            console.error('SF2e Visioner: Error toggling auto-visibility system:', error);
+            console.error('SF2e Sightlines: Error toggling auto-visibility system:', error);
           }
         };
       } else if (key === 'enableAllTokensVision') {
@@ -788,7 +788,7 @@ export function registerSettings() {
             const { applyEnableAllTokensVisionSetting } = await import('./hooks/lifecycle.js');
             await applyEnableAllTokensVisionSetting(!!value);
           } catch (error) {
-            console.warn('SF2e Visioner: Failed to apply Vision for NPCs setting:', error);
+            console.warn('SF2e Sightlines: Failed to apply Vision for NPCs setting:', error);
           }
         };
       } else if (key === 'dimLightingThreshold' || key === 'avsOnlyInCombat') {
@@ -801,7 +801,7 @@ export function registerSettings() {
             }
           } catch (error) {
             console.warn(
-              `SF2e Visioner: Failed to recalculate AVS after ${key} changed:`,
+              `SF2e Sightlines: Failed to recalculate AVS after ${key} changed:`,
               error,
             );
           }
@@ -814,7 +814,7 @@ export function registerSettings() {
             await updateWallVisuals();
           } catch (error) {
             console.warn(
-              'SF2e Visioner: Failed to update wall visuals on indicator width change:',
+              'SF2e Sightlines: Failed to update wall visuals on indicator width change:',
               error,
             );
           }
@@ -837,11 +837,11 @@ export function registerSettings() {
     // Register a single grouped settings menu entry
     try {
       game.settings.registerMenu(MODULE_ID, 'groupedSettings', {
-        name: 'SF2e Visioner Settings',
+        name: 'SF2e Sightlines Settings',
         label: 'Open',
         hint: 'Grouped settings by category',
         icon: 'fas fa-sliders-h',
-        type: VisionerSettingsForm,
+        type: SightlinesSettingsForm,
         restricted: true,
       });
     } catch { }
@@ -871,8 +871,8 @@ export function registerKeybindings() {
       case 'openQuickPanel':
         keybindingConfig.onDown = async () => {
           try {
-            const { VisionerQuickPanel } = await import('./managers/QuickPanel.js');
-            const existing = VisionerQuickPanel.current;
+            const { SightlinesQuickPanel } = await import('./managers/QuickPanel.js');
+            const existing = SightlinesQuickPanel.current;
             // Toggle: if open, close it
             if (existing) {
               try {
@@ -882,11 +882,11 @@ export function registerKeybindings() {
             }
 
             // If minimized floater exists, restore at its position
-            const floater = document.getElementById('sf2e-visioner-floating-qp');
+            const floater = document.getElementById('sf2e-sightlines-floating-qp');
             if (floater) {
               const left = parseInt(floater.style.left || '0', 10) || 120;
               const top = parseInt(floater.style.top || '0', 10) || 120;
-              const qp = new VisionerQuickPanel();
+              const qp = new SightlinesQuickPanel();
               qp.position = { ...(qp.position || {}), left, top };
               qp.render(true);
               try {
@@ -896,7 +896,7 @@ export function registerKeybindings() {
             }
 
             // Otherwise open a new one
-            const qp = new VisionerQuickPanel();
+            const qp = new SightlinesQuickPanel();
             qp.render(true);
           } catch { }
         };
@@ -973,31 +973,31 @@ export function registerKeybindings() {
         break;
       case 'openWallManager':
         keybindingConfig.onDown = async () => {
-          const { VisionerWallManager } = await import('./managers/wall-manager/WallManager.js');
+          const { SightlinesWallManager } = await import('./managers/wall-manager/WallManager.js');
           // If already open, bring to front; else open new
           const existing = foundry.applications.instances.get(
-            VisionerWallManager.DEFAULT_OPTIONS.id,
+            SightlinesWallManager.DEFAULT_OPTIONS.id,
           );
           if (existing) {
             existing.bringToFront();
           } else {
-            const wm = new VisionerWallManager();
+            const wm = new SightlinesWallManager();
             wm.render(true);
           }
         };
         break;
       case 'openHazardLootManager':
         keybindingConfig.onDown = async () => {
-          const { VisionerHazardLootManager } = await import(
+          const { SightlinesHazardLootManager } = await import(
             './managers/hazard-loot-manager/HazardLootManager.js'
           );
           const existing = foundry.applications.instances.get(
-            VisionerHazardLootManager.DEFAULT_OPTIONS.id,
+            SightlinesHazardLootManager.DEFAULT_OPTIONS.id,
           );
           if (existing) {
             existing.bringToFront();
           } else {
-            new VisionerHazardLootManager().render(true);
+            new SightlinesHazardLootManager().render(true);
           }
         };
         break;

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -109,7 +109,7 @@ function getPendingMovementTrackingReason(tokenDoc, controlledTokens, options = 
 }
 
 function syncActivePendingMovementGlobalFlag() {
-  globalThis.__sf2eVisionerHasActivePendingTokenMovement = pendingTokenMovementPositions.size > 0;
+  globalThis.__sf2eSightlinesHasActivePendingTokenMovement = pendingTokenMovementPositions.size > 0;
 }
 
 function cleanupExpiredPendingMovements(now = Date.now()) {

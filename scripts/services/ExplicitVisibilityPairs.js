@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,8 +12,8 @@ const FALLBACK_SCENE_ID = 'scene';
 
 function getState() {
   if (!globalThis.game) globalThis.game = {};
-  if (!globalThis.game.sf2eVisioner) globalThis.game.sf2eVisioner = {};
-  return globalThis.game.sf2eVisioner;
+  if (!globalThis.game.sf2eSightlines) globalThis.game.sf2eSightlines = {};
+  return globalThis.game.sf2eSightlines;
 }
 
 function getSceneId() {

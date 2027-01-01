@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -59,21 +59,21 @@ export function hasStealthPrerequisiteBypass(tokenOrActor, action, distance = nu
 }
 
 function getEffectSlug(itemSlug) {
-  return `effect-visioner-${itemSlug}`;
+  return `effect-sightlines-${itemSlug}`;
 }
 
 function getDescription({ minDistance }) {
   return minDistance
-    ? game.i18n.format('SF2E_VISIONER.STEALTH_PREREQ_ITEMS.DESCRIPTION_DISTANCE', {
+    ? game.i18n.format('SF2E_SIGHTLINES.STEALTH_PREREQ_ITEMS.DESCRIPTION_DISTANCE', {
         distance: minDistance,
       })
-    : game.i18n.localize('SF2E_VISIONER.STEALTH_PREREQ_ITEMS.DESCRIPTION');
+    : game.i18n.localize('SF2E_SIGHTLINES.STEALTH_PREREQ_ITEMS.DESCRIPTION');
 }
 
 export function buildStealthBypassEffectData(config, item) {
   const { actions, minDistance = 0, duration } = config;
   return {
-    name: game.i18n.format('SF2E_VISIONER.STEALTH_PREREQ_ITEMS.EFFECT_NAME', {
+    name: game.i18n.format('SF2E_SIGHTLINES.STEALTH_PREREQ_ITEMS.EFFECT_NAME', {
       item: item?.name ?? config.slug,
     }),
     type: 'effect',

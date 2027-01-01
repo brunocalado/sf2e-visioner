@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Simple toggleable logger for SF2e Visioner
+ * Simple toggleable logger for SF2e Sightlines
  * Gated by either settings: autoVisibilityDebugMode or debug
  */
 
@@ -63,7 +63,7 @@ function fmtScope(scope) {
 
 function baseLog(level, scope, args) {
   if (!isEnabled(scope)) return;
-  const prefix = `SF2e Visioner ${fmtScope(scope)}`;
+  const prefix = `SF2e Sightlines ${fmtScope(scope)}`;
   const stamp = nowTs();
   // Support lazy evaluation to avoid heavy payload creation when not needed.
   // Evaluate each function independently so one bad diagnostic cannot dump
@@ -91,11 +91,11 @@ export function getLogger(scope = '') {
     error: (...args) => baseLog('error', scope, args),
     group: (label) => {
       if (!isEnabled(scope)) return;
-      console.group(`SF2e Visioner ${fmtScope(scope)} ${nowTs()}: ${label}`);
+      console.group(`SF2e Sightlines ${fmtScope(scope)} ${nowTs()}: ${label}`);
     },
     groupCollapsed: (label) => {
       if (!isEnabled(scope)) return;
-      console.groupCollapsed(`SF2e Visioner ${fmtScope(scope)} ${nowTs()}: ${label}`);
+      console.groupCollapsed(`SF2e Sightlines ${fmtScope(scope)} ${nowTs()}: ${label}`);
     },
     groupEnd: () => {
       if (!isEnabled(scope)) return;
@@ -103,11 +103,11 @@ export function getLogger(scope = '') {
     },
     time: (label) => {
       if (!isEnabled(scope)) return;
-      console.time(`SF2e Visioner ${fmtScope(scope)} ${label}`);
+      console.time(`SF2e Sightlines ${fmtScope(scope)} ${label}`);
     },
     timeEnd: (label) => {
       if (!isEnabled(scope)) return;
-      console.timeEnd(`SF2e Visioner ${fmtScope(scope)} ${label}`);
+      console.timeEnd(`SF2e Sightlines ${fmtScope(scope)} ${label}`);
     },
   };
 }

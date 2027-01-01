@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,15 +7,15 @@
  */
 
 /*
- * Reduced motion inside Visioner's own surfaces. The !important reaches every transition and
+ * Reduced motion inside Sightlines' own surfaces. The !important reaches every transition and
  * animation, inline ones included.
  */
 
-.sf2e-visioner {
+.sf2e-sightlines {
   @media (prefers-reduced-motion: reduce) {
     * {
       transition: none !important;
       animation: none !important;
     }
   }
-} /* End .sf2e-visioner scope */
+} /* End .sf2e-sightlines scope */

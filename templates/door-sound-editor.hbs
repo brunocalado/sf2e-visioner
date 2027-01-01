@@ -19,7 +19,7 @@
   <main class="pv-sound-editor-body">
     <div class="pv-sound-section-heading"><h3 class="sf-label"><i class="fas fa-arrow-right" inert></i> Opening <span class="pv-sound-span">0 → 90°</span></h3><button type="button" class="sf-btn is-small" data-action="addOpening"><i class="fas fa-plus" inert></i> Range</button></div>
     <div class="pv-sound-clip-list">
-    {{#each opening}}{{> "modules/sf2e-visioner/templates/door-sound-range.hbs" direction="opening" index=@index}}{{/each}}
+    {{#each opening}}{{> "modules/sf2e-sightlines/templates/door-sound-range.hbs" direction="opening" index=@index}}{{/each}}
     </div>
     <div class="pv-sound-toggle">
       <label class="sf-check-row"><input type="checkbox" class="sf-check" name="separateClosing" {{checked separateClosing}}> <span>Separate closing audio</span></label>
@@ -28,7 +28,7 @@
     <section data-closing>
       <div class="pv-sound-section-heading"><h3 class="sf-label"><i class="fas fa-arrow-left" inert></i> Closing <span class="pv-sound-span">90 → 0°</span></h3><button type="button" class="sf-btn is-small" data-action="addClosing"><i class="fas fa-plus" inert></i> Range</button></div>
       <div class="pv-sound-clip-list">
-      {{#each closing}}{{> "modules/sf2e-visioner/templates/door-sound-range.hbs" direction="closing" index=@index}}{{/each}}
+      {{#each closing}}{{> "modules/sf2e-sightlines/templates/door-sound-range.hbs" direction="closing" index=@index}}{{/each}}
       </div>
     </section>
     <div class="sf-callout"><i class="fa-solid fa-circle-info" inert></i><span>Gaps stay silent. Loops sustain while scrolling; stopping fades out. Enable Slow Door Sounds on this door for live playback.</span></div>

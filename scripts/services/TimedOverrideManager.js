@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -99,7 +99,7 @@ export class TimedOverrideManager {
       }
       await token.document.update(changes);
     } catch (e) {
-      console.warn('SF2e Visioner | Error shifting realtime timers:', e);
+      console.warn('SF2e Sightlines | Error shifting realtime timers:', e);
     }
   }
 
@@ -119,13 +119,13 @@ export class TimedOverrideManager {
 
   static async createTimedOverride(observer, target, state, timerConfig, options = {}) {
     if (!observer?.document?.id || !target?.document?.id) {
-      console.warn('SF2e Visioner | Invalid observer or target for timed override');
+      console.warn('SF2e Sightlines | Invalid observer or target for timed override');
       return false;
     }
 
     const timedOverride = this._buildTimedOverrideData(timerConfig);
     if (!timedOverride) {
-      console.warn('SF2e Visioner | Invalid timer configuration');
+      console.warn('SF2e Sightlines | Invalid timer configuration');
       return false;
     }
 
@@ -150,7 +150,7 @@ export class TimedOverrideManager {
 
       return true;
     } catch (error) {
-      console.error('SF2e Visioner | Error creating timed override:', error);
+      console.error('SF2e Sightlines | Error creating timed override:', error);
       return false;
     }
   }
@@ -254,7 +254,7 @@ export class TimedOverrideManager {
           }
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Error processing round expiration for token:', error);
+        console.warn('SF2e Sightlines | Error processing round expiration for token:', error);
       }
     }
 
@@ -287,7 +287,7 @@ export class TimedOverrideManager {
       };
       await token.document.setFlag(MODULE_ID, flagKey.replace(`${MODULE_ID}.`, ''), updatedData);
     } catch (error) {
-      console.warn('SF2e Visioner | Error updating rounds remaining:', error);
+      console.warn('SF2e Sightlines | Error updating rounds remaining:', error);
     }
   }
 
@@ -319,7 +319,7 @@ export class TimedOverrideManager {
           });
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Error checking realtime expiration for token:', error);
+        console.warn('SF2e Sightlines | Error checking realtime expiration for token:', error);
       }
     }
 
@@ -354,7 +354,7 @@ export class TimedOverrideManager {
           await setVisibilityMap(observerToken, currentMap);
         } catch (e) {
           console.error(
-            'SF2e Visioner | TimedOverrideManager: error removing from visibility map',
+            'SF2e Sightlines | TimedOverrideManager: error removing from visibility map',
             e,
           );
         }
@@ -364,7 +364,7 @@ export class TimedOverrideManager {
           await cleanupEphemeralEffectsForTarget(observerToken, targetToken);
         } catch (e) {
           console.error(
-            'SF2e Visioner | TimedOverrideManager: error cleaning up ephemeral effects',
+            'SF2e Sightlines | TimedOverrideManager: error cleaning up ephemeral effects',
             e,
           );
         }
@@ -382,12 +382,12 @@ export class TimedOverrideManager {
 
       const targetName = expired.token?.name || 'Unknown';
       ui.notifications?.info(
-        game.i18n.format('SF2E_VISIONER.TIMED_OVERRIDE.TIMER_EXPIRED_NOTIFICATION', {
+        game.i18n.format('SF2E_SIGHTLINES.TIMED_OVERRIDE.TIMER_EXPIRED_NOTIFICATION', {
           target: targetName,
         }),
       );
     } catch (error) {
-      console.error('SF2e Visioner | Error expiring timed override:', error);
+      console.error('SF2e Sightlines | Error expiring timed override:', error);
     }
   }
 
@@ -418,7 +418,7 @@ export class TimedOverrideManager {
           });
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Error checking combat end for token:', error);
+        console.warn('SF2e Sightlines | Error checking combat end for token:', error);
       }
     }
 
@@ -431,7 +431,7 @@ export class TimedOverrideManager {
         const cleanKey = override.flagKey.replace(`${MODULE_ID}.`, '');
         await override.token.document.setFlag(MODULE_ID, cleanKey, updatedData);
       } catch (error) {
-        console.warn('SF2e Visioner | Error converting round-based override to permanent:', error);
+        console.warn('SF2e Sightlines | Error converting round-based override to permanent:', error);
       }
     }
   }
@@ -472,10 +472,10 @@ export class TimedOverrideManager {
         await updateTokenVisuals();
       } catch { }
 
-      ui.notifications?.info(game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.TIMER_CANCELLED'));
+      ui.notifications?.info(game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.TIMER_CANCELLED'));
       return true;
     } catch (error) {
-      console.error('SF2e Visioner | Error cancelling timer:', error);
+      console.error('SF2e Sightlines | Error cancelling timer:', error);
       return false;
     }
   }
@@ -509,7 +509,7 @@ export class TimedOverrideManager {
           });
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Error getting timers for token:', error);
+        console.warn('SF2e Sightlines | Error getting timers for token:', error);
       }
     }
 
@@ -548,7 +548,7 @@ export class TimedOverrideManager {
 
     switch (timedOverride.type) {
       case TIMED_OVERRIDE_TYPES.ROUNDS:
-        return game.i18n.format('SF2E_VISIONER.TIMED_OVERRIDE.ROUNDS_REMAINING', {
+        return game.i18n.format('SF2E_SIGHTLINES.TIMED_OVERRIDE.ROUNDS_REMAINING', {
           count: timedOverride.roundsRemaining || 0,
         });
 
@@ -559,7 +559,7 @@ export class TimedOverrideManager {
         const minutes = Math.floor(remaining / 60000);
         const seconds = Math.floor((remaining % 60000) / 1000);
         const timeStr = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
-        return game.i18n.format('SF2E_VISIONER.TIMED_OVERRIDE.TIME_REMAINING', {
+        return game.i18n.format('SF2E_SIGHTLINES.TIMED_OVERRIDE.TIME_REMAINING', {
           time: timeStr,
         });
       }

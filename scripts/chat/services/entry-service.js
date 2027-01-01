@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,18 +11,18 @@ import { extractActionData } from './action-extractor.js';
 import { processedMessages } from './data/message-cache.js';
 
 export function hasInjectedAutomationPanel(html) {
-  return !!html?.querySelector('.sf2e-visioner-automation-panel');
+  return !!html?.querySelector('.sf2e-sightlines-automation-panel');
 }
 
 export function shouldSkipProcessedMessageRender(message, html) {
   if (!message?.id || !processedMessages.has(message.id)) return false;
 
-  const visionerFlags = message.flags?.[MODULE_ID] || {};
+  const sightlinesFlags = message.flags?.[MODULE_ID] || {};
   const currentUserId = game.user?.id || game.userId;
   const authorId = message.author?.id || message.user;
   const shouldReprocessForPendingFlag =
-    (visionerFlags.seekTemplate && (game.user?.isGM || authorId === currentUserId)) ||
-    (visionerFlags.pointOut && game.user?.isGM);
+    (sightlinesFlags.seekTemplate && (game.user?.isGM || authorId === currentUserId)) ||
+    (sightlinesFlags.pointOut && game.user?.isGM);
 
   if (shouldReprocessForPendingFlag || !hasInjectedAutomationPanel(html)) {
     processedMessages.delete(message.id);
@@ -80,7 +80,7 @@ export async function handleRenderChatMessage(message, html) {
               },
             );
           } catch (err) {
-            console.warn('[SF2e Visioner] Point Out: Failed to show warning dialog:', err);
+            console.warn('[SF2e Sightlines] Point Out: Failed to show warning dialog:', err);
             // Fallback notification if dialog fails
             try {
               import('./infra/notifications.js').then(({ notify }) =>
@@ -97,7 +97,7 @@ export async function handleRenderChatMessage(message, html) {
       }
     } catch (e) {
       try {
-        console.warn('[SF2e Visioner] Failed to auto-forward Point Out to GM:', e);
+        console.warn('[SF2e Sightlines] Failed to auto-forward Point Out to GM:', e);
   } catch {}
     }
     processedMessages.add(message.id);
@@ -179,11 +179,11 @@ export async function handleRenderChatMessage(message, html) {
             } catch {}
           }
         } catch (e) {
-          console.warn('[SF2e Visioner] Failed to set up GM Point Out flags:', e);
+          console.warn('[SF2e Sightlines] Failed to set up GM Point Out flags:', e);
         }
       }
     } catch (e) {
-      console.warn('[SF2e Visioner] Failed to process GM Point Out:', e);
+      console.warn('[SF2e Sightlines] Failed to process GM Point Out:', e);
     }
     // Don't return here - let normal UI injection proceed to show buttons
   }
@@ -229,7 +229,7 @@ export async function handleRenderChatMessage(message, html) {
                 },
               );
             } catch (err) {
-              console.warn('[SF2e Visioner] GM: Failed to show Point Out warning dialog:', err);
+              console.warn('[SF2e Sightlines] GM: Failed to show Point Out warning dialog:', err);
               try {
                 import('../services/infra/notifications.js').then(({ notify }) =>
                   notify?.warn?.('Player used Point Out without selecting a target.'),
@@ -240,7 +240,7 @@ export async function handleRenderChatMessage(message, html) {
         }, 1000); // Wait 1 second for socket processing
       }
     } catch (e) {
-      console.warn('[SF2e Visioner] Failed to process GM Point Out warning:', e);
+      console.warn('[SF2e Sightlines] Failed to process GM Point Out warning:', e);
     }
   }
 
@@ -305,7 +305,7 @@ export async function handleRenderChatMessage(message, html) {
               rules: [],
               level: { value: 0 },
               traits: { rarity: 'common', value: [] },
-              // Mark as visioner generated
+              // Mark as sightlines generated
               source: { value: MODULE_ID },
             },
             flags: { core: { sourceId: null }, [MODULE_ID]: { waitingSneak: true } },
@@ -313,7 +313,7 @@ export async function handleRenderChatMessage(message, html) {
           try {
             await actor.createEmbeddedDocuments('Item', [effectData]);
           } catch (e) {
-            console.warn('SF2e Visioner | Failed to create waiting-for-sneak-start effect:', e);
+            console.warn('SF2e Sightlines | Failed to create waiting-for-sneak-start effect:', e);
           }
           // Set token flag to make detection reliable across clients
           try {
@@ -321,7 +321,7 @@ export async function handleRenderChatMessage(message, html) {
               await actorToken.document.setFlag(MODULE_ID, 'waitingSneak', true);
             }
           } catch (e) {
-            console.warn('SF2e Visioner | Failed to set waitingSneak flag on token:', e);
+            console.warn('SF2e Sightlines | Failed to set waitingSneak flag on token:', e);
           }
           // Lock token movement client-side immediately (visual cue). Persistence is enforced by preUpdateToken hook.
           try {
@@ -347,7 +347,7 @@ export async function handleRenderChatMessage(message, html) {
     }
   } catch (e) {
     if (e !== 'skip-waiting-effect') {
-      console.warn('SF2e Visioner | Error handling waiting-for-sneak-start effect:', e);
+      console.warn('SF2e Sightlines | Error handling waiting-for-sneak-start effect:', e);
     }
   }
 
@@ -364,7 +364,7 @@ export async function handleRenderChatMessage(message, html) {
         processedMessages.delete(message.id);
   } catch {}
     } else {
-      // Check if Visioner UI still exists in the DOM - if not, we need to re-inject it
+      // Check if Sightlines UI still exists in the DOM - if not, we need to re-inject it
       // This handles cases where message updates remove our injected panels
       if (hasInjectedAutomationPanel(html)) {
         return; // UI still exists, no need to re-inject

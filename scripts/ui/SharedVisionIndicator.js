@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -85,7 +85,7 @@ class SharedVisionIndicator {
             masterToken = masterTokens?.[0];
           }
         } catch (error) {
-          console.warn('SF2e Visioner | Failed to resolve master actor UUID:', error);
+          console.warn('SF2e Sightlines | Failed to resolve master actor UUID:', error);
         }
       }
 
@@ -164,16 +164,16 @@ class SharedVisionIndicator {
     }
 
     this.#updateDisplay();
-    this._el?.classList.add('sf2e-visioner-shared-vision-indicator--visible');
+    this._el?.classList.add('sf2e-sightlines-shared-vision-indicator--visible');
   }
 
   hide() {
-    this._el?.classList.remove('sf2e-visioner-shared-vision-indicator--visible');
+    this._el?.classList.remove('sf2e-sightlines-shared-vision-indicator--visible');
     this.#hideTooltip();
   }
 
   refreshStyles() {
-    const existing = document.getElementById('sf2e-visioner-shared-vision-indicator-styles');
+    const existing = document.getElementById('sf2e-sightlines-shared-vision-indicator-styles');
     if (existing) {
       existing.remove();
     }
@@ -199,7 +199,7 @@ class SharedVisionIndicator {
     if (iconEl) {
       iconEl.innerHTML = `<i class="${modeIcon}"></i>`;
     } else {
-      console.warn('SF2e Visioner | No icon element found!');
+      console.warn('SF2e Sightlines | No icon element found!');
     }
 
     // Show/hide cycle button and update badge if there are multiple minions
@@ -239,7 +239,7 @@ class SharedVisionIndicator {
     this.#ensureStyles();
 
     const el = document.createElement('div');
-    el.className = `sf2e-visioner-shared-vision-indicator ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
+    el.className = `sf2e-sightlines-shared-vision-indicator ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
     el.innerHTML = `
       <div class="indicator-icon"><i class="fas fa-eye"></i></div>
       <button class="cycle-minion-btn" style="display: none;" type="button">
@@ -248,7 +248,7 @@ class SharedVisionIndicator {
     `;
 
     try {
-      const saved = localStorage.getItem('sf2e-visioner-shared-vision-indicator-pos');
+      const saved = localStorage.getItem('sf2e-sightlines-shared-vision-indicator-pos');
       if (saved) {
         const pos = JSON.parse(saved);
         if (pos?.left) el.style.left = pos.left;
@@ -325,7 +325,7 @@ class SharedVisionIndicator {
     if (this._drag.moved) {
       try {
         localStorage.setItem(
-          'sf2e-visioner-shared-vision-indicator-pos',
+          'sf2e-sightlines-shared-vision-indicator-pos',
           JSON.stringify({ left: this._el.style.left, top: this._el.style.top }),
         );
       } catch { }
@@ -386,7 +386,7 @@ class SharedVisionIndicator {
         await currentMinion.token.document.unsetFlag(MODULE_ID, 'visionSharingSources');
 
         ui.notifications?.info(
-          game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.VISION_SHARING_REMOVED_FROM', {
+          game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.VISION_SHARING_REMOVED_FROM', {
             name: currentMinion.name,
           }),
         );
@@ -401,15 +401,15 @@ class SharedVisionIndicator {
         await this._currentToken.document.unsetFlag(MODULE_ID, 'visionSharingSources');
 
         ui.notifications?.info(
-          game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.VISION_SHARING_REMOVED'),
+          game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.VISION_SHARING_REMOVED'),
         );
 
         this.hide();
       }
     } catch (error) {
-      console.error('SF2e Visioner | Failed to remove vision sharing:', error);
+      console.error('SF2e Sightlines | Failed to remove vision sharing:', error);
       ui.notifications?.error(
-        game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.VISION_SHARING_REMOVE_FAILED'),
+        game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.VISION_SHARING_REMOVE_FAILED'),
       );
     }
   }
@@ -419,14 +419,14 @@ class SharedVisionIndicator {
     if (this._tooltipEl?.isConnected) return;
 
     const tip = document.createElement('div');
-    tip.className = `sf2e-visioner-shared-vision-tooltip ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
+    tip.className = `sf2e-sightlines-shared-vision-tooltip ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
     this._tooltipEl = tip;
 
     const modeLabels = {
-      'one-way': game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_ONE_WAY'),
-      'two-way': game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_TWO_WAY'),
-      replace: game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_REPLACE'),
-      reverse: game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_REVERSE'),
+      'one-way': game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_ONE_WAY'),
+      'two-way': game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_TWO_WAY'),
+      replace: game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_REPLACE'),
+      reverse: game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_REVERSE'),
     };
 
     const isMaster = this._sharedVisionData.relationType === 'master';
@@ -443,19 +443,19 @@ class SharedVisionIndicator {
       currentTokenName = this._sharedVisionData.masterName;
       otherTokenName = currentMinion?.name || '';
       modeLabel = modeLabels[currentMinion?.mode] || currentMinion?.mode || '';
-      sharedWithLabel = game.i18n.localize('SF2E_VISIONER.UI.VISION_SHARED_WITH');
+      sharedWithLabel = game.i18n.localize('SF2E_SIGHTLINES.UI.VISION_SHARED_WITH');
 
       const roleText =
         minionCount > 1
-          ? `${game.i18n.localize('SF2E_VISIONER.UI.VISION_ROLE_MASTER')} (${this._currentMinionIndex + 1}/${minionCount})`
-          : game.i18n.localize('SF2E_VISIONER.UI.VISION_ROLE_MASTER');
+          ? `${game.i18n.localize('SF2E_SIGHTLINES.UI.VISION_ROLE_MASTER')} (${this._currentMinionIndex + 1}/${minionCount})`
+          : game.i18n.localize('SF2E_SIGHTLINES.UI.VISION_ROLE_MASTER');
       relationshipBadge = `<div class="relationship-badge master-badge"><i class="fas fa-crown"></i> ${roleText}</div>`;
     } else {
       currentTokenName = this._sharedVisionData.tokenName || '';
       otherTokenName = this._sharedVisionData.masterName;
       modeLabel = modeLabels[this._sharedVisionData.mode] || this._sharedVisionData.mode;
-      sharedWithLabel = game.i18n.localize('SF2E_VISIONER.UI.VISION_MASTER');
-      relationshipBadge = `<div class="relationship-badge minion-badge"><i class="fas fa-link"></i> ${game.i18n.localize('SF2E_VISIONER.UI.VISION_ROLE_MINION')}</div>`;
+      sharedWithLabel = game.i18n.localize('SF2E_SIGHTLINES.UI.VISION_MASTER');
+      relationshipBadge = `<div class="relationship-badge minion-badge"><i class="fas fa-link"></i> ${game.i18n.localize('SF2E_SIGHTLINES.UI.VISION_ROLE_MINION')}</div>`;
     }
 
     tip.innerHTML = `
@@ -487,7 +487,7 @@ class SharedVisionIndicator {
   }
 
   #ensureStyles() {
-    const existing = document.getElementById('sf2e-visioner-shared-vision-indicator-styles');
+    const existing = document.getElementById('sf2e-sightlines-shared-vision-indicator-styles');
 
     // Read size preference (client setting); default small
     let size = 'small';
@@ -510,11 +510,11 @@ class SharedVisionIndicator {
     if (existing) existing.remove();
 
     const style = document.createElement('style');
-    style.id = 'sf2e-visioner-shared-vision-indicator-styles';
+    style.id = 'sf2e-sightlines-shared-vision-indicator-styles';
     style.dataset.size = size;
 
     style.textContent = `
-      .sf2e-visioner-shared-vision-indicator {
+      .sf2e-sightlines-shared-vision-indicator {
         position: fixed;
         left: 50%;
         top: 80px;
@@ -528,20 +528,20 @@ class SharedVisionIndicator {
         transition: transform 0.15s ease;
         user-select: none;
       }
-      .sf2e-visioner-shared-vision-indicator--visible {
+      .sf2e-sightlines-shared-vision-indicator--visible {
         display: flex;
       }
-      .sf2e-visioner-shared-vision-indicator:hover {
+      .sf2e-sightlines-shared-vision-indicator:hover {
         transform: scale(1.08);
       }
-      .sf2e-visioner-shared-vision-indicator.dragging {
+      .sf2e-sightlines-shared-vision-indicator.dragging {
         cursor: grabbing;
         transform: scale(1.06);
       }
-      .sf2e-visioner-shared-vision-indicator .indicator-icon {
+      .sf2e-sightlines-shared-vision-indicator .indicator-icon {
         font-size: ${p.font}px;
       }
-      .sf2e-visioner-shared-vision-indicator .cycle-minion-btn {
+      .sf2e-sightlines-shared-vision-indicator .cycle-minion-btn {
         position: absolute;
         top: calc(100% + 2px);
         left: 50%;
@@ -559,10 +559,10 @@ class SharedVisionIndicator {
         cursor: pointer;
         transform: translateX(-50%);
       }
-      .sf2e-visioner-shared-vision-indicator .cycle-minion-btn:hover {
+      .sf2e-sightlines-shared-vision-indicator .cycle-minion-btn:hover {
         background: var(--bg-raised);
       }
-      .sf2e-visioner-shared-vision-indicator .minion-count-badge {
+      .sf2e-sightlines-shared-vision-indicator .minion-count-badge {
         position: absolute;
         top: -10px;
         right: -10px;
@@ -578,7 +578,7 @@ class SharedVisionIndicator {
         text-align: center;
       }
 
-      .sf2e-visioner-shared-vision-tooltip {
+      .sf2e-sightlines-shared-vision-tooltip {
         position: fixed;
         padding: 8px 10px;
         z-index: 10001;
@@ -587,13 +587,13 @@ class SharedVisionIndicator {
         line-height: 1.35;
         white-space: nowrap;
       }
-      .sf2e-visioner-shared-vision-tooltip .tip-header {
+      .sf2e-sightlines-shared-vision-tooltip .tip-header {
         display: flex;
         align-items: center;
         gap: 6px;
         margin-bottom: 4px;
       }
-      .sf2e-visioner-shared-vision-tooltip .relationship-badge {
+      .sf2e-sightlines-shared-vision-tooltip .relationship-badge {
         display: inline-flex;
         align-items: center;
         gap: 4px;
@@ -602,13 +602,13 @@ class SharedVisionIndicator {
         border-radius: var(--radius-sm);
         background: var(--bg-raised);
       }
-      .sf2e-visioner-shared-vision-tooltip .tip-content,
-      .sf2e-visioner-shared-vision-tooltip .tip-footer {
+      .sf2e-sightlines-shared-vision-tooltip .tip-content,
+      .sf2e-sightlines-shared-vision-tooltip .tip-footer {
         display: grid;
         gap: 2px;
         color: var(--text-2);
       }
-      .sf2e-visioner-shared-vision-tooltip .tip-footer {
+      .sf2e-sightlines-shared-vision-tooltip .tip-footer {
         margin-top: 6px;
         padding-top: 6px;
         border-top: 1px solid var(--border-divider);

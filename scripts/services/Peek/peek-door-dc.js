@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,7 +50,7 @@ export async function defaultPeekRoll({ token, dc }) {
   const statistic = token?.actor?.getStatistic?.('perception') ?? token?.actor?.perception;
   const result = await statistic?.roll?.({
     dc: { value: dc },
-    label: game.i18n.localize('SF2E_VISIONER.PEEK.CHECK_LABEL'),
+    label: game.i18n.localize('SF2E_SIGHTLINES.PEEK.CHECK_LABEL'),
     secret: true,
     rollMode: 'blindgm',
     traits: ['secret', 'concentrate'],

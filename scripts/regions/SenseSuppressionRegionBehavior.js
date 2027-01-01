@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ const RegionBehaviorBase =
         ? foundry.data.regionBehaviors.RegionBehaviorType
         : class { };
 
-const BEHAVIOR_TYPE = `${MODULE_ID}.Sf2eVisionerSenseSuppression`;
+const BEHAVIOR_TYPE = `${MODULE_ID}.Sf2eSightlinesSenseSuppression`;
 
 const SENSE_KEY_VARIANTS = {
     'greater-darkvision': ['greater-darkvision', 'greaterDarkvision'],
@@ -29,10 +29,10 @@ const SENSE_KEY_VARIANTS = {
 };
 
 export class SenseSuppressionRegionBehavior extends RegionBehaviorBase {
-    static LOCALIZATION_PREFIXES = ['SF2E_VISIONER.REGION_BEHAVIOR'];
+    static LOCALIZATION_PREFIXES = ['SF2E_SIGHTLINES.REGION_BEHAVIOR'];
 
     static get label() {
-        return 'SF2e Visioner Sense Suppression';
+        return 'SF2e Sightlines Sense Suppression';
     }
 
     static defineSchema() {
@@ -46,8 +46,8 @@ export class SenseSuppressionRegionBehavior extends RegionBehaviorBase {
             enabled: new fields.BooleanField({
                 required: false,
                 initial: true,
-                label: 'SF2E_VISIONER.REGION_BEHAVIOR.SENSE_SUPPRESSION_ENABLED.label',
-                hint: 'SF2E_VISIONER.REGION_BEHAVIOR.SENSE_SUPPRESSION_ENABLED.hint',
+                label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.SENSE_SUPPRESSION_ENABLED.label',
+                hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.SENSE_SUPPRESSION_ENABLED.hint',
             }),
 
             senses: new fields.SetField(
@@ -59,23 +59,23 @@ export class SenseSuppressionRegionBehavior extends RegionBehaviorBase {
                 {
                     required: false,
                     initial: [],
-                    label: 'SF2E_VISIONER.REGION_BEHAVIOR.SENSE_SUPPRESSION_SENSES.label',
-                    hint: 'SF2E_VISIONER.REGION_BEHAVIOR.SENSE_SUPPRESSION_SENSES.hint',
+                    label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.SENSE_SUPPRESSION_SENSES.label',
+                    hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.SENSE_SUPPRESSION_SENSES.hint',
                 },
             ),
 
             affectsObserver: new fields.BooleanField({
                 required: false,
                 initial: true,
-                label: 'SF2E_VISIONER.REGION_BEHAVIOR.SENSE_SUPPRESSION_AFFECTS_OBSERVER.label',
-                hint: 'SF2E_VISIONER.REGION_BEHAVIOR.SENSE_SUPPRESSION_AFFECTS_OBSERVER.hint',
+                label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.SENSE_SUPPRESSION_AFFECTS_OBSERVER.label',
+                hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.SENSE_SUPPRESSION_AFFECTS_OBSERVER.hint',
             }),
 
             affectsTarget: new fields.BooleanField({
                 required: false,
                 initial: false,
-                label: 'SF2E_VISIONER.REGION_BEHAVIOR.SENSE_SUPPRESSION_AFFECTS_TARGET.label',
-                hint: 'SF2E_VISIONER.REGION_BEHAVIOR.SENSE_SUPPRESSION_AFFECTS_TARGET.hint',
+                label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.SENSE_SUPPRESSION_AFFECTS_TARGET.label',
+                hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.SENSE_SUPPRESSION_AFFECTS_TARGET.hint',
             }),
         };
     }

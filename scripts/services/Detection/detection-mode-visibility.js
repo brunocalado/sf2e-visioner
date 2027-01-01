@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -8,7 +8,7 @@
 
 import { MODULE_ID } from '../../constants.js';
 import {
-  getVisionerVisibilityBetweenTokens,
+  getSightlinesVisibilityBetweenTokens,
   isAvsActiveGivenCombatGate,
   NON_VISUAL_DETECTION_MODE_IDS,
 } from './detection-visibility-context.js';
@@ -63,7 +63,7 @@ export function testDetectionModeVisibility(visionSource, mode, config = {}) {
   const targetToken = config.object;
 
   if (NON_VISUAL_DETECTION_MODE_IDS.has(modeId)) {
-    const visibility = getVisionerVisibilityBetweenTokens(observerToken, targetToken);
+    const visibility = getSightlinesVisibilityBetweenTokens(observerToken, targetToken);
     if (visibility === 'hidden') {
       return true;
     }

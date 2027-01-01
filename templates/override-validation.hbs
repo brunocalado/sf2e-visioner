@@ -28,10 +28,10 @@
     <span class="status-description sf-state" data-tooltip="{{reason}}"><i class="fas fa-info-circle" inert></i><span></span></span>
   </td>
   <td class="actions">
-    <button type="button" class="sf-btn is-quiet is-icon btn-clear" data-override-id="{{id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.ACCEPT_THIS_CHANGE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.ACCEPT_THIS_CHANGE'}}">
+    <button type="button" class="sf-btn is-quiet is-icon btn-clear" data-override-id="{{id}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.ACCEPT_THIS_CHANGE'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.ACCEPT_THIS_CHANGE'}}">
       <i class="fas fa-check" inert></i>
     </button>
-    <button type="button" class="sf-btn is-quiet is-icon btn-keep" data-override-id="{{id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.REJECT_THIS_CHANGE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.REJECT_THIS_CHANGE'}}">
+    <button type="button" class="sf-btn is-quiet is-icon btn-keep" data-override-id="{{id}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.REJECT_THIS_CHANGE'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.REJECT_THIS_CHANGE'}}">
       <i class="fas fa-times" inert></i>
     </button>
   </td>
@@ -51,7 +51,7 @@
         <span class="sf-tag" data-tooltip="{{targetHeader.stealthPositionBypassTooltip}}"><i class="{{targetHeader.stealthPositionBypassIcon}}" inert></i>{{targetHeader.stealthPositionBypassLabel}}</span>
       {{/if}}
     {{/unless}}
-    <i class="fas fa-info-circle" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.AVS_CHANGE_INFO_TOOLTIP'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.AVS_CHANGE_INFO_TOOLTIP'}}"></i>
+    <i class="fas fa-info-circle" role="img" aria-label="{{localize 'SF2E_SIGHTLINES.UI.AVS_CHANGE_INFO_TOOLTIP'}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.AVS_CHANGE_INFO_TOOLTIP'}}"></i>
   </p>
 
   <div class="pv-override-tables">
@@ -66,9 +66,9 @@
           <tr class="sf-row-head">
             <th data-tooltip="The token doing the observing">Observer</th>
             <th data-tooltip="The token being observed">Target</th>
-            <th>{{localize "SF2E_VISIONER.UI.SOURCE"}}</th>
-            <th>{{localize "SF2E_VISIONER.UI.STATUS"}}</th>
-            <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.SOURCE"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.STATUS"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.ACTIONS"}}</th>
           </tr>
         </thead>
         <tbody>
@@ -97,17 +97,17 @@
     {{#if observerOrientedOverrides.length}}
     <section class="observer-table">
       <header class="pv-section-header">
-        <h4 class="pv-section-title sf-label">{{localize "SF2E_VISIONER.UI.CHANGES_AS_OBSERVER"}}</h4>
-        <button type="button" class="sf-btn is-small btn-clear-observer" data-tooltip="{{localize 'SF2E_VISIONER.UI.ACCEPT_ALL_CHANGES_IN_TABLE'}}"><i class="fas fa-check" inert></i> Accept</button>
+        <h4 class="pv-section-title sf-label">{{localize "SF2E_SIGHTLINES.UI.CHANGES_AS_OBSERVER"}}</h4>
+        <button type="button" class="sf-btn is-small btn-clear-observer" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.ACCEPT_ALL_CHANGES_IN_TABLE'}}"><i class="fas fa-check" inert></i> Accept</button>
       </header>
       <table class="pv-results-table">
         <thead>
           <tr class="sf-row-head">
             <th></th>
-            <th>{{localize "SF2E_VISIONER.UI.TARGET_HEADER"}}</th>
-            <th>{{localize "SF2E_VISIONER.UI.SOURCE"}}</th>
-            <th>{{localize "SF2E_VISIONER.UI.STATUS"}}</th>
-            <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.TARGET_HEADER"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.SOURCE"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.STATUS"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.ACTIONS"}}</th>
           </tr>
         </thead>
         <tbody>
@@ -126,17 +126,17 @@
     {{#if targetOrientedOverrides.length}}
     <section class="target-table">
       <header class="pv-section-header">
-        <h4 class="pv-section-title sf-label">{{localize "SF2E_VISIONER.UI.CHANGES_AS_TARGET"}}</h4>
-        <button type="button" class="sf-btn is-small btn-clear-target" data-tooltip="{{localize 'SF2E_VISIONER.UI.ACCEPT_ALL_CHANGES_IN_TABLE'}}"><i class="fas fa-check" inert></i> Accept</button>
+        <h4 class="pv-section-title sf-label">{{localize "SF2E_SIGHTLINES.UI.CHANGES_AS_TARGET"}}</h4>
+        <button type="button" class="sf-btn is-small btn-clear-target" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.ACCEPT_ALL_CHANGES_IN_TABLE'}}"><i class="fas fa-check" inert></i> Accept</button>
       </header>
       <table class="pv-results-table">
         <thead>
           <tr class="sf-row-head">
             <th></th>
-            <th>{{localize "SF2E_VISIONER.UI.OBSERVER_HEADER"}}</th>
-            <th>{{localize "SF2E_VISIONER.UI.SOURCE"}}</th>
-            <th>{{localize "SF2E_VISIONER.UI.STATUS"}}</th>
-            <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.OBSERVER_HEADER"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.SOURCE"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.STATUS"}}</th>
+            <th>{{localize "SF2E_SIGHTLINES.UI.ACTIONS"}}</th>
           </tr>
         </thead>
         <tbody>
@@ -155,8 +155,8 @@
   </div>
 
   <footer class="sf-foot">
-    <span class="pv-footer-note">{{localize "SF2E_VISIONER.UI.BULK_ACTION_INFO"}}</span>
-    <button type="button" class="sf-btn btn-keep-all" data-tooltip="{{localize 'SF2E_VISIONER.UI.REJECT_ALL_CHANGES'}}">Reject All</button>
-    <button type="button" class="sf-btn is-primary btn-clear-all" data-tooltip="{{localize 'SF2E_VISIONER.UI.ACCEPT_ALL_CHANGES'}}">Accept All</button>
+    <span class="pv-footer-note">{{localize "SF2E_SIGHTLINES.UI.BULK_ACTION_INFO"}}</span>
+    <button type="button" class="sf-btn btn-keep-all" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.REJECT_ALL_CHANGES'}}">Reject All</button>
+    <button type="button" class="sf-btn is-primary btn-clear-all" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.ACCEPT_ALL_CHANGES'}}">Accept All</button>
   </footer>
 </div>

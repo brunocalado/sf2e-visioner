@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -103,7 +103,7 @@ export function handleTokenPreUpdate(
     const result = handlePreUpdateTokenMovement(tokenDoc, changes, options, userId);
     if (result === false) return false;
   } catch (error) {
-    warn('SF2e Visioner | preUpdateToken hook failed:', error);
+    warn('SF2e Sightlines | preUpdateToken hook failed:', error);
   }
 
   return undefined;
@@ -160,7 +160,7 @@ export async function handleTokenUpdated(
     }
     return { handled: true };
   } catch (error) {
-    warn('SF2e Visioner | updateToken hook failed:', error);
+    warn('SF2e Sightlines | updateToken hook failed:', error);
     return { handled: false, reason: 'error' };
   }
 }
@@ -203,7 +203,7 @@ export function handleTokenRefreshed(
   return Promise.resolve(refreshSystemHiddenHighlightsForRenderedToken(token))
     .then(() => ({ handled: true }))
     .catch((error) => {
-      warn('SF2e Visioner | refreshToken hook for lifesense indicators failed:', error);
+      warn('SF2e Sightlines | refreshToken hook for lifesense indicators failed:', error);
       return { handled: false, reason: 'error' };
     });
 }

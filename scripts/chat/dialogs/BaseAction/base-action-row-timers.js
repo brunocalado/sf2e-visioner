@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -53,7 +53,7 @@ export function injectTimerButtonsIfMissing(app) {
     timerBtn.className = 'row-timer-toggle sf-btn is-quiet is-icon';
     timerBtn.dataset.tokenId = tokenId;
     timerBtn.dataset.tooltip = game.i18n.localize(
-      'SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW',
+      'SF2E_SIGHTLINES.TIMED_OVERRIDE.SET_DURATION_FOR_ROW',
     );
     timerBtn.setAttribute('aria-label', timerBtn.dataset.tooltip);
     timerBtn.innerHTML = '<i class="fas fa-clock" inert></i>';
@@ -91,7 +91,7 @@ export async function toggleRowTimer(app, event, button = null) {
       },
     });
   } catch (error) {
-    console.error('SF2e Visioner | Error opening timer duration dialog:', error);
+    console.error('SF2e Sightlines | Error opening timer duration dialog:', error);
   }
 }
 
@@ -123,7 +123,7 @@ export function updateRowTimerButton(app, tokenId) {
     btn.classList.remove('active');
     const labelSpan = btn.querySelector('.row-timer-label');
     if (labelSpan) labelSpan.remove();
-    btn.dataset.tooltip = game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.SET_DURATION_FOR_ROW');
+    btn.dataset.tooltip = game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.SET_DURATION_FOR_ROW');
   }
   btn.setAttribute('aria-label', btn.dataset.tooltip);
 }

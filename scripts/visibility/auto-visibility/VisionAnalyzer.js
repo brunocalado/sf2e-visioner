@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -531,9 +531,9 @@ export class VisionAnalyzer {
           );
           return !!customWallPass;
         } else {
-          // Foundry's polygon includes the target but Visioner's wall-aware geometry blocks it.
+          // Foundry's polygon includes the target but Sightlines' wall-aware geometry blocks it.
           // If observer and target share a vertical band, this is a 2D grazing-corner false
-          // negative (Visioner's rays clip a wall endpoint that Foundry's sweep sees past) —
+          // negative (Sightlines' rays clip a wall endpoint that Foundry's sweep sees past) —
           // trust Foundry's polygon, which is what actually renders. Keep the geometric block
           // only when elevation separates them.
           const verticalOverlap =

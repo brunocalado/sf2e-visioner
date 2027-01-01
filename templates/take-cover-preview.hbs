@@ -8,7 +8,7 @@
     <img class="pv-actor-image" src="{{actorTokenImage}}" alt="{{actorToken.name}}" />
     <div class="pv-actor-text">
       <h3 class="pv-actor-name">{{taker.name}}</h3>
-      <p class="pv-actor-note">{{localize "SF2E_VISIONER.UI.TAKING_COVER_HINT"}}</p>
+      <p class="pv-actor-note">{{localize "SF2E_SIGHTLINES.UI.TAKING_COVER_HINT"}}</p>
     </div>
   </div>
 
@@ -16,31 +16,31 @@
   <div class="pv-filters">
     {{#if showEncounterFilter}}
     <label class="sf-check-row">
-      <input type="checkbox" class="sf-check" {{#if encounterOnly}}checked{{/if}} data-action="toggleEncounterFilter" data-tooltip="{{localize 'SF2E_VISIONER.UI.ENCOUNTER_FILTER_TOOLTIP'}}" />
-      <span>{{localize "SF2E_VISIONER.UI.ENCOUNTER_FILTER_TEXT"}}</span>
+      <input type="checkbox" class="sf-check" {{#if encounterOnly}}checked{{/if}} data-action="toggleEncounterFilter" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.ENCOUNTER_FILTER_TOOLTIP'}}" />
+      <span>{{localize "SF2E_SIGHTLINES.UI.ENCOUNTER_FILTER_TEXT"}}</span>
     </label>
     {{/if}}
     <label class="sf-check-row">
-      <input type="checkbox" class="sf-check" {{#if filterByDetection}}checked{{/if}} data-action="toggleFilterByDetection" data-tooltip="{{localize 'SF2E_VISIONER.UI.FILTER_BY_DETECTION_TOOLTIP'}}" />
-      <span>{{localize 'SF2E_VISIONER.UI.FILTER_BY_DETECTION_LABEL'}}</span>
+      <input type="checkbox" class="sf-check" {{#if filterByDetection}}checked{{/if}} data-action="toggleFilterByDetection" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.FILTER_BY_DETECTION_TOOLTIP'}}" />
+      <span>{{localize 'SF2E_SIGHTLINES.UI.FILTER_BY_DETECTION_LABEL'}}</span>
     </label>
     <label class="sf-check-row">
-      <input type="checkbox" class="sf-check" {{#if ignoreAllies}}checked{{/if}} data-action="toggleIgnoreAllies" data-tooltip="{{localize 'SF2E_VISIONER.UI.IGNORE_ALLIES_TOOLTIP'}}" />
-      <span>{{localize "SF2E_VISIONER.UI.IGNORE_ALLIES"}}</span>
+      <input type="checkbox" class="sf-check" {{#if ignoreAllies}}checked{{/if}} data-action="toggleIgnoreAllies" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.IGNORE_ALLIES_TOOLTIP'}}" />
+      <span>{{localize "SF2E_SIGHTLINES.UI.IGNORE_ALLIES"}}</span>
     </label>
     <label class="sf-check-row">
-      <input type="checkbox" class="sf-check" {{#if hideFoundryHidden}}checked{{/if}} data-action="toggleHideFoundryHidden" data-tooltip="{{localize 'SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN_TOOLTIP'}}" />
-      <span>{{localize "SF2E_VISIONER.UI.HIDE_FOUNDRY_HIDDEN"}}</span>
+      <input type="checkbox" class="sf-check" {{#if hideFoundryHidden}}checked{{/if}} data-action="toggleHideFoundryHidden" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.HIDE_FOUNDRY_HIDDEN_TOOLTIP'}}" />
+      <span>{{localize "SF2E_SIGHTLINES.UI.HIDE_FOUNDRY_HIDDEN"}}</span>
     </label>
     <label class="sf-check-row">
-      <input type="checkbox" class="sf-check" {{#if showOnlyChanges}}checked{{/if}} data-action="toggleShowOnlyChanges" data-tooltip="{{localize 'SF2E_VISIONER.UI.SHOW_ONLY_COVER_CHANGES_TOOLTIP'}}" />
-      <span>{{localize "SF2E_VISIONER.UI.SHOW_ONLY_CHANGES"}}</span>
+      <input type="checkbox" class="sf-check" {{#if showOnlyChanges}}checked{{/if}} data-action="toggleShowOnlyChanges" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SHOW_ONLY_COVER_CHANGES_TOOLTIP'}}" />
+      <span>{{localize "SF2E_SIGHTLINES.UI.SHOW_ONLY_CHANGES"}}</span>
     </label>
   </div>
 
   {{#if bulkOverrideStates}}
   <div class="pv-bulk">
-    {{> "sf2e-visioner.bulk-override"}}
+    {{> "sf2e-sightlines.bulk-override"}}
   </div>
   {{/if}}
 
@@ -49,10 +49,10 @@
     <table class="pv-results-table take-cover-results-table">
       <thead>
         <tr class="sf-row-head">
-          <th>{{localize "SF2E_VISIONER.UI.TOKEN"}}</th>
-          <th>{{localize "SF2E_VISIONER.UI.NAME"}}</th>
-          <th>{{localize "SF2E_VISIONER.UI.COVER_CHANGE"}}</th>
-          <th>{{localize "SF2E_VISIONER.UI.ACTIONS"}}</th>
+          <th>{{localize "SF2E_SIGHTLINES.UI.TOKEN"}}</th>
+          <th>{{localize "SF2E_SIGHTLINES.UI.NAME"}}</th>
+          <th>{{localize "SF2E_SIGHTLINES.UI.COVER_CHANGE"}}</th>
+          <th>{{localize "SF2E_SIGHTLINES.UI.ACTIONS"}}</th>
         </tr>
       </thead>
       <tbody>
@@ -62,7 +62,7 @@
               <span class="token-img-wrapper">
                 <img src="{{o.tokenImage}}" alt="{{o.target.name}}" />
                 {{#if o.target.document.hidden}}
-                  <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
+                  <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_SIGHTLINES.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
                 {{/if}}
               </span>
             </td>
@@ -80,19 +80,19 @@
             </td>
             <td class="actions">
               {{#if o.hasActionableChange}}
-                <button type="button" class="row-action-btn apply-change sf-btn is-quiet is-icon" data-action="applyChange" data-token-id="{{o.target.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_COVER_CHANGE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.APPLY_COVER_CHANGE'}}">
+                <button type="button" class="row-action-btn apply-change sf-btn is-quiet is-icon" data-action="applyChange" data-token-id="{{o.target.id}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.APPLY_COVER_CHANGE'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.APPLY_COVER_CHANGE'}}">
                   <i class="fas fa-check" inert></i>
                 </button>
-                <button type="button" class="row-action-btn revert-change sf-btn is-quiet is-icon" data-action="revertChange" data-token-id="{{o.target.id}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.REVERT_TO_ORIGINAL_COVER'}}" aria-label="{{localize 'SF2E_VISIONER.UI.REVERT_TO_ORIGINAL_COVER'}}">
+                <button type="button" class="row-action-btn revert-change sf-btn is-quiet is-icon" data-action="revertChange" data-token-id="{{o.target.id}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.REVERT_TO_ORIGINAL_COVER'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.REVERT_TO_ORIGINAL_COVER'}}">
                   <i class="fas fa-undo" inert></i>
                 </button>
               {{else}}
-                <span class="no-action">{{localize "SF2E_VISIONER.UI.NO_CHANGE_LABEL"}}</span>
+                <span class="no-action">{{localize "SF2E_SIGHTLINES.UI.NO_CHANGE_LABEL"}}</span>
               {{/if}}
             </td>
           </tr>
         {{else}}
-          <tr><td class="sf-empty">{{#if viewportEmptied}}{{localize "SF2E_VISIONER.UI.NO_PREVIEW_ROWS_VIEWPORT"}}{{else}}{{localize "SF2E_VISIONER.UI.NO_PREVIEW_ROWS"}}{{/if}}</td></tr>
+          <tr><td class="sf-empty">{{#if viewportEmptied}}{{localize "SF2E_SIGHTLINES.UI.NO_PREVIEW_ROWS_VIEWPORT"}}{{else}}{{localize "SF2E_SIGHTLINES.UI.NO_PREVIEW_ROWS"}}{{/if}}</td></tr>
         {{/each}}
       </tbody>
     </table>
@@ -103,11 +103,11 @@
     <span class="pv-footer-note">
       <span class="take-cover-preview-dialog-changes-count">{{changesCount}}</span> of <span class="take-cover-preview-dialog-total-count">{{totalCount}}</span> observers will receive cover updates.
     </span>
-    <button type="button" class="bulk-action-btn apply-all sf-btn is-primary" data-action="applyAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.APPLY_ALL_COVER_CHANGES'}}">
-      <i class="fas fa-check-circle" inert></i> {{localize "SF2E_VISIONER.UI.APPLY_ALL"}}
+    <button type="button" class="bulk-action-btn apply-all sf-btn is-primary" data-action="applyAll" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.APPLY_ALL_COVER_CHANGES'}}">
+      <i class="fas fa-check-circle" inert></i> {{localize "SF2E_SIGHTLINES.UI.APPLY_ALL"}}
     </button>
-    <button type="button" class="bulk-action-btn revert-all sf-btn" data-action="revertAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.REVERT_ALL_COVER_CHANGES'}}" disabled>
-      <i class="fas fa-undo" inert></i> {{localize "SF2E_VISIONER.UI.REVERT_ALL"}}
+    <button type="button" class="bulk-action-btn revert-all sf-btn" data-action="revertAll" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.REVERT_ALL_COVER_CHANGES'}}" disabled>
+      <i class="fas fa-undo" inert></i> {{localize "SF2E_SIGHTLINES.UI.REVERT_ALL"}}
     </button>
   </footer>
 </div>

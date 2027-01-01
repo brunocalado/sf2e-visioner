@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -147,7 +147,7 @@ class DualSystemResultApplication {
               });
             } catch (avsSetError) {
               console.warn(
-                'SF2e Visioner | Failed to pre-set AVS overrides (continuing):',
+                'SF2e Sightlines | Failed to pre-set AVS overrides (continuing):',
                 avsSetError,
               );
             }
@@ -182,7 +182,7 @@ class DualSystemResultApplication {
               }
             } catch (cleanupErr) {
               console.warn(
-                'SF2e Visioner | Failed to cleanup AVS overrides after apply error:',
+                'SF2e Sightlines | Failed to cleanup AVS overrides after apply error:',
                 cleanupErr,
               );
             }
@@ -200,7 +200,7 @@ class DualSystemResultApplication {
           applicationResult.errors.push(
             `Failed to apply AVS changes for observer ${observerId}: ${error.message}`,
           );
-          console.error('SF2e Visioner | Failed to apply changes for observer:', observerId, error);
+          console.error('SF2e Sightlines | Failed to apply changes for observer:', observerId, error);
         }
       }
 
@@ -215,7 +215,7 @@ class DualSystemResultApplication {
 
       return applicationResult;
     } catch (error) {
-      console.error('SF2e Visioner | Dual system application failed:', error);
+      console.error('SF2e Sightlines | Dual system application failed:', error);
       applicationResult.errors.push(`Dual system application failed: ${error.message}`);
       return applicationResult;
     }
@@ -230,7 +230,7 @@ class DualSystemResultApplication {
     try {
       const transaction = this._activeTransactions.get(transactionId);
       if (!transaction) {
-        console.warn('SF2e Visioner | No transaction found for rollback:', transactionId);
+        console.warn('SF2e Sightlines | No transaction found for rollback:', transactionId);
         return false;
       }
 
@@ -268,7 +268,7 @@ class DualSystemResultApplication {
           });
         } catch (error) {
           console.error(
-            'SF2e Visioner | Failed to rollback changes for observer:',
+            'SF2e Sightlines | Failed to rollback changes for observer:',
             observerId,
             error,
           );
@@ -280,7 +280,7 @@ class DualSystemResultApplication {
 
       return true;
     } catch (error) {
-      console.error('SF2e Visioner | Rollback failed:', error);
+      console.error('SF2e Sightlines | Rollback failed:', error);
       return false;
     }
   }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -182,7 +182,7 @@ export class TokenEventHandler {
       );
       this._markAnimatedMoveHandledRecently(tokenId, movementChanges);
     } catch (e) {
-      console.warn('SF2e Visioner | Error processing move token:', e);
+      console.warn('SF2e Sightlines | Error processing move token:', e);
     }
   }
 
@@ -256,7 +256,7 @@ export class TokenEventHandler {
         await this._finalizeCompletedMovement(currentTokenDoc, movementChanges, context);
         this._markAnimatedMoveHandledRecently(tokenId, movementChanges);
       } catch (error) {
-        console.warn('SF2e Visioner | Error processing dragging fallback movement:', error);
+        console.warn('SF2e Sightlines | Error processing dragging fallback movement:', error);
       }
     }, this._draggingUpdateFallbackMs);
 
@@ -284,12 +284,12 @@ export class TokenEventHandler {
 
       const itemsWithRules = token.actor.items?.filter(i => {
         const rules = i.system?.rules || [];
-        return rules.some(rule => rule.key === 'SF2eVisionerEffect');
+        return rules.some(rule => rule.key === 'SF2eSightlinesEffect');
       }) || [];
       for (const item of itemsWithRules) {
           if (Array.isArray(item.ruleElements)) {
           for (const ruleElement of item.ruleElements) {
-            if (ruleElement.key === 'SF2eVisionerEffect' &&
+            if (ruleElement.key === 'SF2eSightlinesEffect' &&
                 typeof ruleElement.applyOperations === 'function') {
               await ruleElement.applyOperations();
             }
@@ -297,7 +297,7 @@ export class TokenEventHandler {
         }
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to reapply rule elements after movement:', error);
+      console.warn('SF2e Sightlines | Failed to reapply rule elements after movement:', error);
     }
   }
 
@@ -418,7 +418,7 @@ export class TokenEventHandler {
                 });
                 this._markAnimatedMoveHandledRecently(tokenId, movementChanges);
               } catch (e) {
-                console.warn('SF2e Visioner | Error processing validation after animation:', e);
+                console.warn('SF2e Sightlines | Error processing validation after animation:', e);
               } finally {
                 this._clearAnimatedMoveDeferred(tokenId, movementChanges);
               }
@@ -762,12 +762,12 @@ export class TokenEventHandler {
       // Also update locally to ensure immediate feedback
       updateWallVisuals(tokenDoc.id).catch((error) => {
         console.warn(
-          'SF2e Visioner | TokenEventHandler - Error updating local wall visuals:',
+          'SF2e Sightlines | TokenEventHandler - Error updating local wall visuals:',
           error,
         );
       });
     } catch (error) {
-      console.warn('SF2e Visioner | TokenEventHandler - Error handling wall flag changes:', error);
+      console.warn('SF2e Sightlines | TokenEventHandler - Error handling wall flag changes:', error);
     }
   }
 }

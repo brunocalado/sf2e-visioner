@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -99,14 +99,14 @@ export function buildVisibilityFactorTooltipLines(
 
   if (factors?.state) {
     const localizedState = formatStateLabel(factors.state);
-    const stateLabel = localize('SF2E_VISIONER.VISIBILITY_FACTORS.STATE_LABEL');
+    const stateLabel = localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.STATE_LABEL');
     lines.push({ text: `${stateLabel}: ${localizedState}` });
   }
 
   if (factors?.lighting) {
     const lightingKey = normalizeVisibilityFactorLightingKey(factors.lighting);
-    const lightingText = localize(`SF2E_VISIONER.VISIBILITY_FACTORS.LIGHTING.${lightingKey}`);
-    const lightingLabel = localize('SF2E_VISIONER.VISIBILITY_FACTORS.LIGHTING_LABEL');
+    const lightingText = localize(`SF2E_SIGHTLINES.VISIBILITY_FACTORS.LIGHTING.${lightingKey}`);
+    const lightingLabel = localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.LIGHTING_LABEL');
     lines.push({ text: `${lightingLabel}: ${lightingText}` });
   }
 
@@ -125,7 +125,7 @@ export function buildVisibilityFactorTooltipLines(
   }
 
   if (lines.length === 0) {
-    const unknownState = localize('SF2E_VISIONER.VISIBILITY_FACTORS.UNKNOWN_STATE');
+    const unknownState = localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.UNKNOWN_STATE');
     lines.push({ text: factors?.state || unknownState });
   }
 

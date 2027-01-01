@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,9 +32,9 @@ class StealthInitiativeCoverCoordinator {
     try {
       const title =
         game.i18n
-          ?.localize?.('SF2E_VISIONER.DIALOG_TITLES.STEALTH_INITIATIVE_COVER')
+          ?.localize?.('SF2E_SIGHTLINES.DIALOG_TITLES.STEALTH_INITIATIVE_COVER')
           ?.replace?.('{NAME}', hiderName) ?? `Set Cover — ${hiderName}'s Stealth Roll`;
-      const confirmLabel = game.i18n?.localize?.('SF2E_VISIONER.UI.SET_COVER') ?? 'Set Cover';
+      const confirmLabel = game.i18n?.localize?.('SF2E_SIGHTLINES.UI.SET_COVER') ?? 'Set Cover';
 
       const chosen = await new Promise((resolve) => {
         const app = new CoverQuickOverrideDialog(suggestedState, 'none', {
@@ -51,7 +51,7 @@ class StealthInitiativeCoverCoordinator {
       }
       return chosen ?? suggestedState;
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to open stealth-initiative cover dialog:', e);
+      console.warn('SF2e Sightlines | Failed to open stealth-initiative cover dialog:', e);
       return suggestedState;
     }
   }

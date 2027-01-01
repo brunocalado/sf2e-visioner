@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ export class PredicateHelper {
 
       return result;
     } catch (error) {
-      console.warn('SF2e Visioner | PF2e predicate system unavailable, using fallback:', error);
+      console.warn('SF2e Sightlines | PF2e predicate system unavailable, using fallback:', error);
       // Fallback to simple implementation if PF2e system unavailable (e.g., during tests)
       const optionsSet = rollOptions instanceof Set ? rollOptions : new Set(rollOptions);
       return this._evaluateStatement(predicate, optionsSet);
@@ -50,7 +50,7 @@ export class PredicateHelper {
       // Use PF2e's built-in roll options
       return token.actor.getRollOptions(['all']);
     } catch (error) {
-      console.warn('SF2e Visioner | Error getting token roll options:', error);
+      console.warn('SF2e Sightlines | Error getting token roll options:', error);
       return [];
     }
   }
@@ -102,7 +102,7 @@ export class PredicateHelper {
 
       return Array.from(targetOptions);
     } catch (error) {
-      console.warn('SF2e Visioner | Error getting target roll options:', error);
+      console.warn('SF2e Sightlines | Error getting target roll options:', error);
       return [];
     }
   }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ export async function handlePreCreateChatMessage(
     await captureRollTimePosition(message);
   } catch (error) {
     positionCaptured = false;
-    warn('SF2e Visioner | Failed to capture roll-time position:', error);
+    warn('SF2e Sightlines | Failed to capture roll-time position:', error);
   }
 
   return { positionCaptured };

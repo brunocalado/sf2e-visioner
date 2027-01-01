@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -54,7 +54,7 @@ export class CoverStateManager {
       // Return the state for this specific target, or 'none' if not set
       return coverMap[target.document.id] || 'none';
     } catch (error) {
-      console.warn('SF2e Visioner | Error getting cover state:', error);
+      console.warn('SF2e Sightlines | Error getting cover state:', error);
       return 'none';
     }
   }
@@ -121,7 +121,7 @@ export class CoverStateManager {
    * @deprecated Use getCoverBetween instead
    */
   getCoverState(token) {
-    console.warn('SF2e Visioner | getCoverState is deprecated, use getCoverBetween instead');
+    console.warn('SF2e Sightlines | getCoverState is deprecated, use getCoverBetween instead');
     if (!token?.document) return 'none';
 
     // For backward compatibility, check for the old flag structure
@@ -152,7 +152,7 @@ export class CoverStateManager {
         }
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error removing ephemeral effects:', error);
+      console.error('SF2e Sightlines | Error removing ephemeral effects:', error);
     }
   }
 
@@ -293,7 +293,7 @@ export class CoverStateManager {
         await actor.createEmbeddedDocuments('Item', [ephemeralEffect]);
       });
     } catch (error) {
-      console.error('SF2e Visioner | Error updating ephemeral effects:', error);
+      console.error('SF2e Sightlines | Error updating ephemeral effects:', error);
     }
   }
 }

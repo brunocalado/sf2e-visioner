@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -442,7 +442,7 @@ function resolveSearchSeekerById(seekerId, target = null) {
   return makeActorSearchSeeker(actor, target);
 }
 
-function tokenIsHiddenByVisionerToAnyPC(token) {
+function tokenIsHiddenBySightlinesToAnyPC(token) {
   const targetId = getTokenId(token);
   if (!targetId) return false;
 
@@ -467,7 +467,7 @@ function tokenHasHiddenState(token) {
     token?.document?.hidden === true ||
     tokenHasHiddenPrepDefault(token) ||
     actorHasCondition(token?.actor, ['hidden', 'undetected']) ||
-    tokenIsHiddenByVisionerToAnyPC(token)
+    tokenIsHiddenBySightlinesToAnyPC(token)
   );
 }
 
@@ -722,7 +722,7 @@ export async function rollSearchPerception(token, options = {}) {
   const actor = token?.actor;
   const stat = actor?.getStatistic?.('perception');
   const rangeFeet = Number(options.rangeFeet ?? getSearchExplorationRangeFeet());
-  const flavor = game?.i18n?.localize?.('SF2E_VISIONER.SEEK_AUTOMATION.SEARCH_EXPLORATION_ROLL');
+  const flavor = game?.i18n?.localize?.('SF2E_SIGHTLINES.SEEK_AUTOMATION.SEARCH_EXPLORATION_ROLL');
   const flags = buildSearchExplorationMessageFlags(token, rangeFeet, false, options);
   const rollOptions = {
     skipDialog: true,
@@ -792,14 +792,14 @@ export async function runSearchExplorationForTarget(targetToken, options = {}) {
   try {
     if (!game?.user?.isGM) return 0;
     if (!isSearchExplorationHudTarget(targetToken)) {
-      ui.notifications?.warn?.('SF2e Visioner: This token is not a Search exploration target.');
+      ui.notifications?.warn?.('SF2e Sightlines: This token is not a Search exploration target.');
       return 0;
     }
 
     const seekers = options.seekers || getSearchExplorationSeekers(targetToken);
     if (!seekers.length) {
       ui.notifications?.warn?.(
-        'SF2e Visioner: No player characters have Search as their active exploration activity.',
+        'SF2e Sightlines: No player characters have Search as their active exploration activity.',
       );
       return 0;
     }
@@ -815,7 +815,7 @@ export async function runSearchExplorationForTarget(targetToken, options = {}) {
 
     return seekers.length;
   } catch (error) {
-    console.warn('SF2e Visioner | Search exploration target roll failed:', error);
+    console.warn('SF2e Sightlines | Search exploration target roll failed:', error);
     return 0;
   }
 }
@@ -824,14 +824,14 @@ export async function runSearchExplorationForWall(wall, options = {}) {
   try {
     if (!game?.user?.isGM) return 0;
     if (!isSearchExplorationWallTarget(wall)) {
-      ui.notifications?.warn?.('SF2e Visioner: Selected wall is not a hidden wall.');
+      ui.notifications?.warn?.('SF2e Sightlines: Selected wall is not a hidden wall.');
       return 0;
     }
 
     const seekers = options.seekers || getSearchExplorationSeekers(null);
     if (!seekers.length) {
       ui.notifications?.warn?.(
-        'SF2e Visioner: No player characters have Search as their active exploration activity.',
+        'SF2e Sightlines: No player characters have Search as their active exploration activity.',
       );
       return 0;
     }
@@ -848,19 +848,19 @@ export async function runSearchExplorationForWall(wall, options = {}) {
 
     return seekers.length;
   } catch (error) {
-    console.warn('SF2e Visioner | Search exploration wall roll failed:', error);
+    console.warn('SF2e Sightlines | Search exploration wall roll failed:', error);
     return 0;
   }
 }
 
 export async function runSearchExplorationForTile(tile, options = {}) {
   if (!isSearchExplorationTileTarget(tile)) {
-    ui.notifications?.warn?.('SF2e Visioner: Selected tile is not a hidden tile.');
+    ui.notifications?.warn?.('SF2e Sightlines: Selected tile is not a hidden tile.');
     return 0;
   }
   const seekers = options.seekers || getSearchExplorationSeekers(null);
   if (!seekers.length) {
-    ui.notifications?.warn?.('SF2e Visioner: No player characters have Search as their active exploration activity.');
+    ui.notifications?.warn?.('SF2e Sightlines: No player characters have Search as their active exploration activity.');
     return 0;
   }
   const targetWall = { _isWall: true, _isTile: true, _isHiddenTile: true, wall: tile, dc: getWallStealthDC(tile) };
@@ -1019,7 +1019,7 @@ export async function openSearchExplorationGroupResults(actionData = {}) {
   try {
     const target = getSearchExplorationTarget(actionData);
     if (!target) {
-      ui.notifications?.warn?.('SF2e Visioner: Search exploration target is no longer on the scene.');
+      ui.notifications?.warn?.('SF2e Sightlines: Search exploration target is no longer on the scene.');
       return 0;
     }
 
@@ -1073,7 +1073,7 @@ export async function openSearchExplorationGroupResults(actionData = {}) {
     }
 
     if (!outcomes.length) {
-      ui.notifications?.warn?.('SF2e Visioner: No Search exploration results found for this target.');
+      ui.notifications?.warn?.('SF2e Sightlines: No Search exploration results found for this target.');
       return 0;
     }
 
@@ -1105,7 +1105,7 @@ export async function openSearchExplorationGroupResults(actionData = {}) {
     new SearchExplorationPreviewDialog(target, outcomes, changes, dialogActionData).render(true);
     return outcomes.length;
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to open Search exploration group results:', error);
+    console.warn('SF2e Sightlines | Failed to open Search exploration group results:', error);
     return 0;
   }
 }

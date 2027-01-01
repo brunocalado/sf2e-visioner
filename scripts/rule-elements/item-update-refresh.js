@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ import { clearActorConditionSlugCache } from '../services/sense-distance.js';
 import { buildPreparedSensesSignature } from '../visibility/auto-visibility/core/TokenSenseSignatureCache.js';
 import { VisionAnalyzer } from '../visibility/auto-visibility/VisionAnalyzer.js';
 
-const RULE_ELEMENT_KEY = 'SF2eVisionerEffect';
+const RULE_ELEMENT_KEY = 'SF2eSightlinesEffect';
 const actorPreparedSenseSnapshots = new WeakMap();
 const actorPreparedSenseMutationTimers = new WeakMap();
 const watchedPreparedSenseObjects = new WeakMap();
@@ -82,7 +82,7 @@ async function defaultLoadOperationClass(className) {
   }
 }
 
-function getVisionerRule(item) {
+function getSightlinesRule(item) {
   return (item?.system?.rules || []).find((rule) => rule?.key === RULE_ELEMENT_KEY) || null;
 }
 
@@ -151,7 +151,7 @@ function hasRuleChanges(changes) {
 }
 
 function itemSenseChangeAffectsAvs(item, changes) {
-  if (getVisionerRule(item)) return false;
+  if (getSightlinesRule(item)) return false;
 
   const itemType = String(item?.type ?? '').toLowerCase();
   const itemSlug = String(item?.slug ?? item?.system?.slug ?? item?.name ?? '').toLowerCase();
@@ -235,20 +235,20 @@ function scheduleActorTokenIdsAvsRefresh(
     try {
       clearVisionCacheForTokenIds?.(tokenIds);
     } catch (error) {
-      warn(`SF2e Visioner | Failed to clear VisionAnalyzer cache after ${reason}:`, error);
+      warn(`SF2e Sightlines | Failed to clear VisionAnalyzer cache after ${reason}:`, error);
     }
 
     scheduler(async () => {
       try {
         await recalculateTokenIds(tokenIds);
       } catch (error) {
-        warn(`SF2e Visioner | Failed to recalculate AVS after ${reason}:`, error);
+        warn(`SF2e Sightlines | Failed to recalculate AVS after ${reason}:`, error);
       }
     }, delayMs);
 
     return true;
   } catch (error) {
-    warn(`SF2e Visioner | Failed to schedule AVS refresh after ${reason}:`, error);
+    warn(`SF2e Sightlines | Failed to schedule AVS refresh after ${reason}:`, error);
     return false;
   }
 }
@@ -332,7 +332,7 @@ export function watchActorPreparedSenses(
 
     return watchedAny;
   } catch (error) {
-    warn('SF2e Visioner | Failed to watch prepared actor senses:', error);
+    warn('SF2e Sightlines | Failed to watch prepared actor senses:', error);
     return false;
   }
 }
@@ -366,7 +366,7 @@ export function captureActorPreparedSenseSnapshot(
     actorPreparedSenseSnapshots.set(actor, buildPreparedSensesSignature(actor));
     return true;
   } catch (error) {
-    warn('SF2e Visioner | Failed to capture prepared actor senses:', error);
+    warn('SF2e Sightlines | Failed to capture prepared actor senses:', error);
     return false;
   }
 }
@@ -413,13 +413,13 @@ export function scheduleActorPreparedSensesAvsRefresh(
 
         await recalculateTokenIds(tokenIds);
       } catch (error) {
-        warn('SF2e Visioner | Failed to recalculate AVS after prepared sense change:', error);
+        warn('SF2e Sightlines | Failed to recalculate AVS after prepared sense change:', error);
       }
     }, delayMs);
 
     return true;
   } catch (error) {
-    warn('SF2e Visioner | Failed to schedule prepared sense refresh:', error);
+    warn('SF2e Sightlines | Failed to schedule prepared sense refresh:', error);
     return false;
   }
 }
@@ -675,7 +675,7 @@ async function refreshTokenRuleElementState({
       await removeOperation(operationWithSource, token, ruleElementId, getOperationClass);
     } catch (error) {
       warn(
-        `SF2e Visioner | updateItem: Failed to remove operation ${operationWithSource.type}:`,
+        `SF2e Sightlines | updateItem: Failed to remove operation ${operationWithSource.type}:`,
         error,
       );
     }
@@ -694,7 +694,7 @@ async function refreshTokenRuleElementState({
         ruleElementContext,
       );
     } catch (error) {
-      warn(`SF2e Visioner | Failed to apply operation ${operation.type}:`, error);
+      warn(`SF2e Sightlines | Failed to apply operation ${operation.type}:`, error);
     }
   }
 
@@ -703,7 +703,7 @@ async function refreshTokenRuleElementState({
   await token.document.setFlag(MODULE_ID, 'ruleElementRegistry', newRegistry);
 }
 
-export async function refreshVisionerRuleElementItem(
+export async function refreshSightlinesRuleElementItem(
   item,
   tokens,
   {
@@ -712,11 +712,11 @@ export async function refreshVisionerRuleElementItem(
     warn = console.warn,
   } = {},
 ) {
-  const visionerRule = getVisionerRule(item);
-  if (!visionerRule) return { refreshed: false, tokenCount: 0 };
+  const sightlinesRule = getSightlinesRule(item);
+  if (!sightlinesRule) return { refreshed: false, tokenCount: 0 };
 
-  const operations = visionerRule.operations || [];
-  const ruleElementId = `${item.id}-${visionerRule.slug || 'effect'}`;
+  const operations = sightlinesRule.operations || [];
+  const ruleElementId = `${item.id}-${sightlinesRule.slug || 'effect'}`;
   const registryKey = `item-${item.id}`;
   const operationClassCache = new Map();
   const getOperationClass = async (className) => {
@@ -733,9 +733,9 @@ export async function refreshVisionerRuleElementItem(
       operations,
       registryKey,
       ruleElementId,
-      ruleSlug: visionerRule.slug || 'effect',
-      rulePriority: visionerRule.priority,
-      ruleLabel: visionerRule.label,
+      ruleSlug: sightlinesRule.slug || 'effect',
+      rulePriority: sightlinesRule.priority,
+      ruleLabel: sightlinesRule.label,
       getOperationClass,
       warn,
     });
@@ -749,7 +749,7 @@ export async function refreshVisionerRuleElementItem(
   };
 }
 
-export function scheduleVisionerRuleElementItemRefresh(
+export function scheduleSightlinesRuleElementItemRefresh(
   item,
   changes,
   {
@@ -757,14 +757,14 @@ export function scheduleVisionerRuleElementItemRefresh(
     getTokensForActor = defaultGetTokensForActor,
     scheduler = defaultScheduler,
     delayMs = 500,
-    refreshVisionerRuleElementItem: refreshItem = refreshVisionerRuleElementItem,
+    refreshSightlinesRuleElementItem: refreshItem = refreshSightlinesRuleElementItem,
     warn = console.warn,
     ...refreshOptions
   } = {},
 ) {
   try {
     if (!isGM()) return false;
-    if (!getVisionerRule(item)) return false;
+    if (!getSightlinesRule(item)) return false;
     if (!hasRuleElementChanges(changes)) return false;
 
     const actor = item?.parent;
@@ -780,13 +780,13 @@ export function scheduleVisionerRuleElementItemRefresh(
           ...refreshOptions,
         });
       } catch (error) {
-        warn('SF2e Visioner | Failed to process rule element update:', error);
+        warn('SF2e Sightlines | Failed to process rule element update:', error);
       }
     }, delayMs);
 
     return true;
   } catch (error) {
-    warn('SF2e Visioner | Failed to handle item update for rule elements:', error);
+    warn('SF2e Sightlines | Failed to handle item update for rule elements:', error);
     return false;
   }
 }
@@ -831,13 +831,13 @@ export function scheduleActorSenseChangeAvsRefresh(
         });
         await recalculateTokenIds(tokenIds);
       } catch (error) {
-        warn('SF2e Visioner | Failed to recalculate AVS after sense item change:', error);
+        warn('SF2e Sightlines | Failed to recalculate AVS after sense item change:', error);
       }
     }, delayMs);
 
     return true;
   } catch (error) {
-    warn('SF2e Visioner | Failed to schedule AVS sense item refresh:', error);
+    warn('SF2e Sightlines | Failed to schedule AVS sense item refresh:', error);
     return false;
   }
 }
@@ -864,19 +864,19 @@ export function handleActorSenseChangeItemEvent(
       }),
     };
   } catch (error) {
-    warn('SF2e Visioner | Failed to handle item sense change:', error);
+    warn('SF2e Sightlines | Failed to handle item sense change:', error);
     return { scheduled: false, reason: 'error' };
   }
 }
 
-export function handleVisionerRuleElementItemUpdate(
+export function handleSightlinesRuleElementItemUpdate(
   item,
   changes,
   options,
   userId,
   {
-    scheduleVisionerRuleElementItemRefresh:
-      scheduleItemRefresh = scheduleVisionerRuleElementItemRefresh,
+    scheduleSightlinesRuleElementItemRefresh:
+      scheduleItemRefresh = scheduleSightlinesRuleElementItemRefresh,
     warn = console.warn,
     ...scheduleOptions
   } = {},
@@ -892,7 +892,7 @@ export function handleVisionerRuleElementItemUpdate(
       }),
     };
   } catch (error) {
-    warn('SF2e Visioner | Failed to handle item update for rule elements:', error);
+    warn('SF2e Sightlines | Failed to handle item update for rule elements:', error);
     return { scheduled: false, reason: 'error' };
   }
 }

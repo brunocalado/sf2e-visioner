@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -47,7 +47,7 @@ export class EnhancedSneakOutcome {
       try {
         allowExtendedEndStates = game.settings.get(MODULE_ID, 'sneakAllowHiddenUndetectedEndPosition');
       } catch (err) {
-        console.warn('[SF2e Visioner] Error getting sneakAllowHiddenUndetectedEndPosition setting:', err);
+        console.warn('[SF2e Sightlines] Error getting sneakAllowHiddenUndetectedEndPosition setting:', err);
         allowExtendedEndStates = false;
       }
       const hasExtendedStates = allowExtendedEndStates && (visibilityState === 'hidden' || visibilityState === 'undetected');
@@ -168,7 +168,7 @@ export class EnhancedSneakOutcome {
           finalOutcome.stateTransitionError = transitionResult.error;
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Failed to apply position-aware state transition:', error);
+        console.warn('SF2e Sightlines | Failed to apply position-aware state transition:', error);
         finalOutcome.stateTransitionFailed = true;
         finalOutcome.stateTransitionError = error.message;
       }

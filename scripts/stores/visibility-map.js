@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -588,7 +588,7 @@ export async function setVisibilityMap(token, visibilityMap, options = {}) {
   if (!document) return;
   // Only GMs can update token documents
   if (!game.user.isGM) {
-    console.warn('SF2e Visioner | setVisibilityMap: Not GM, skipping visibility map update');
+    console.warn('SF2e Sightlines | setVisibilityMap: Not GM, skipping visibility map update');
     return;
   }
 
@@ -635,7 +635,7 @@ export async function setPerceptionProfileMap(token, profileMap, options = {}) {
   const document = getTokenDocument(token);
   if (!document) return;
   if (!game.user.isGM) {
-    console.warn('SF2e Visioner | setPerceptionProfileMap: Not GM, skipping visibility map update');
+    console.warn('SF2e Sightlines | setPerceptionProfileMap: Not GM, skipping visibility map update');
     return;
   }
 
@@ -698,7 +698,7 @@ async function applyVisibilitySideEffects(observer, target, state, options = {})
         removeAllEffects: true,
       });
     } catch (error) {
-      console.error('SF2e Visioner: Error removing off-guard effects:', error);
+      console.error('SF2e Sightlines: Error removing off-guard effects:', error);
     } finally {
       if (autoVisibilitySystem) {
         autoVisibilitySystem.setUpdatingEffects(false);
@@ -716,7 +716,7 @@ async function applyVisibilitySideEffects(observer, target, state, options = {})
 
     await updateEphemeralEffectsForVisibility(observer, target, state, options);
   } catch (error) {
-    console.error('SF2e Visioner: Error updating off-guard effects:', error);
+    console.error('SF2e Sightlines: Error updating off-guard effects:', error);
   } finally {
     // Always clear the flag, even if there was an error
     if (autoVisibilitySystem) {
@@ -938,7 +938,7 @@ export function getVisibility(observer, target, direction = 'observer_to_target'
     if (typeof observer === 'string') {
       observerToken = canvas.tokens.get(observer);
       if (!observerToken) {
-        console.warn(`SF2e Visioner: Observer token with ID '${observer}' not found`);
+        console.warn(`SF2e Sightlines: Observer token with ID '${observer}' not found`);
         return 'observed'; // Default to observed if token not found
       }
     }
@@ -946,7 +946,7 @@ export function getVisibility(observer, target, direction = 'observer_to_target'
     if (typeof target === 'string') {
       targetToken = canvas.tokens.get(target);
       if (!targetToken) {
-        console.warn(`SF2e Visioner: Target token with ID '${target}' not found`);
+        console.warn(`SF2e Sightlines: Target token with ID '${target}' not found`);
         return 'observed'; // Default to observed if token not found
       }
     }
@@ -960,7 +960,7 @@ export function getVisibility(observer, target, direction = 'observer_to_target'
     // Default: observer_to_target
     return getVisibilityBetweenWithAggregation(observerToken, targetToken);
   } catch (error) {
-    console.error('SF2e Visioner: Error in getVisibility function:', error);
+    console.error('SF2e Sightlines: Error in getVisibility function:', error);
     return 'observed'; // Default fallback value
   }
 }

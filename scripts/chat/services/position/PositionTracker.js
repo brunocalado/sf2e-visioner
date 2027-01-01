@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -73,7 +73,7 @@ export class PositionTracker {
       // Initialize dual system integration
       this._initialized = true;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to initialize SneakPositionTracker:', error);
+      console.warn('SF2e Sightlines | Failed to initialize SneakPositionTracker:', error);
       this._initialized = false;
     }
   }
@@ -204,19 +204,19 @@ export class PositionTracker {
           distance = this._calculateDistance(sneakingToken, observerToken);
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Distance calculation failed:', error);
+        console.warn('SF2e Sightlines | Distance calculation failed:', error);
       }
 
       try {
         hasLineOfSight = this._hasLineOfSight(sneakingToken, observerToken);
       } catch (error) {
-        console.warn('SF2e Visioner | Line of sight calculation failed:', error);
+        console.warn('SF2e Sightlines | Line of sight calculation failed:', error);
       }
 
       try {
         lightingConditions = this._getLightingConditions(observerToken);
       } catch (error) {
-        console.warn('SF2e Visioner | Lighting calculation failed:', error);
+        console.warn('SF2e Sightlines | Lighting calculation failed:', error);
       }
 
       const positionState = {
@@ -264,7 +264,7 @@ export class PositionTracker {
 
       return positionState;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to capture position state:', error);
+      console.warn('SF2e Sightlines | Failed to capture position state:', error);
       return this._createErrorState(timestamp, error);
     }
   }
@@ -300,7 +300,7 @@ export class PositionTracker {
       const dx = token1.center.x - token2.center.x;
       const dy = token1.center.y - token2.center.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      console.warn('SF2e Visioner | Using fallback distance calculation:', distance);
+      console.warn('SF2e Sightlines | Using fallback distance calculation:', distance);
       return distance;
     }
   }
@@ -345,7 +345,7 @@ export class PositionTracker {
       const dx = storedPosition.x - observerToken.center.x;
       const dy = storedPosition.y - observerToken.center.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      console.warn('SF2e Visioner | Using fallback distance calculation with stored position:', distance);
+      console.warn('SF2e Sightlines | Using fallback distance calculation with stored position:', distance);
       return distance;
     }
   }
@@ -376,12 +376,12 @@ export class PositionTracker {
       } else {
         // Fallback: assume line of sight exists
         console.warn(
-          'SF2e Visioner | No wall collision detection available, assuming line of sight',
+          'SF2e Sightlines | No wall collision detection available, assuming line of sight',
         );
         return true;
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Line of sight calculation failed:', error);
+      console.warn('SF2e Sightlines | Line of sight calculation failed:', error);
       return true; // Default to true if calculation fails
     }
   }
@@ -411,7 +411,7 @@ export class PositionTracker {
       // Return the light level directly from the calculator
       return lightLevelInfo.level; // Returns 'bright', 'dim', or 'darkness'
     } catch (error) {
-      console.warn('SF2e Visioner | Lighting calculation failed:', error);
+      console.warn('SF2e Sightlines | Lighting calculation failed:', error);
       return 'unknown';
     }
   }

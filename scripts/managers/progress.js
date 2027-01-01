@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,12 +12,12 @@ import { MODULE_ID, TOOLKIT_ID } from '../constants.js';
  * Lightweight progress overlay for long-running background tasks
  */
 
-export class VisionerProgress extends foundry.applications.api.ApplicationV2 {
+export class SightlinesProgress extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = {
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark'],
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.APPLYING_CHANGES'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.APPLYING_CHANGES'),
       icon: 'fas fa-spinner',
       resizable: false,
     },
@@ -37,8 +37,8 @@ export class VisionerProgress extends foundry.applications.api.ApplicationV2 {
   async _renderHTML(context, options) {
     const percent = this.total > 0 ? Math.floor((this.completed / this.total) * 100) : 0;
     return `
-      <div class="visioner-progress">
-        <div class="visioner-progress-text">
+      <div class="sightlines-progress">
+        <div class="sightlines-progress-text">
           <span>Working...</span>
           <span class="label">${this.completed}/${this.total} (${percent}%)</span>
         </div>
@@ -75,7 +75,7 @@ export class VisionerProgress extends foundry.applications.api.ApplicationV2 {
  */
 export async function runTasksWithProgress(title, tasks) {
   const total = Array.isArray(tasks) ? tasks.length : 0;
-  const overlay = new VisionerProgress(title, total);
+  const overlay = new SightlinesProgress(title, total);
   overlay.render(true);
   let completed = 0;
 

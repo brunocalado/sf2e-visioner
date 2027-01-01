@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,78 +17,78 @@ export function getSneakDisplayProperty(dialog, type, value, property) {
   const configs = {
     visibility: {
       observed: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.OBSERVED'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.OBSERVED'),
         icon: 'fas fa-eye',
         class: 'visibility-observed',
       },
       concealed: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.CONCEALED'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.CONCEALED'),
         icon: 'fas fa-cloud',
         class: 'visibility-concealed',
       },
       hidden: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.HIDDEN'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.HIDDEN'),
         icon: 'fas fa-user-secret',
         class: 'visibility-hidden',
       },
       undetected: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.UNDETECTED'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.UNDETECTED'),
         icon: 'fas fa-ghost',
         class: 'visibility-undetected',
       },
     },
     cover: {
       none: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.NO_COVER'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.NO_COVER'),
         icon: 'fas fa-shield-slash',
         class: 'cover-none',
       },
       lesser: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.LESSER_COVER'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.LESSER_COVER'),
         icon: 'fas fa-shield-alt',
         class: 'cover-lesser',
       },
       standard: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.STANDARD_COVER'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.STANDARD_COVER'),
         icon: 'fas fa-shield-alt',
         class: 'cover-standard',
       },
       greater: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.GREATER_COVER'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.GREATER_COVER'),
         icon: 'fas fa-shield',
         class: 'cover-greater',
       },
     },
     lighting: {
       bright: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.BRIGHT_LIGHT'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.BRIGHT_LIGHT'),
         icon: 'fas fa-sun',
         class: 'lighting-bright',
       },
       dim: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.DIM_LIGHT'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.DIM_LIGHT'),
         icon: 'fas fa-adjust',
         class: 'lighting-dim',
       },
       darkness: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.DARKNESS'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.DARKNESS'),
         icon: 'fas fa-moon',
         class: 'lighting-darkness',
       },
     },
     transition: {
       improved: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.IMPROVED'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.IMPROVED'),
         icon: 'fas fa-arrow-up',
         class: 'position-improved',
       },
       worsened: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.WORSENED'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.WORSENED'),
         icon: 'fas fa-arrow-down',
         class: 'position-worsened',
       },
       unchanged: {
-        label: game.i18n.localize('SF2E_VISIONER.BUTTONS.UNCHANGED'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.BUTTONS.UNCHANGED'),
         icon: 'fas fa-equals',
         class: 'position-unchanged',
       },

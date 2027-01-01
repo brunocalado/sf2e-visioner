@@ -1,10 +1,10 @@
 {
   "blur": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.BLUR.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.BLUR.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.BLUR.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.BLUR.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "overrideVisibility",
@@ -33,11 +33,11 @@
     ]
   },
   "revealingLight": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.REVEALING_LIGHT.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.REVEALING_LIGHT.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.REVEALING_LIGHT.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.REVEALING_LIGHT.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "conditionalState",
@@ -62,11 +62,11 @@
     ]
   },
   "cloudedFocus": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.CLOUDED_FOCUS.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.CLOUDED_FOCUS.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.CLOUDED_FOCUS.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.CLOUDED_FOCUS.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "modifyDetectionModes",
@@ -96,18 +96,18 @@
     ]
   },
   "thousandVisions": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.THOUSAND_VISIONS.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.THOUSAND_VISIONS.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.THOUSAND_VISIONS.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.THOUSAND_VISIONS.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "modifyActionQualification",
             "qualifications": {
               "seek": {
                 "ignoreConcealment": true,
-                "customMessage": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.MESSAGES.THOUSAND_VISIONS_ACTIVE"
+                "customMessage": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.MESSAGES.THOUSAND_VISIONS_ACTIVE"
               }
             },
             "range": 30,
@@ -129,11 +129,11 @@
     ]
   },
   "darkvisionConditional": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.DARKVISION_CONDITIONAL.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.DARKVISION_CONDITIONAL.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.DARKVISION_CONDITIONAL.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.DARKVISION_CONDITIONAL.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "predicate": ["lighting:dim", "lighting:darkness"],
         "operations": [
           {
@@ -152,11 +152,11 @@
     ]
   },
   "heavyPrecipitation": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.HEAVY_PRECIPITATION.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.HEAVY_PRECIPITATION.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.HEAVY_PRECIPITATION.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.HEAVY_PRECIPITATION.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "distanceBasedVisibility",
@@ -182,11 +182,11 @@
     ]
   },
   "thickFog": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.THICK_FOG.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.THICK_FOG.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.THICK_FOG.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.THICK_FOG.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "distanceBasedVisibility",
@@ -217,11 +217,11 @@
     ]
   },
   "mirrorImage": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.MIRROR_IMAGE.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.MIRROR_IMAGE.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.MIRROR_IMAGE.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.MIRROR_IMAGE.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "offGuardSuppression",
@@ -234,11 +234,11 @@
     ]
   },
   "coverIgnoring": {
-    "name": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.COVER_IGNORING.NAME",
-    "description": "SF2E_VISIONER.RULE_ELEMENTS.EFFECT.EXAMPLES.COVER_IGNORING.DESCRIPTION",
+    "name": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.COVER_IGNORING.NAME",
+    "description": "SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.EXAMPLES.COVER_IGNORING.DESCRIPTION",
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "adjustCover",

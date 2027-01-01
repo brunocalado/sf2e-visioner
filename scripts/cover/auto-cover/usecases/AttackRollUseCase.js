@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -295,7 +295,7 @@ class AttackRollUseCase extends BaseAutoCoverUseCase {
 
     const reason = visState.charAt(0).toUpperCase() + visState.slice(1);
     return {
-      slug: 'sf2e-visioner-off-guard',
+      slug: 'sf2e-sightlines-off-guard',
       label: `Off-Guard (${reason})`,
       modifier: -2,
       type: 'circumstance',
@@ -466,12 +466,12 @@ class AttackRollUseCase extends BaseAutoCoverUseCase {
     const label = String(
       modifier?.label ?? modifier?.name ?? modifier?.title ?? modifier?.source ?? '',
     ).toLowerCase();
-    const isVisionerOffGuard =
-      slug === 'sf2e-visioner-off-guard' ||
+    const isSightlinesOffGuard =
+      slug === 'sf2e-sightlines-off-guard' ||
       (slug.includes(MODULE_ID) && slug.includes('off-guard'));
     const isVisibilityOffGuard =
       label.includes('off-guard') && (label.includes('hidden') || label.includes('undetected'));
-    return isVisionerOffGuard || isVisibilityOffGuard;
+    return isSightlinesOffGuard || isVisibilityOffGuard;
   }
 
   _stripSuppressedOffGuardModifiers(container, attacker, target) {
@@ -617,16 +617,16 @@ class AttackRollUseCase extends BaseAutoCoverUseCase {
               try {
                 doc.updateSource({ [`flags.${MODULE_ID}.coverOverride`]: overrideData });
               } catch (e) {
-                console.warn('SF2e Visioner | Failed to update document source:', e);
+                console.warn('SF2e Sightlines | Failed to update document source:', e);
               }
             }
           } catch (e) {
-            console.warn('SF2e Visioner | Failed to store override info in message flags:', e);
+            console.warn('SF2e Sightlines | Failed to store override info in message flags:', e);
           }
         }
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to check cover override:', e);
+      console.warn('SF2e Sightlines | Failed to check cover override:', e);
     }
 
     try {
@@ -645,7 +645,7 @@ class AttackRollUseCase extends BaseAutoCoverUseCase {
         }
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Error storing rule element blocks:', e);
+      console.warn('SF2e Sightlines | Error storing rule element blocks:', e);
     }
 
     try {
@@ -706,7 +706,7 @@ class AttackRollUseCase extends BaseAutoCoverUseCase {
           );
           try {
             if (!attacker || !target) {
-              console.warn('SF2e Visioner | Could not resolve token objects for dialog override', {
+              console.warn('SF2e Sightlines | Could not resolve token objects for dialog override', {
                 hasAttacker: !!attacker,
                 hasTarget: !!target,
               });
@@ -714,7 +714,7 @@ class AttackRollUseCase extends BaseAutoCoverUseCase {
               this.autoCoverSystem.setDialogOverride(attacker, target, chosen, state);
             }
           } catch (e) {
-            console.warn('SF2e Visioner | Failed to set dialog override:', e);
+            console.warn('SF2e Sightlines | Failed to set dialog override:', e);
           }
 
           try {
@@ -795,7 +795,7 @@ class AttackRollUseCase extends BaseAutoCoverUseCase {
         },
       );
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to inject dialog cover UI via CoverUIManager:', e);
+      console.warn('SF2e Sightlines | Failed to inject dialog cover UI via CoverUIManager:', e);
     }
   }
 
@@ -880,7 +880,7 @@ class AttackRollUseCase extends BaseAutoCoverUseCase {
           const popupResult = await this.coverUIManager.showPopupAndApply(detected, manualCover);
           chosen = manualCover !== 'none' ? manualCover : popupResult?.chosen;
         } catch (e) {
-          console.warn('SF2e Visioner | Popup error (delegated):', e);
+          console.warn('SF2e Sightlines | Popup error (delegated):', e);
         }
 
         // If popup was used and a choice was made, use it; otherwise, use detected state

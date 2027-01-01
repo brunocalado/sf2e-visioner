@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ export class PointOutWarningDialog extends foundry.applications.api.ApplicationV
     id: 'pv-point-out-warning',
     tag: 'div',
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.POINT_OUT_ACTION'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.POINT_OUT_ACTION'),
       icon: 'fas fa-hand-point-right',
       resizable: false,
     },
@@ -134,7 +134,7 @@ export function showPointOutWarningDialog(isGM = false) {
       app.setResolver(resolve);
       app.render(true);
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to open Point Out warning dialog:', e);
+      console.warn('SF2e Sightlines | Failed to open Point Out warning dialog:', e);
       resolve(false);
     }
   });

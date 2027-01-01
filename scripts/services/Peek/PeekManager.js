@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -91,7 +91,7 @@ export class PeekManager {
   _requestDoorPeekApproval(token, doorDoc, mouse) {
     if (!this._approvalRequester || !token?.document?.id || !doorDoc?.id) {
       globalThis.ui?.notifications?.warn?.(
-        globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.APPROVAL_UNAVAILABLE') ??
+        globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.APPROVAL_UNAVAILABLE') ??
           'GM approval is unavailable.',
       );
       return false;
@@ -103,13 +103,13 @@ export class PeekManager {
     });
     if (!answer) {
       globalThis.ui?.notifications?.warn?.(
-        globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.APPROVAL_UNAVAILABLE') ??
+        globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.APPROVAL_UNAVAILABLE') ??
           'GM approval is unavailable.',
       );
       return false;
     }
     globalThis.ui?.notifications?.info?.(
-      globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.APPROVAL_REQUESTED') ??
+      globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.APPROVAL_REQUESTED') ??
         'Door peek approval requested.',
     );
     const request = { token, doorDoc, mouse: mouse ? { x: mouse.x, y: mouse.y } : null };
@@ -125,14 +125,14 @@ export class PeekManager {
     if (!this._pendingDoorApprovals.delete(request)) return false;
     if (approved === undefined) {
       globalThis.ui?.notifications?.warn?.(
-        globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.APPROVAL_UNAVAILABLE') ??
+        globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.APPROVAL_UNAVAILABLE') ??
           'GM approval is unavailable.',
       );
       return false;
     }
     if (!approved) {
       globalThis.ui?.notifications?.warn?.(
-        globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.APPROVAL_DENIED') ??
+        globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.APPROVAL_DENIED') ??
           'Door peek denied by GM.',
       );
       return false;
@@ -185,7 +185,7 @@ export class PeekManager {
       );
       if (blocked) {
         globalThis.ui?.notifications?.warn?.(
-          globalThis.game?.i18n?.localize?.('SF2E_VISIONER.PEEK.BLOCKED_BY_GM') ??
+          globalThis.game?.i18n?.localize?.('SF2E_SIGHTLINES.PEEK.BLOCKED_BY_GM') ??
             'Peeking is temporarily blocked by the GM.',
         );
       }

@@ -5,7 +5,7 @@ An observer can ignore that source without ignoring walls, dim light, or other s
 
 ```json
 {
-  "key": "SF2eVisionerEffect",
+  "key": "SF2eSightlinesEffect",
   "operations": [{
     "type": "ignoreVisibilitySources",
     "sourceTags": ["smoke"],
@@ -24,5 +24,5 @@ effects cannot make a creature observed or concealed through a sight-blocking wa
 Explicit manual GM overrides retain their existing behavior.
 
 **AVS Concealment** regions model concealment along a sight ray.
-**Visioner Visibility** regions apply configured visibility states on selected
+**Sightlines Visibility** regions apply configured visibility states on selected
 region events. Both invalidate automatic visibility when their configuration changes.

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -424,7 +424,7 @@ export class OverrideValidationManager {
             indicator.show(filtered, moverName, movedId, { pulse: false });
           }
         } catch (e) {
-          console.warn('SF2e Visioner | Failed to update awareness indicator:', e);
+          console.warn('SF2e Sightlines | Failed to update awareness indicator:', e);
         }
       }
     }
@@ -568,7 +568,7 @@ export class OverrideValidationManager {
         });
       }
     } catch (errTarget) {
-      console.warn('[SF2e Visioner] OVERRIDE SCAN (as target) error', errTarget);
+      console.warn('[SF2e Sightlines] OVERRIDE SCAN (as target) error', errTarget);
     }
 
     try {
@@ -610,7 +610,7 @@ export class OverrideValidationManager {
         });
       }
     } catch (errObserver) {
-      console.warn('[SF2e Visioner] OVERRIDE SCAN (as observer) error', errObserver);
+      console.warn('[SF2e Sightlines] OVERRIDE SCAN (as observer) error', errObserver);
     }
 
     const invalidOverrides = [];
@@ -1128,7 +1128,7 @@ export class OverrideValidationManager {
       return result;
     } catch (error) {
       flushPerf({ reason: 'error', error: error?.message ?? String(error) });
-      console.warn('SF2e Visioner | Error validating override:', error);
+      console.warn('SF2e Sightlines | Error validating override:', error);
       return null;
     }
   }
@@ -1236,7 +1236,7 @@ export class OverrideValidationManager {
         indicator.hide(true);
       }
     } catch (err) {
-      console.warn('SF2e Visioner | Failed to show indicator, falling back to dialog:', err);
+      console.warn('SF2e Sightlines | Failed to show indicator, falling back to dialog:', err);
       try {
         const { OverrideValidationDialog } = await import(
           '../../../ui/OverrideValidationDialog.js'
@@ -1247,7 +1247,7 @@ export class OverrideValidationManager {
           lastMoved || movedTokenId || null,
         );
       } catch (error) {
-        console.error('SF2e Visioner | Error showing override validation dialog:', error);
+        console.error('SF2e Sightlines | Error showing override validation dialog:', error);
       }
     }
   }
@@ -1285,7 +1285,7 @@ export class OverrideValidationManager {
         timestamp: Date.now(),
       };
     } catch (error) {
-      console.error('SF2e Visioner | Error validating override:', error);
+      console.error('SF2e Sightlines | Error validating override:', error);
       return null;
     }
   }

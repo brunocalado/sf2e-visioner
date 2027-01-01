@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -13,8 +13,8 @@ import { resolveLedgeElevation, isLedgeWall, LEDGE_ELEVATION_FLAG, LEDGE_FLAG } 
 export function ledgeBadgeText(wallDoc) {
   if (!isLedgeWall(wallDoc)) return null;
   const elevation = resolveLedgeElevation(wallDoc);
-  if (elevation === null) return game.i18n.localize('SF2E_VISIONER.UI.WALL_LEDGE_BADGE_AUTO');
-  return game.i18n.format('SF2E_VISIONER.UI.WALL_LEDGE_BADGE', { elevation });
+  if (elevation === null) return game.i18n.localize('SF2E_SIGHTLINES.UI.WALL_LEDGE_BADGE_AUTO');
+  return game.i18n.format('SF2E_SIGHTLINES.UI.WALL_LEDGE_BADGE', { elevation });
 }
 
 function drawBadgeBackground(background, text, scale) {
@@ -151,7 +151,7 @@ function safeRefreshAllLedgeBadges() {
   try {
     refreshAllLedgeBadges();
   } catch (error) {
-    console.warn('[SF2e Visioner] Failed to refresh ledge wall badges:', error);
+    console.warn('[SF2e Sightlines] Failed to refresh ledge wall badges:', error);
   }
 }
 
@@ -160,7 +160,7 @@ export function registerLedgeWallBadgeHooks() {
     try {
       syncLedgeWallBadge(wall, { show: currentBadgeWallIds().has(wall.id) });
     } catch (error) {
-      console.warn('[SF2e Visioner] Failed to sync ledge wall badge:', error);
+      console.warn('[SF2e Sightlines] Failed to sync ledge wall badge:', error);
     }
   });
   Hooks.on('updateWall', (wallDoc, changes) => {

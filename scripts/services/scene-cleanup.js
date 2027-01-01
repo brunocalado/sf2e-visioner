@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import { legacyVisibilityToProfile } from '../visibility/perception-profile.js';
  */
 export async function cleanupDeletedToken(tokenDoc) {
   if (!tokenDoc?.id) {
-    console.warn('SF2e Visioner: cleanupDeletedToken called with invalid tokenDoc:', tokenDoc);
+    console.warn('SF2e Sightlines: cleanupDeletedToken called with invalid tokenDoc:', tokenDoc);
     return;
   }
 
@@ -76,7 +76,7 @@ export async function cleanupDeletedToken(tokenDoc) {
         updates.push(patch);
       } catch (tokenError) {
         console.warn(
-          `SF2e Visioner: Error processing token ${token?.name || 'unknown'} during cleanup:`,
+          `SF2e Sightlines: Error processing token ${token?.name || 'unknown'} during cleanup:`,
           tokenError,
         );
         continue; // Skip this token and continue with others
@@ -99,7 +99,7 @@ export async function cleanupDeletedToken(tokenDoc) {
       }
     } catch (_) {}
   } catch (error) {
-    console.error('SF2e Visioner: Error cleaning up data for deleted token:', error);
+    console.error('SF2e Sightlines: Error cleaning up data for deleted token:', error);
   }
 }
 
@@ -162,7 +162,7 @@ export async function restoreDeletedTokenMaps(tokenDoc) {
 
     return updates.length > 0;
   } catch (e) {
-    console.warn('SF2e Visioner: Failed to restore deleted token maps', e);
+    console.warn('SF2e Sightlines: Failed to restore deleted token maps', e);
     return false;
   }
 }

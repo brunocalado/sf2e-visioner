@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -458,9 +458,9 @@ export class SeekDialogAdapter {
         // First, add all precise senses
         for (const [senseType, range] of Object.entries(capabilities.precise)) {
             const senseConfig = SPECIAL_SENSES[senseType] || {
-                label: `SF2E_VISIONER.SENSES.${senseType.toUpperCase()}`,
+                label: `SF2E_SIGHTLINES.SENSES.${senseType.toUpperCase()}`,
                 icon: 'fas fa-eye',
-                description: `SF2E_VISIONER.SENSES.${senseType.toUpperCase()}_DESC`,
+                description: `SF2E_SIGHTLINES.SENSES.${senseType.toUpperCase()}_DESC`,
             };
             allSenses.push({
                 type: senseType,
@@ -475,9 +475,9 @@ export class SeekDialogAdapter {
         if (includeVision && caps?.hasVision && !caps?.isBlinded) {
             if (!allSenses.some(s => s.type === 'vision')) {
                 const senseConfig = SPECIAL_SENSES.vision || {
-                    label: 'SF2E_VISIONER.SPECIAL_SENSES.vision',
+                    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.vision',
                     icon: 'fas fa-eye',
-                    description: 'SF2E_VISIONER.SPECIAL_SENSES.vision_description',
+                    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.vision_description',
                 };
                 allSenses.push({
                     type: 'vision',
@@ -496,9 +496,9 @@ export class SeekDialogAdapter {
             const existingPrecise = allSenses.find(s => s.type === senseType && s.isPrecise);
             if (!existingPrecise) {
                 const senseConfig = SPECIAL_SENSES[senseType] || {
-                    label: `SF2E_VISIONER.SENSES.${senseType.toUpperCase()}`,
+                    label: `SF2E_SIGHTLINES.SENSES.${senseType.toUpperCase()}`,
                     icon: 'fas fa-wave-square',
-                    description: `SF2E_VISIONER.SENSES.${senseType.toUpperCase()}_DESC`,
+                    description: `SF2E_SIGHTLINES.SENSES.${senseType.toUpperCase()}_DESC`,
                 };
                 allSenses.push({
                     type: senseType,
@@ -523,9 +523,9 @@ export class SeekDialogAdapter {
             const existingHearing = allSenses.find(s => s.type === 'hearing');
             if (!existingHearing) {
                 const hearingConfig = SPECIAL_SENSES.hearing || {
-                    label: 'SF2E_VISIONER.SPECIAL_SENSES.hearing',
+                    label: 'SF2E_SIGHTLINES.SPECIAL_SENSES.hearing',
                     icon: 'fas fa-volume-up',
-                    description: 'SF2E_VISIONER.SPECIAL_SENSES.hearing_description',
+                    description: 'SF2E_SIGHTLINES.SPECIAL_SENSES.hearing_description',
                 };
                 allSenses.push({
                     type: 'hearing',
@@ -542,9 +542,9 @@ export class SeekDialogAdapter {
             const existingEcho = allSenses.find(s => s.type === 'echolocation');
             if (!existingEcho) {
                 const echolocationConfig = SPECIAL_SENSES.echolocation || {
-                    label: 'SF2E_VISIONER.SENSES.ECHOLOCATION',
+                    label: 'SF2E_SIGHTLINES.SENSES.ECHOLOCATION',
                     icon: 'fas fa-broadcast-tower',
-                    description: 'SF2E_VISIONER.SENSES.ECHOLOCATION_DESC',
+                    description: 'SF2E_SIGHTLINES.SENSES.ECHOLOCATION_DESC',
                 };
                 allSenses.push({
                     type: 'echolocation',

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,7 +12,7 @@ import { scheduleCanvasPerceptionUpdate } from '../../helpers/perception-refresh
 export class DistanceBasedVisibility {
   static async applyDistanceBasedVisibility(operation, subjectToken) {
     if (!subjectToken) {
-      console.warn('SF2e Visioner | No subject token provided to applyDistanceBasedVisibility');
+      console.warn('SF2e Sightlines | No subject token provided to applyDistanceBasedVisibility');
       return;
     }
 
@@ -27,7 +27,7 @@ export class DistanceBasedVisibility {
     } = operation;
 
     if (!distanceBands || distanceBands.length === 0) {
-      console.warn('SF2e Visioner | distanceBasedVisibility requires distanceBands array');
+      console.warn('SF2e Sightlines | distanceBasedVisibility requires distanceBands array');
       return;
     }
 
@@ -41,12 +41,12 @@ export class DistanceBasedVisibility {
       predicate,
     });
 
-    if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateForTokens) {
-      await window.sf2eVisioner.services.autoVisibilitySystem.recalculateForTokens([
+    if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateForTokens) {
+      await window.sf2eSightlines.services.autoVisibilitySystem.recalculateForTokens([
         subjectToken.id,
       ]);
-    } else if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll) {
-      await window.sf2eVisioner.services.autoVisibilitySystem.recalculateAll();
+    } else if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll) {
+      await window.sf2eSightlines.services.autoVisibilitySystem.recalculateAll();
     } else if (canvas?.perception) {
       scheduleCanvasPerceptionUpdate({ refreshVision: true, refreshOcclusion: true });
     }

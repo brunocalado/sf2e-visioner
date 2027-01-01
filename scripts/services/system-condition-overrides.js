@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -202,7 +202,7 @@ export async function syncSystemConditionOverridesForToken(token, deps = {}) {
   const enemies = resolveEnemies(token);
 
   // A standalone (GM-applied, not effect-granted) system condition is consumed:
-  // converted into a permanent Visioner override and then removed, so the actor-wide
+  // converted into a permanent Sightlines override and then removed, so the actor-wide
   // condition no longer blocks core detection for observers that should see it.
   const removable = state ? getRemovableConditions(token.actor) : [];
   const consuming = removable.length > 0 && enemies.length > 0;

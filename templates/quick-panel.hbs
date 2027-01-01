@@ -1,7 +1,7 @@
-<div class="sf2e-visioner-quick-panel">
+<div class="sf2e-sightlines-quick-panel">
   <div class="qp-row">
     <section class="qp-group">
-      <h3 class="sf-label">{{localize 'SF2E_VISIONER.UI.VISIBILITY_LEGEND'}}</h3>
+      <h3 class="sf-label">{{localize 'SF2E_SIGHTLINES.UI.VISIBILITY_LEGEND'}}</h3>
       <div class="pv-state-picker">
         {{#each visibilityStates as |s|}}
           <button type="button" class="sf-btn is-quiet is-icon is-small pv-state-option {{s.cssClass}}" data-action="setVisibility" data-state="{{s.key}}" data-tooltip="{{s.label}}" aria-label="{{s.label}}"><i class="{{s.icon}}" inert></i></button>
@@ -9,7 +9,7 @@
       </div>
     </section>
     <section class="qp-group">
-      <h3 class="sf-label">{{localize 'SF2E_VISIONER.UI.COVER_LEGEND'}}</h3>
+      <h3 class="sf-label">{{localize 'SF2E_SIGHTLINES.UI.COVER_LEGEND'}}</h3>
       <div class="pv-state-picker">
         {{#each coverStates as |s|}}
           <button type="button" class="sf-btn is-quiet is-icon is-small pv-state-option {{s.cssClass}}" data-action="setCover" data-state="{{s.key}}" data-tooltip="{{s.label}}" aria-label="{{s.label}}"><i class="{{s.icon}}" inert></i></button>
@@ -22,28 +22,28 @@
     <section class="qp-group">
       <div class="qp-readout"><i class="fas fa-user-check" inert></i> <span class="qp-count">{{selCount}}</span></div>
       <div class="pv-state-picker">
-        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="selectParty" data-tooltip="{{localize 'SF2E_VISIONER.UI.SELECT_ALL_PARTY'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SELECT_ALL_PARTY'}}"><i class="fas fa-face-smile-halo" inert></i></button>
-        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="selectEnemies" data-tooltip="{{localize 'SF2E_VISIONER.UI.SELECT_ALL_ENEMIES'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SELECT_ALL_ENEMIES'}}"><i class="fas fa-face-angry-horns" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="selectParty" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SELECT_ALL_PARTY'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SELECT_ALL_PARTY'}}"><i class="fas fa-face-smile-halo" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="selectEnemies" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SELECT_ALL_ENEMIES'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SELECT_ALL_ENEMIES'}}"><i class="fas fa-face-angry-horns" inert></i></button>
       </div>
     </section>
     <section class="qp-group">
       <h3 class="sf-label">Mode</h3>
       <div class="pv-state-picker">
         <span class="qp-mode" data-tooltip="{{#if modeIsObserver}}Observer Mode: How selected tokens treat the targets{{else}}Target Mode: How the targets treat selected tokens{{/if}}">{{#if modeIsObserver}}Observer{{else}}Target{{/if}}</span>
-        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="toggleMode" data-tooltip="{{localize 'SF2E_VISIONER.UI.SWAP_MODE'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SWAP_MODE'}}"><i class="fas fa-arrows-rotate" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="toggleMode" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SWAP_MODE'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SWAP_MODE'}}"><i class="fas fa-arrows-rotate" inert></i></button>
       </div>
     </section>
     <section class="qp-group">
       <div class="qp-readout"><i class="fas fa-bullseye" inert></i> <span class="qp-count">{{tgtCount}}</span></div>
       <div class="pv-state-picker">
-        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="targetParty" data-tooltip="{{localize 'SF2E_VISIONER.UI.TARGET_ALL_PARTY'}}" aria-label="{{localize 'SF2E_VISIONER.UI.TARGET_ALL_PARTY'}}"><i class="fas fa-face-smile-halo" inert></i></button>
-        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="targetEnemies" data-tooltip="{{localize 'SF2E_VISIONER.UI.TARGET_ALL_ENEMIES'}}" aria-label="{{localize 'SF2E_VISIONER.UI.TARGET_ALL_ENEMIES'}}"><i class="fas fa-face-angry-horns" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="targetParty" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.TARGET_ALL_PARTY'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.TARGET_ALL_PARTY'}}"><i class="fas fa-face-smile-halo" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="targetEnemies" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.TARGET_ALL_ENEMIES'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.TARGET_ALL_ENEMIES'}}"><i class="fas fa-face-angry-horns" inert></i></button>
       </div>
     </section>
     <section class="qp-group">
       <h3 class="sf-label">Clear</h3>
       <div class="pv-state-picker">
-        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="clearAll" data-tooltip="{{localize 'SF2E_VISIONER.UI.CLEAR_ALL_SELECTIONS'}}" aria-label="{{localize 'SF2E_VISIONER.UI.CLEAR_ALL_SELECTIONS'}}"><i class="fas fa-trash" inert></i></button>
+        <button type="button" class="sf-btn is-quiet is-icon is-small" data-action="clearAll" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.CLEAR_ALL_SELECTIONS'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.CLEAR_ALL_SELECTIONS'}}"><i class="fas fa-trash" inert></i></button>
       </div>
     </section>
   </div>

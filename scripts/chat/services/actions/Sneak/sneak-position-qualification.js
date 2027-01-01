@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -65,7 +65,7 @@ async function applyRuleElementQualification({
       endQualifies: endCheck.endQualifies,
     };
   } catch (err) {
-    console.warn('SF2e Visioner | Error checking rule element qualifications:', err);
+    console.warn('SF2e Sightlines | Error checking rule element qualifications:', err);
     return { startQualifies, endQualifies };
   }
 }

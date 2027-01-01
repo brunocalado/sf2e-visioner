@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -70,7 +70,7 @@ export class CoverOverride {
 
       await SourceTracker.addSourceToState(defenderToken, 'cover', sourceData, attackerToken.id);
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to set cover state:', error);
+      console.warn('SF2e Sightlines | Failed to set cover state:', error);
     }
   }
 

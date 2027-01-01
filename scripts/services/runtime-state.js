@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,11 +12,11 @@ export function getRuntimeState({ create = true } = {}) {
     if (!create) return null;
     root.game = {};
   }
-  if (!root.game.sf2eVisioner) {
+  if (!root.game.sf2eSightlines) {
     if (!create) return null;
-    root.game.sf2eVisioner = {};
+    root.game.sf2eSightlines = {};
   }
-  return root.game.sf2eVisioner;
+  return root.game.sf2eSightlines;
 }
 
 export function getRuntimeFlag(key) {

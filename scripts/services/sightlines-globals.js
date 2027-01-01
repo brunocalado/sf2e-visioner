@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -9,27 +9,27 @@
 /**
  * Expose compatibility globals used by rule elements and integrations.
  *
- * Other startup helpers may attach their own state under window.sf2eVisioner,
+ * Other startup helpers may attach their own state under window.sf2eSightlines,
  * so always merge into the existing object instead of replacing it.
  */
-export function exposeVisionerGlobals({ autoVisibilitySystem, AuraVisibility } = {}) {
+export function exposeSightlinesGlobals({ autoVisibilitySystem, AuraVisibility } = {}) {
   const root = (globalThis.window ?? globalThis);
-  root.sf2eVisioner = root.sf2eVisioner || {};
+  root.sf2eSightlines = root.sf2eSightlines || {};
 
   if (autoVisibilitySystem) {
-    root.sf2eVisioner.services = root.sf2eVisioner.services || {};
-    root.sf2eVisioner.services.autoVisibilitySystem = autoVisibilitySystem;
+    root.sf2eSightlines.services = root.sf2eSightlines.services || {};
+    root.sf2eSightlines.services.autoVisibilitySystem = autoVisibilitySystem;
   }
 
   if (AuraVisibility) {
-    root.sf2eVisioner.ruleElements = root.sf2eVisioner.ruleElements || {};
-    root.sf2eVisioner.ruleElements.AuraVisibility = AuraVisibility;
+    root.sf2eSightlines.ruleElements = root.sf2eSightlines.ruleElements || {};
+    root.sf2eSightlines.ruleElements.AuraVisibility = AuraVisibility;
   }
 
-  return root.sf2eVisioner;
+  return root.sf2eSightlines;
 }
 
-export async function exposeVisionerGlobalsAsync({
+export async function exposeSightlinesGlobalsAsync({
   autoVisibilitySystem,
   AuraVisibility,
   loadAutoVisibilitySystem,
@@ -39,7 +39,7 @@ export async function exposeVisionerGlobalsAsync({
     resolvedAutoVisibilitySystem = await loadAutoVisibilitySystem();
   }
 
-  return exposeVisionerGlobals({
+  return exposeSightlinesGlobals({
     autoVisibilitySystem: resolvedAutoVisibilitySystem,
     AuraVisibility,
   });

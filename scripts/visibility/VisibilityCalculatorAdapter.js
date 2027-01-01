@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -548,7 +548,7 @@ function checkRegionConcealment(observerPosition, targetPosition, observer = nul
     );
     return result;
   } catch (error) {
-    console.error('SF2e Visioner | Error checking region concealment:', error);
+    console.error('SF2e Sightlines | Error checking region concealment:', error);
     return false;
   }
 }
@@ -815,7 +815,7 @@ const doesLinePassThroughDarkness = (
 
     return { passesThroughDarkness: false, maxDarknessRank: 0 };
   } catch (error) {
-    console.error('SF2e Visioner | Error in doesLinePassThroughDarkness:', error);
+    console.error('SF2e Sightlines | Error in doesLinePassThroughDarkness:', error);
     return { passesThroughDarkness: false, maxDarknessRank: 0 };
   }
 };
@@ -936,7 +936,7 @@ const checkSingleRayForDarkness = (ray) => {
             }
           }
         } catch (error) {
-          console.error('SF2e Visioner | Ray intersection failed:', {
+          console.error('SF2e Sightlines | Ray intersection failed:', {
             id: light.id,
             error: error.message,
             errorType: error.constructor.name,
@@ -949,7 +949,7 @@ const checkSingleRayForDarkness = (ray) => {
         return intersects;
       });
     } catch (error) {
-      console.error('SF2e Visioner | Error filtering light sources:', error);
+      console.error('SF2e Sightlines | Error filtering light sources:', error);
     }
 
     // Check for darkness effects along the ray
@@ -1022,7 +1022,7 @@ const checkSingleRayForDarkness = (ray) => {
       darknessEffects,
     };
   } catch (error) {
-    console.error('SF2e Visioner | Error checking single ray darkness:', error);
+    console.error('SF2e Sightlines | Error checking single ray darkness:', error);
     return { passesThroughDarkness: false, maxDarknessRank: 0, darknessEffects: [] };
   }
 };
@@ -1063,7 +1063,7 @@ const rayIntersectsShape = (ray, shape) => {
 
     return false;
   } catch (error) {
-    console.error('SF2e Visioner | Error checking ray-shape intersection:', {
+    console.error('SF2e Sightlines | Error checking ray-shape intersection:', {
       error: error.message,
       hasShape: !!shape,
       hasPoints: !!shape?.points,
@@ -1232,7 +1232,7 @@ const rayIntersectsCircle = (ray, centerX, centerY, radius) => {
 
     return distToCenter <= radius;
   } catch (error) {
-    console.error('SF2e Visioner | Error checking ray-circle intersection:', {
+    console.error('SF2e Sightlines | Error checking ray-circle intersection:', {
       error: error.message,
       centerX,
       centerY,

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,16 +7,16 @@
  */
 
 /*
- * The tokens, the state colours and what Visioner draws outside its own windows.
+ * The tokens, the state colours and what Sightlines draws outside its own windows.
  *
  * Three decisions behind this file:
  *
  * The state colours are global, the interface colours are not. A visibility or cover state is
  * also drawn on the canvas, in the Token HUD, in chat messages and in Foundry's own Tile and
  * Token windows, so --visibility-* and --cover-* live on :root. Everything else comes from the
- * tokens of SF2e Toolkit, which exist only inside .sf2e-toolkit, so that Visioner never
+ * tokens of SF2e Toolkit, which exist only inside .sf2e-toolkit, so that Sightlines never
  * recolours a window of Foundry or of another module. Scoping the states too would leave them
- * without a colour in those places. An element Visioner adds outside its windows needs both
+ * without a colour in those places. An element Sightlines adds outside its windows needs both
  * classes: the toolkit's, or the shared tokens are undefined in it, and the module's, or no rule
  * here reaches it.
  *
@@ -68,19 +68,19 @@
 }
 
 /* The window itself. Some dialogs carry the module class on the content element, not the window */
-.sf2e-visioner .window-header {
+.sf2e-sightlines .window-header {
   background: var(--bg-panel);
   color: var(--text-1);
   border-bottom: 1px solid var(--border-divider);
 }
 
-.sf2e-visioner .window-content,
-.window-content.sf2e-visioner {
+.sf2e-sightlines .window-content,
+.window-content.sf2e-sightlines {
   background: var(--bg-app);
   color: var(--text-2);
 }
 
-.sf2e-visioner {
+.sf2e-sightlines {
   /* Visibility state indicators */
   .visibility-observed {
     color: var(--visibility-observed);
@@ -123,7 +123,7 @@
   .pv-state-picker { display: inline-flex; align-items: center; gap: 2px; }
 
   /* Quick panel: a palette of small buttons */
-  .sf2e-visioner-quick-panel {
+  .sf2e-sightlines-quick-panel {
     display: grid;
     gap: 12px;
 
@@ -137,9 +137,9 @@
   }
 
   /* The bar for a long run of updates */
-  .visioner-progress { display: grid; gap: 8px; }
-  .visioner-progress-text { display: flex; justify-content: space-between; color: var(--text-1); font-size: 14px; }
-  .visioner-progress-text .label { color: var(--text-2); font-family: var(--font-data); }
+  .sightlines-progress { display: grid; gap: 8px; }
+  .sightlines-progress-text { display: flex; justify-content: space-between; color: var(--text-1); font-size: 14px; }
+  .sightlines-progress-text .label { color: var(--text-2); font-family: var(--font-data); }
 
   /* A visibility or cover state is an icon and its name; the state's colour is on the icon and
      a wash behind it. .pv-state-chip shows a state, .pv-state-option is a button that picks one. */
@@ -199,13 +199,13 @@
   .sf-row.row-hover { background: var(--bg-callout); box-shadow: inset 3px 0 0 var(--text-2); }
 
   .sf-row.is-applied .pv-name { color: var(--text-3); }
-} /* End .sf2e-visioner scope */
+} /* End .sf2e-sightlines scope */
 
-/* What Visioner hangs on the page, outside any window: tooltips, badges, indicators, notices.
+/* What Sightlines hangs on the page, outside any window: tooltips, badges, indicators, notices.
    Each root carries the module class itself, never the page or the chat log. */
-.sf2e-visioner.pv-float,
-.sf2e-visioner .pv-float,
-#sf2e-visioner-floating-qp {
+.sf2e-sightlines.pv-float,
+.sf2e-sightlines .pv-float,
+#sf2e-sightlines-floating-qp {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -215,17 +215,17 @@
 }
 
 /* A state or a sense beside a token on the map: one icon, with the state's colour on it alone */
-.sf2e-visioner .pv-state-badge {
+.sf2e-sightlines .pv-state-badge {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--sf2e-visioner-tooltip-badge-width, 24px);
-  height: var(--sf2e-visioner-tooltip-badge-height, 20px);
+  width: var(--sf2e-sightlines-tooltip-badge-width, 24px);
+  height: var(--sf2e-sightlines-tooltip-badge-height, 20px);
 
   > i {
     color: var(--pv-state, var(--text-2));
-    font-size: var(--sf2e-visioner-tooltip-icon-size, 14px);
+    font-size: var(--sf2e-sightlines-tooltip-icon-size, 14px);
     line-height: 1;
   }
 
@@ -234,7 +234,7 @@
     right: -2px;
     bottom: -2px;
     color: var(--text-2);
-    font-size: calc(var(--sf2e-visioner-tooltip-icon-size, 14px) * 0.5);
+    font-size: calc(var(--sf2e-sightlines-tooltip-icon-size, 14px) * 0.5);
   }
 
   > .pv-badge-suppressed {
@@ -256,7 +256,7 @@
   }
 }
 
-.sf2e-visioner .pv-factor-tooltip {
+.sf2e-sightlines .pv-factor-tooltip {
   padding: 8px;
   font-size: 12px;
   line-height: 1.35;
@@ -267,7 +267,7 @@
 
 /* The manager's button beside the map, for a GM who turned off the one in the Token HUD.
    It is dragged by its left and top. */
-.sf2e-visioner-floating-button.pv-float {
+.sf2e-sightlines-floating-button.pv-float {
   position: fixed;
   top: 50%;
   left: 10px;
@@ -286,7 +286,7 @@
 }
 
 /* The minimized quick panel. It hangs on the body and is dragged by its left and top. */
-#sf2e-visioner-floating-qp {
+#sf2e-sightlines-floating-qp {
   position: fixed;
   z-index: 10000;
   display: grid;
@@ -296,7 +296,7 @@
   cursor: pointer;
 }
 
-#sf2e-visioner-gm-observer-indicator {
+#sf2e-sightlines-gm-observer-indicator {
   position: fixed;
   top: 4.25rem;
   left: 50%;
@@ -320,31 +320,31 @@
   will-change: transform;
 }
 
-#sf2e-visioner-gm-observer-indicator.dragging {
+#sf2e-sightlines-gm-observer-indicator.dragging {
   cursor: grabbing;
 }
 
-#sf2e-visioner-gm-observer-indicator:hover,
-#sf2e-visioner-gm-observer-indicator:focus-visible {
+#sf2e-sightlines-gm-observer-indicator:hover,
+#sf2e-sightlines-gm-observer-indicator:focus-visible {
   background: var(--bg-raised);
 }
 
 @media (max-width: 700px) {
-  #sf2e-visioner-gm-observer-indicator {
+  #sf2e-sightlines-gm-observer-indicator {
     top: 3.65rem;
   }
 }
 
 /* The cover controls in Foundry's Tile Config, where the shared tokens do not exist: the state
    colours reach it from :root, and the grey of "automatic" is written here. */
-.sf2e-visioner-tile-cover-settings .form-group {
+.sf2e-sightlines-tile-cover-settings .form-group {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
 }
 
-.sf2e-visioner-tile-cover-settings .cover-override-buttons {
+.sf2e-sightlines-tile-cover-settings .cover-override-buttons {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -354,7 +354,7 @@
   margin-top: 4px;
 }
 
-.sf2e-visioner-tile-cover-settings .visioner-icon-btn {
+.sf2e-sightlines-tile-cover-settings .sightlines-icon-btn {
   --pvv-tile-cover-color: #9ca3af;
   --pvv-tile-cover-bg: rgba(156, 163, 175, 0.14);
   flex: 0 0 42px;
@@ -374,58 +374,58 @@
   cursor: pointer;
 }
 
-.sf2e-visioner-tile-cover-settings .visioner-icon-btn[data-cover-override='none'] {
+.sf2e-sightlines-tile-cover-settings .sightlines-icon-btn[data-cover-override='none'] {
   --pvv-tile-cover-color: var(--cover-none);
   --pvv-tile-cover-bg: var(--cover-none-bg);
 }
 
-.sf2e-visioner-tile-cover-settings .visioner-icon-btn[data-cover-override='lesser'] {
+.sf2e-sightlines-tile-cover-settings .sightlines-icon-btn[data-cover-override='lesser'] {
   --pvv-tile-cover-color: var(--cover-lesser);
   --pvv-tile-cover-bg: var(--cover-lesser-bg);
 }
 
-.sf2e-visioner-tile-cover-settings .visioner-icon-btn[data-cover-override='standard'] {
+.sf2e-sightlines-tile-cover-settings .sightlines-icon-btn[data-cover-override='standard'] {
   --pvv-tile-cover-color: var(--cover-standard);
   --pvv-tile-cover-bg: var(--cover-standard-bg);
 }
 
-.sf2e-visioner-tile-cover-settings .visioner-icon-btn[data-cover-override='greater'] {
+.sf2e-sightlines-tile-cover-settings .sightlines-icon-btn[data-cover-override='greater'] {
   --pvv-tile-cover-color: var(--cover-greater);
   --pvv-tile-cover-bg: var(--cover-greater-bg);
 }
 
-.sf2e-visioner-tile-cover-settings .visioner-icon-btn i {
+.sf2e-sightlines-tile-cover-settings .sightlines-icon-btn i {
   color: inherit;
   font-size: 1.1rem;
 }
 
-.sf2e-visioner-tile-cover-settings .visioner-icon-btn:hover {
+.sf2e-sightlines-tile-cover-settings .sightlines-icon-btn:hover {
   filter: brightness(1.25);
   transform: translateY(-1px);
 }
 
-.sf2e-visioner-tile-cover-settings .visioner-icon-btn.active {
+.sf2e-sightlines-tile-cover-settings .sightlines-icon-btn.active {
   outline: 2px solid var(--pvv-tile-cover-color);
   outline-offset: 1px;
   box-shadow: 0 0 8px var(--pvv-tile-cover-color);
 }
 
-.sf2e-visioner-tile-cover-settings .notes {
+.sf2e-sightlines-tile-cover-settings .notes {
   margin: 2px 0 0;
 }
 
 /* It keeps a secret combatant from the players, so it beats an inline or unlayered display too */
-.sf2e-visioner-stealth-tracker-hidden {
+.sf2e-sightlines-stealth-tracker-hidden {
   display: none !important;
 }
 
-.sf2e-visioner-stealth-tracker-masked img,
-.sf2e-visioner-stealth-tracker-masked .token-image,
-.sf2e-visioner-stealth-tracker-masked .combatant-image {
+.sf2e-sightlines-stealth-tracker-masked img,
+.sf2e-sightlines-stealth-tracker-masked .token-image,
+.sf2e-sightlines-stealth-tracker-masked .combatant-image {
   visibility: hidden;
 }
 
-.sf2e-visioner-stealth-initiative-marker {
+.sf2e-sightlines-stealth-initiative-marker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -436,11 +436,11 @@
   vertical-align: middle;
 }
 
-.sf2e-visioner-stealth-initiative-marker i {
+.sf2e-sightlines-stealth-initiative-marker i {
   color: var(--visibility-unnoticed);
 }
 
-.sf2e-visioner-module-conflict-banner.pv-float {
+.sf2e-sightlines-module-conflict-banner.pv-float {
   position: fixed;
   top: 52px;
   left: 50%;
@@ -465,9 +465,9 @@
 /* GM warning state: at least one player peek method is globally blocked. The button is in
    Foundry's own toolbar, where the shared tokens do not exist. */
 #scene-controls
-  [data-tool='sf2e-visioner-block-player-peek'].sf2e-visioner-peek-locked,
+  [data-tool='sf2e-sightlines-block-player-peek'].sf2e-sightlines-peek-locked,
 #scene-controls
-  [data-action='sf2e-visioner-block-player-peek'].sf2e-visioner-peek-locked {
+  [data-action='sf2e-sightlines-block-player-peek'].sf2e-sightlines-peek-locked {
   color: #fff;
   background: #a61b1b;
   border-color: #ff6b6b;
@@ -477,17 +477,17 @@
 }
 
 #scene-controls
-  [data-tool='sf2e-visioner-block-player-peek'].sf2e-visioner-peek-locked:hover,
+  [data-tool='sf2e-sightlines-block-player-peek'].sf2e-sightlines-peek-locked:hover,
 #scene-controls
-  [data-action='sf2e-visioner-block-player-peek'].sf2e-visioner-peek-locked:hover {
+  [data-action='sf2e-sightlines-block-player-peek'].sf2e-sightlines-peek-locked:hover {
   background: #c62828;
 }
 
-#scene-controls .sf2e-visioner-peek-locked i {
+#scene-controls .sf2e-sightlines-peek-locked i {
   color: #fff;
 }
 
-.sf2e-visioner-hover-explain.pv-float {
+.sf2e-sightlines-hover-explain.pv-float {
   position: fixed;
   z-index: var(--z-index-tooltip, 9999);
   max-width: 240px;

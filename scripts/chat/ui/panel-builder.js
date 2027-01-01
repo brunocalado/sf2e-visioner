@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -49,7 +49,7 @@ export function buildAutomationPanel(actionData, message) {
   }
   if (!config) return '';
   return `
-    <div class="sf2e-visioner-automation-panel ${MODULE_ID} ${TOOLKIT_ID} ${config.panelClass}" data-message-id="${actionData.messageId}" data-action-type="${actionData.actionType}" data-user-id="${game.userId}">
+    <div class="sf2e-sightlines-automation-panel ${MODULE_ID} ${TOOLKIT_ID} ${config.panelClass}" data-message-id="${actionData.messageId}" data-action-type="${actionData.actionType}" data-user-id="${game.userId}">
       <div class="automation-actions">
         ${config.actionButtonsHtml}
       </div>

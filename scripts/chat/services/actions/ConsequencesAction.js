@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,15 +27,15 @@ function describeConsequencesApply(set, returned) {
   const part = (key, count) =>
     count
       ? game.i18n.format(
-        `SF2E_VISIONER.NOTIFICATIONS.CONSEQUENCES_APPLIED.${key}_${count === 1 ? 'ONE' : 'OTHER'}`,
+        `SF2E_SIGHTLINES.NOTIFICATIONS.CONSEQUENCES_APPLIED.${key}_${count === 1 ? 'ONE' : 'OTHER'}`,
         { count },
       )
       : null;
   const parts = [part('RETURNED', returned), part('SET', set)].filter(Boolean);
   if (!parts.length) {
-    return game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.CONSEQUENCES_APPLIED.NOTHING');
+    return game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.CONSEQUENCES_APPLIED.NOTHING');
   }
-  return game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.CONSEQUENCES_APPLIED.SUMMARY', {
+  return game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.CONSEQUENCES_APPLIED.SUMMARY', {
     changes: parts.join('; '),
   });
 }

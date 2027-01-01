@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ export async function registerTimedOverrideHooks({
     TimedOverrideManager.registerHooks();
     return { registered: true };
   } catch (caughtError) {
-    error('SF2e Visioner | Failed to register timed override hooks:', caughtError);
+    error('SF2e Sightlines | Failed to register timed override hooks:', caughtError);
     return { registered: false, reason: 'error' };
   }
 }

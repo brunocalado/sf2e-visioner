@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,7 +37,7 @@ async function cleanupVisionSharingForDeletedToken(deletedTokenDoc) {
         await token.document.unsetFlag(MODULE_ID, 'visionSharingMode');
         await token.document.unsetFlag(MODULE_ID, 'visionSharingSources');
       } catch (error) {
-        console.warn(`[SF2e Visioner] Failed to cleanup vision sharing for ${token.name}:`, error);
+        console.warn(`[SF2e Sightlines] Failed to cleanup vision sharing for ${token.name}:`, error);
       }
     }
   }
@@ -61,7 +61,7 @@ export async function onTokenCreated(scene, tokenDoc) {
 
     // Removed bulk rebuild; visuals will refresh and ephemerals are updated by batch routines
   } catch (error) {
-    console.error('SF2e Visioner: Error in onTokenCreated:', error);
+    console.error('SF2e Sightlines: Error in onTokenCreated:', error);
   }
   setTimeout(async () => {
     await updateTokenVisuals();
@@ -109,7 +109,7 @@ async function checkAndRestorePartyTokenState(tokenDoc) {
     );
     await applyDefaultPlayerVisibilityForToken(tokenDoc);
   } catch (error) {
-    console.error('SF2e Visioner: Error in checkAndRestorePartyTokenState:', error);
+    console.error('SF2e Sightlines: Error in checkAndRestorePartyTokenState:', error);
   }
 }
 
@@ -153,7 +153,7 @@ export async function onTokenDeleted(...args) {
       try {
         await cleanupDeletedToken(tokenDoc);
       } catch (e) {
-        console.warn('SF2e Visioner: map cleanup failed', e);
+        console.warn('SF2e Sightlines: map cleanup failed', e);
       }
       await Promise.all([
         cleanupDeletedTokenEffects(tokenDoc),
@@ -165,20 +165,20 @@ export async function onTokenDeleted(...args) {
           await import('../chat/services/infra/AvsOverrideManager.js');
         await AvsOverrideManager.removeAllOverridesInvolving(tokenDoc.id);
       } catch (error) {
-        console.error('SF2e Visioner: AVS override cleanup failed', error);
+        console.error('SF2e Sightlines: AVS override cleanup failed', error);
       }
 
       try {
         await cleanupVisionSharingForDeletedToken(tokenDoc);
       } catch (error) {
-        console.error('SF2e Visioner: Vision sharing cleanup failed', error);
+        console.error('SF2e Sightlines: Vision sharing cleanup failed', error);
       }
     }
     setTimeout(async () => {
       try {
         await updateTokenVisuals();
       } catch (e) {
-        console.warn('SF2e Visioner: post-delete rebuild failed', e);
+        console.warn('SF2e Sightlines: post-delete rebuild failed', e);
       }
       if (game.settings.get(MODULE_ID, 'enableHoverTooltips')) {
         cleanupHoverTooltips();
@@ -186,7 +186,7 @@ export async function onTokenDeleted(...args) {
       }
     }, 100);
   } catch (error) {
-    console.error('SF2e Visioner: Error cleaning up deleted token:', error);
+    console.error('SF2e Sightlines: Error cleaning up deleted token:', error);
   }
 }
 
@@ -210,7 +210,7 @@ export function registerTokenHooks() {
         );
         await applyDefaultPlayerVisibilityForToken(tokenDoc);
       } catch (error) {
-        console.warn('SF2e Visioner | Error applying default player visibility:', error);
+        console.warn('SF2e Sightlines | Error applying default player visibility:', error);
       }
     }
 
@@ -227,7 +227,7 @@ export function registerTokenHooks() {
         try {
           autoVisibilitySystem.recalculateAll();
         } catch (err) {
-          console.warn('SF2e Visioner | Error triggering AVS for new token:', err);
+          console.warn('SF2e Sightlines | Error triggering AVS for new token:', err);
         }
       }
     }, 150); // Slightly longer delay to ensure token is fully initialized

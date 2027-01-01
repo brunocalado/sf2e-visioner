@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -192,7 +192,7 @@ export class EffectEventHandler {
       }
     } catch (error) {
       // Fail silently to avoid disrupting effect processing
-      console.warn('SF2e Visioner | Failed to refresh perception after effect change:', error);
+      console.warn('SF2e Sightlines | Failed to refresh perception after effect change:', error);
     }
   }
 
@@ -213,7 +213,7 @@ export class EffectEventHandler {
         hasInvisibility: action !== 'deleted',
       });
     } catch (error) {
-      console.error('SF2e Visioner | Failed to handle invisibility effect change:', error);
+      console.error('SF2e Sightlines | Failed to handle invisibility effect change:', error);
     }
   }
 }

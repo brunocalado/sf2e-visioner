@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -99,7 +99,7 @@ export function setBulkOverrideState(app, event, button = null) {
 
     refreshBulkOverrideDom(app);
   } catch (error) {
-    console.warn('SF2e Visioner | Bulk override set failed', error);
+    console.warn('SF2e Sightlines | Bulk override set failed', error);
   }
 }
 
@@ -122,7 +122,7 @@ export function clearBulkOverrideState(app) {
 
     refreshBulkOverrideDom(app);
   } catch (error) {
-    console.warn('SF2e Visioner | Bulk override clear failed', error);
+    console.warn('SF2e Sightlines | Bulk override clear failed', error);
   }
 }
 

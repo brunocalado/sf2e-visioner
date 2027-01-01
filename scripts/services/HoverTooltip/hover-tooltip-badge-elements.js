@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -57,12 +57,12 @@ function createPositionedTooltipBadgeContainer({ left, top, tooltipLabel = '' })
 function createBadgeSurface({ width, height, classes }) {
   const badge = document.createElement('span');
   badge.classList.add('pv-float', 'pv-state-badge', ...classes);
-  badge.style.setProperty('--sf2e-visioner-tooltip-badge-width', `${width}px`);
-  badge.style.setProperty('--sf2e-visioner-tooltip-badge-height', `${height}px`);
+  badge.style.setProperty('--sf2e-sightlines-tooltip-badge-width', `${width}px`);
+  badge.style.setProperty('--sf2e-sightlines-tooltip-badge-height', `${height}px`);
   return badge;
 }
 
-const TOOLTIP_BADGE_LAYER_ID = 'sf2e-visioner-tooltip-badge-layer';
+const TOOLTIP_BADGE_LAYER_ID = 'sf2e-sightlines-tooltip-badge-layer';
 
 export function getTooltipBadgeLayer() {
   let layer = document.getElementById(TOOLTIP_BADGE_LAYER_ID);
@@ -97,7 +97,7 @@ export function createVisibilityTooltipBadge({
     width: badgeWidth,
     height: badgeHeight,
     classes: [
-      'sf2e-visioner-tooltip-badge',
+      'sf2e-sightlines-tooltip-badge',
       kind === 'cover' ? `cover-${stateClass}` : `visibility-${stateClass}`,
     ],
   });
@@ -121,7 +121,7 @@ export function createSenseTooltipBadge({
   const badge = createBadgeSurface({
     width: badgeWidth,
     height: badgeHeight,
-    classes: ['sf2e-visioner-sense-badge'],
+    classes: ['sf2e-sightlines-sense-badge'],
   });
 
   const icon = document.createElement('i');
@@ -145,7 +145,7 @@ export function createCoverTooltipBadge({
   const badge = createBadgeSurface({
     width: badgeWidth,
     height: badgeHeight,
-    classes: ['sf2e-visioner-tooltip-badge', `cover-${coverState}`],
+    classes: ['sf2e-sightlines-tooltip-badge', `cover-${coverState}`],
   });
 
   const icon = document.createElement('i');
@@ -213,7 +213,7 @@ export function createVisibilityFactorBadge({
   const badge = createBadgeSurface({
     width: bgSize,
     height: bgSize,
-    classes: ['sf2e-visioner-factor-badge', `visibility-${state}`],
+    classes: ['sf2e-sightlines-factor-badge', `visibility-${state}`],
   });
 
   const icon = document.createElement('i');

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ export class StealthInitiativeCoverWaitingDialog extends foundry.applications.ap
   static DEFAULT_OPTIONS = {
     tag: 'div',
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.STEALTH_INITIATIVE_COVER_WAITING'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.STEALTH_INITIATIVE_COVER_WAITING'),
       icon: 'fas fa-spinner fa-spin',
       resizable: false,
     },
@@ -35,7 +35,7 @@ export class StealthInitiativeCoverWaitingDialog extends foundry.applications.ap
   }
 
   async _renderHTML(_context, _options) {
-    const message = game.i18n.localize('SF2E_VISIONER.UI.STEALTH_INITIATIVE_COVER_WAITING');
+    const message = game.i18n.localize('SF2E_SIGHTLINES.UI.STEALTH_INITIATIVE_COVER_WAITING');
     return `
       <div class="pv-dialog-body">
         <div class="sf-callout">

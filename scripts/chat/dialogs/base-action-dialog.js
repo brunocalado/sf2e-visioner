@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -463,9 +463,9 @@ export class BaseActionDialog extends BasePreviewDialog {
       case 'critical-failure':
         return 'Critical Failure';
       case 'out-of-range':
-        return game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.OUT_OF_RANGE');
+        return game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.OUT_OF_RANGE');
       case 'unmet-conditions':
-        return game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.UNMET_CONDITIONS');
+        return game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.UNMET_CONDITIONS');
       default:
         return norm.charAt(0).toUpperCase() + norm.slice(1);
     }

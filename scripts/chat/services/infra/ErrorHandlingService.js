@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -127,7 +127,7 @@ export class ErrorHandlingService {
             hasLineOfSight = !canvas.walls.checkCollision(ray, { type: 'sight' });
           }
         } catch (collisionError) {
-          console.warn('SF2e Visioner | Wall collision detection failed, defaulting to visible', collisionError);
+          console.warn('SF2e Sightlines | Wall collision detection failed, defaulting to visible', collisionError);
           hasLineOfSight = true;
         }
 
@@ -224,7 +224,7 @@ export class ErrorHandlingService {
             hasWallCollision = canvas.walls.checkCollision(ray, { type: 'move' });
           }
         } catch (collisionError) {
-          console.warn('SF2e Visioner | Wall collision detection failed, defaulting to no collision', collisionError);
+          console.warn('SF2e Sightlines | Wall collision detection failed, defaulting to no collision', collisionError);
           hasWallCollision = false;
         }
 

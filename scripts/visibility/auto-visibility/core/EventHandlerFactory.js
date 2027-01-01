@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -130,7 +130,7 @@ export class EventHandlerFactory {
                 handlers[config.name] = new config.Handler(...config.deps);
                 handlers[config.name].initialize();
             } catch (error) {
-                console.error(`SF2e Visioner | Failed to initialize ${config.name}:`, error);
+                console.error(`SF2e Sightlines | Failed to initialize ${config.name}:`, error);
                 // Continue with other handlers even if one fails
             }
         }

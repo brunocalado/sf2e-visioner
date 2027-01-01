@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,11 +36,11 @@ export function applyTooltipSizeCssVariables(style, sizeConfig) {
     borderPx,
   });
 
-  style.setProperty('--sf2e-visioner-tooltip-font-size', `${fontPx}px`);
-  style.setProperty('--sf2e-visioner-tooltip-icon-size', `${iconPx}px`);
-  style.setProperty('--sf2e-visioner-tooltip-badge-border', `${borderPx}px`);
-  style.setProperty('--sf2e-visioner-tooltip-badge-width', `${badgeWidth}px`);
-  style.setProperty('--sf2e-visioner-tooltip-badge-height', `${badgeHeight}px`);
+  style.setProperty('--sf2e-sightlines-tooltip-font-size', `${fontPx}px`);
+  style.setProperty('--sf2e-sightlines-tooltip-icon-size', `${iconPx}px`);
+  style.setProperty('--sf2e-sightlines-tooltip-badge-border', `${borderPx}px`);
+  style.setProperty('--sf2e-sightlines-tooltip-badge-width', `${badgeWidth}px`);
+  style.setProperty('--sf2e-sightlines-tooltip-badge-height', `${badgeHeight}px`);
 }
 
 export function applyDefaultTooltipSizeCssVariables(style) {

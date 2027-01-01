@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ import { hasActivePendingTokenMovement } from '../movement-tracking.js';
 import { isExplicitVisiblePair } from '../ExplicitVisibilityPairs.js';
 import {
   detectionFrameCache,
-  getVisionerVisibilityBetweenTokens,
+  getSightlinesVisibilityBetweenTokens,
   isAvsActiveGivenCombatGate,
   NON_VISUAL_DETECTION_MODE_IDS,
   reachesVisibilityThreshold,
@@ -35,7 +35,7 @@ export function createCanDetectVisibilityWrapper(threshold) {
     if (!isAvsActiveGivenCombatGate()) return canDetect;
     const modeId = this?.id ?? args?.[0]?.id ?? null;
 
-    const visibility = getVisionerVisibilityBetweenTokens(observerToken, target);
+    const visibility = getSightlinesVisibilityBetweenTokens(observerToken, target);
 
     // Remote clients do not locally track a GM's unowned NPC move. Foundry's committed
     // movement animation still lets this pair use current sight when a door changes.
@@ -47,10 +47,10 @@ export function createCanDetectVisibilityWrapper(threshold) {
       return resolveDetectionDuringMovement(observerToken, target, visibility, modeId, canDetect);
     }
 
-    if (canUseVisionerHiddenDetection(modeId, visibility, threshold)) {
+    if (canUseSightlinesHiddenDetection(modeId, visibility, threshold)) {
       return true;
     }
-    if (canUseExplicitVisionerDetection(observerToken, target, modeId, visibility, threshold)) {
+    if (canUseExplicitSightlinesDetection(observerToken, target, modeId, visibility, threshold)) {
       return true;
     }
     if (canDetect === false) {
@@ -128,7 +128,7 @@ function liveSenseKeepsHidden(observer, target, modeId) {
   return liveSenseKeepsStoredHidden(observer, target);
 }
 
-function canUseVisionerHiddenDetection(
+function canUseSightlinesHiddenDetection(
   modeId,
   visibility,
   threshold = VISIBILITY_DETECTION_THRESHOLDS.hidden,
@@ -140,7 +140,7 @@ function canUseVisionerHiddenDetection(
   );
 }
 
-function canUseExplicitVisionerDetection(
+function canUseExplicitSightlinesDetection(
   observer,
   target,
   modeId,

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,7 +11,7 @@ import { isCurrentSceneAvsWriter } from './gm-election.js';
 const WRITER_USER_FIELDS = ['viewedScene', 'role', 'active'];
 
 function recalculateCurrentScene() {
-  return globalThis.window?.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll?.();
+  return globalThis.window?.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll?.();
 }
 
 export function shouldRefreshAvsWriterForUserChange(changes) {

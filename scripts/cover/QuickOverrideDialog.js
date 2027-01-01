@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ export class CoverQuickOverrideDialog extends foundry.applications.api.Applicati
     id: 'pv-cover-quick-override',
     tag: 'div',
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.COVER_OVERRIDE'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.COVER_OVERRIDE'),
       icon: 'fas fa-shield-alt',
       resizable: false,
     },
@@ -78,7 +78,7 @@ export class CoverQuickOverrideDialog extends foundry.applications.api.Applicati
     };
     const rollLabel =
       this.confirmLabel ??
-      game.i18n?.localize?.('SF2E_VISIONER.UI.ROLL') ??
+      game.i18n?.localize?.('SF2E_SIGHTLINES.UI.ROLL') ??
       game.i18n?.localize?.('PF2E.Roll') ??
       'Roll';
     const cancelLabel = game.i18n?.localize?.('Cancel') ?? 'Cancel';

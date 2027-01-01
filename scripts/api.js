@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ import { scheduleCanvasPerceptionUpdate } from './helpers/perception-refresh.js'
 import { calculateRealDistanceInFeet } from './helpers/geometry-utils.js';
 import { isSightBlockedBetweenCenters } from './helpers/explain-line-of-sight.js';
 import { getCoverMap } from './stores/cover-map.js';
-import { VisionerTokenManager } from './managers/token-manager/TokenManager.js';
+import { SightlinesTokenManager } from './managers/token-manager/TokenManager.js';
 import {
   rebuildAndRefresh,
   removeAllReferencesToTarget,
@@ -61,7 +61,7 @@ import {
 } from './visibility/perception-profile.js';
 import { isMinuteTimerActive } from './services/minute-timer.js';
 import { hidesHealthEstimate } from './integrations/pf2e-hud-health-status.js';
-import { takeCoverWithVisioner } from './chat/services/preview/take-cover-preview.js';
+import { takeCoverWithSightlines } from './chat/services/preview/take-cover-preview.js';
 
 function setFlagDeletion(update, flagKey) {
   update[`flags.${MODULE_ID}.${flagKey}`] = new foundry.data.operators.ForcedDeletion();
@@ -215,7 +215,7 @@ async function clearRemainingTokenFlags(tokens, getFlagKeys) {
 
   if (remaining.length > 0) {
     console.warn(
-      'SF2e Visioner | Some flags were not removed after direct cleanup:',
+      'SF2e Sightlines | Some flags were not removed after direct cleanup:',
       remaining,
     );
   }
@@ -242,7 +242,7 @@ async function clearHoverIndicatorsAfterPurge() {
 /**
  * Main API class for the module
  */
-export class Sf2eVisionerApi {
+export class Sf2eSightlinesApi {
   // Internal helpers (not exported)
   static async _unsetMapsForTokens(scene, tokens) {
     return unsetMapsForTokens(scene, tokens);
@@ -279,7 +279,7 @@ export class Sf2eVisionerApi {
    */
   static async openTokenManager(observer = null, options = { mode: 'observer' }) {
     if (!game.user.isGM) {
-      ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.PERMISSION_DENIED'));
+      ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.PERMISSION_DENIED'));
       return;
     }
 
@@ -287,45 +287,45 @@ export class Sf2eVisionerApi {
     if (!observer) {
       const controlled = canvas.tokens.controlled;
       if (controlled.length === 0) {
-        showNotification('SF2E_VISIONER.NOTIFICATIONS.NO_OBSERVER_SELECTED', 'warn');
+        showNotification('SF2E_SIGHTLINES.NOTIFICATIONS.NO_OBSERVER_SELECTED', 'warn');
         return;
       }
       observer = controlled[0];
 
       if (controlled.length > 1) {
-        showNotification('SF2E_VISIONER.NOTIFICATIONS.MULTIPLE_OBSERVERS', 'warn');
+        showNotification('SF2E_SIGHTLINES.NOTIFICATIONS.MULTIPLE_OBSERVERS', 'warn');
         return;
       }
     }
 
     // Check if there's already an open instance
-    if (VisionerTokenManager.currentInstance) {
+    if (SightlinesTokenManager.currentInstance) {
       // If the observer is the same, just bring the existing dialog to front
-      if (VisionerTokenManager.currentInstance.observer === observer) {
+      if (SightlinesTokenManager.currentInstance.observer === observer) {
         if (
-          VisionerTokenManager.currentInstance.rendered &&
-          (VisionerTokenManager.currentInstance.element ||
-            VisionerTokenManager.currentInstance.window)
+          SightlinesTokenManager.currentInstance.rendered &&
+          (SightlinesTokenManager.currentInstance.element ||
+            SightlinesTokenManager.currentInstance.window)
         ) {
-          VisionerTokenManager.currentInstance.bringToFront();
+          SightlinesTokenManager.currentInstance.bringToFront();
         } else {
-          await VisionerTokenManager.currentInstance.render({ force: true });
+          await SightlinesTokenManager.currentInstance.render({ force: true });
         }
-        return VisionerTokenManager.currentInstance;
+        return SightlinesTokenManager.currentInstance;
       }
       // If different observer, update the existing dialog with new data
-      VisionerTokenManager.currentInstance.updateObserver(observer);
-      await VisionerTokenManager.currentInstance.render({ force: true });
+      SightlinesTokenManager.currentInstance.updateObserver(observer);
+      await SightlinesTokenManager.currentInstance.render({ force: true });
       if (
-        VisionerTokenManager.currentInstance.element ||
-        VisionerTokenManager.currentInstance.window
+        SightlinesTokenManager.currentInstance.element ||
+        SightlinesTokenManager.currentInstance.window
       ) {
-        VisionerTokenManager.currentInstance.bringToFront();
+        SightlinesTokenManager.currentInstance.bringToFront();
       }
-      return VisionerTokenManager.currentInstance;
+      return SightlinesTokenManager.currentInstance;
     }
 
-    const manager = new VisionerTokenManager(observer, { mode: options.mode });
+    const manager = new SightlinesTokenManager(observer, { mode: options.mode });
     await manager.render({ force: true });
     try {
       if (manager.element || manager.window) manager.bringToFront();
@@ -340,47 +340,47 @@ export class Sf2eVisionerApi {
    */
   static async openTokenManagerWithMode(observer, mode = 'observer') {
     if (!game.user.isGM) {
-      ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.PERMISSION_DENIED'));
+      ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.PERMISSION_DENIED'));
       return;
     }
 
     if (!observer) {
-      showNotification('SF2E_VISIONER.NOTIFICATIONS.NO_OBSERVER_SELECTED', 'warn');
+      showNotification('SF2E_SIGHTLINES.NOTIFICATIONS.NO_OBSERVER_SELECTED', 'warn');
       return;
     }
 
     // Check if there's already an open instance
-    if (VisionerTokenManager.currentInstance) {
+    if (SightlinesTokenManager.currentInstance) {
       // If the observer is the same, update mode if different and bring to front
-      if (VisionerTokenManager.currentInstance.observer === observer) {
-        if (VisionerTokenManager.currentInstance.mode !== mode) {
-          VisionerTokenManager.currentInstance.mode = mode;
-          await VisionerTokenManager.currentInstance.render({ force: true });
+      if (SightlinesTokenManager.currentInstance.observer === observer) {
+        if (SightlinesTokenManager.currentInstance.mode !== mode) {
+          SightlinesTokenManager.currentInstance.mode = mode;
+          await SightlinesTokenManager.currentInstance.render({ force: true });
         }
         if (
-          VisionerTokenManager.currentInstance.rendered &&
-          (VisionerTokenManager.currentInstance.element ||
-            VisionerTokenManager.currentInstance.window)
+          SightlinesTokenManager.currentInstance.rendered &&
+          (SightlinesTokenManager.currentInstance.element ||
+            SightlinesTokenManager.currentInstance.window)
         ) {
-          VisionerTokenManager.currentInstance.bringToFront();
+          SightlinesTokenManager.currentInstance.bringToFront();
         } else {
-          await VisionerTokenManager.currentInstance.render({ force: true });
+          await SightlinesTokenManager.currentInstance.render({ force: true });
         }
-        return VisionerTokenManager.currentInstance;
+        return SightlinesTokenManager.currentInstance;
       }
       // If different observer, update the existing dialog with new data and mode
-      VisionerTokenManager.currentInstance.updateObserverWithMode(observer, mode);
-      await VisionerTokenManager.currentInstance.render({ force: true });
+      SightlinesTokenManager.currentInstance.updateObserverWithMode(observer, mode);
+      await SightlinesTokenManager.currentInstance.render({ force: true });
       if (
-        VisionerTokenManager.currentInstance.element ||
-        VisionerTokenManager.currentInstance.window
+        SightlinesTokenManager.currentInstance.element ||
+        SightlinesTokenManager.currentInstance.window
       ) {
-        VisionerTokenManager.currentInstance.bringToFront();
+        SightlinesTokenManager.currentInstance.bringToFront();
       }
-      return VisionerTokenManager.currentInstance;
+      return SightlinesTokenManager.currentInstance;
     }
 
-    const manager = new VisionerTokenManager(observer, { mode });
+    const manager = new SightlinesTokenManager(observer, { mode });
     await manager.render({ force: true });
     try {
       if (manager.element || manager.window) manager.bringToFront();
@@ -440,7 +440,7 @@ export class Sf2eVisionerApi {
         }
       } catch (e) {
         console.warn(
-          'SF2e Visioner API: Failed to apply AVS overrides during bulkSetVisibility',
+          'SF2e Sightlines API: Failed to apply AVS overrides during bulkSetVisibility',
           e,
         );
       }
@@ -521,7 +521,7 @@ export class Sf2eVisionerApi {
       const visionAnalyzer = VisionAnalyzer.getInstance();
 
       // The canonical map is sparse: an absent target entry means Observed.
-      // Read through the pair accessor so factors always match the state shown by Visioner.
+      // Read through the pair accessor so factors always match the state shown by Sightlines.
       const resolvedVisibility = getVisibilityBetween(observerToken, targetToken);
       const observerDocumentId = observerToken.document?.id || observerToken.id;
       const visibilityOverride = targetToken.document?.getFlag?.(
@@ -746,14 +746,14 @@ export class Sf2eVisionerApi {
       if (isBlindedAndDeafenedUndetected) {
         reasons.push(
           game.i18n.localize(
-            'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.OBSERVER_BLINDED_DEAFENED',
+            'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.OBSERVER_BLINDED_DEAFENED',
           ),
         );
         // Flat Check Helper uses this primary factor as its card sublabel.
         slugs.push('blinded + deafened');
       } else if (isBlinded) {
         reasons.push(
-          game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.OBSERVER_BLINDED'),
+          game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.OBSERVER_BLINDED'),
         );
         slugs.push('blinded');
       }
@@ -765,7 +765,7 @@ export class Sf2eVisionerApi {
       ) {
         reasons.push(
           game.i18n.localize(
-            'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.OBSERVER_DEAFENED_INVISIBLE',
+            'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.OBSERVER_DEAFENED_INVISIBLE',
           ),
         );
         slugs.push('invisible');
@@ -789,7 +789,7 @@ export class Sf2eVisionerApi {
 
         if (!hasNonVisualPreciseSense) {
           reasons.push(
-            game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.OBSERVER_DAZZLED'),
+            game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.OBSERVER_DAZZLED'),
           );
           slugs.push('dazzled');
         }
@@ -798,27 +798,27 @@ export class Sf2eVisionerApi {
       // 2. TARGET CONDITIONS (override most other factors)
       if (targetConditions.includes('invisible')) {
         reasons.push(
-          game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_INVISIBLE'),
+          game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_INVISIBLE'),
         );
         slugs.push('invisible');
       }
       if (targetConditions.includes('undetected')) {
         reasons.push(
           game.i18n.localize(
-            'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_UNDETECTED_CONDITION',
+            'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_UNDETECTED_CONDITION',
           ),
         );
         slugs.push('undetected');
       }
       if (targetConditions.includes('hidden')) {
         reasons.push(
-          game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_HIDDEN_CONDITION'),
+          game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_HIDDEN_CONDITION'),
         );
         slugs.push('hidden');
       }
       if (targetConditions.includes('concealed')) {
         reasons.push(
-          game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_CONCEALED_CONDITION'),
+          game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_CONCEALED_CONDITION'),
         );
         slugs.push('concealed');
       }
@@ -833,7 +833,7 @@ export class Sf2eVisionerApi {
       if (overrideFactor) {
         reasons.push(
           overrideFactor.label ||
-            game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.RULE_ELEMENT_OVERRIDE'),
+            game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.RULE_ELEMENT_OVERRIDE'),
         );
         slugs.push('rule-element-override');
       }
@@ -852,7 +852,7 @@ export class Sf2eVisionerApi {
             return label ? (game.i18n?.localize?.(label) || s) : s;
           }).join(', ');
           reasons.push(
-            game.i18n.format('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.SENSES_SUPPRESSED', {
+            game.i18n.format('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.SENSES_SUPPRESSED', {
               senses: senseLabels,
             }),
           );
@@ -867,7 +867,7 @@ export class Sf2eVisionerApi {
         // Check for region-based concealment
         if (regionConcealment) {
           reasons.push(
-            game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.REGION_CONCEALMENT'),
+            game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.REGION_CONCEALMENT'),
           );
           slugs.push('region-concealment');
         }
@@ -877,7 +877,7 @@ export class Sf2eVisionerApi {
             if (visionCaps.hasDarkvision && !visionCaps.hasGreaterDarkvision) {
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.RAY_GREATER_DARKNESS_WITH_DARKVISION',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.RAY_GREATER_DARKNESS_WITH_DARKVISION',
                   { rank: rayDarknessRank },
                 ),
               );
@@ -885,7 +885,7 @@ export class Sf2eVisionerApi {
             } else if (!visionCaps.hasDarkvision) {
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.RAY_GREATER_DARKNESS_NO_DARKVISION',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.RAY_GREATER_DARKNESS_NO_DARKVISION',
                   { rank: rayDarknessRank },
                 ),
               );
@@ -895,7 +895,7 @@ export class Sf2eVisionerApi {
             if (!visionCaps.hasDarkvision) {
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.RAY_MAGICAL_DARKNESS_NO_DARKVISION',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.RAY_MAGICAL_DARKNESS_NO_DARKVISION',
                   { rank: rayDarknessRank },
                 ),
               );
@@ -913,7 +913,7 @@ export class Sf2eVisionerApi {
             if (visionCaps.hasDarkvision && !visionCaps.hasGreaterDarkvision) {
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.GREATER_MAGICAL_DARKNESS_WITH_DARKVISION',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.GREATER_MAGICAL_DARKNESS_WITH_DARKVISION',
                   { rank: rank },
                 ),
               );
@@ -921,7 +921,7 @@ export class Sf2eVisionerApi {
             } else if (!visionCaps.hasDarkvision) {
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_MAGICAL_DARKNESS_NO_DARKVISION',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_MAGICAL_DARKNESS_NO_DARKVISION',
                   { rank: rank },
                 ),
               );
@@ -933,7 +933,7 @@ export class Sf2eVisionerApi {
             if (!visionCaps.hasDarkvision) {
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_MAGICAL_DARKNESS_NO_DARKVISION',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_MAGICAL_DARKNESS_NO_DARKVISION',
                   { rank: rank },
                 ),
               );
@@ -945,7 +945,7 @@ export class Sf2eVisionerApi {
         else if (lightingFactor === 'darkness' && !visionCaps.hasDarkvision) {
           reasons.push(
             game.i18n.localize(
-              'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_IN_DARKNESS_NO_DARKVISION_SIMPLE',
+              'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_IN_DARKNESS_NO_DARKVISION_SIMPLE',
             ),
           );
           slugs.push('darkness');
@@ -954,7 +954,7 @@ export class Sf2eVisionerApi {
         else if (lightingFactor === 'dim' && !visionCaps.hasLowLightVision) {
           reasons.push(
             game.i18n.localize(
-              'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_IN_DIM_NO_LOW_LIGHT',
+              'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_IN_DIM_NO_LOW_LIGHT',
             ),
           );
           slugs.push('dim-light');
@@ -980,7 +980,7 @@ export class Sf2eVisionerApi {
       if (detection.lifesense) {
         const acuity = getSenseAcuity('lifesense');
         reasons.push(
-          game.i18n.format('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DETECTED_BY_LIFESENSE', {
+          game.i18n.format('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DETECTED_BY_LIFESENSE', {
             acuity: acuity,
           }),
         );
@@ -991,7 +991,7 @@ export class Sf2eVisionerApi {
       if (detection.thoughtsense) {
         const acuity = getSenseAcuity('thoughtsense');
         reasons.push(
-          game.i18n.format('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DETECTED_BY_THOUGHTSENSE', {
+          game.i18n.format('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DETECTED_BY_THOUGHTSENSE', {
             acuity: acuity,
           }),
         );
@@ -1002,7 +1002,7 @@ export class Sf2eVisionerApi {
       if (detection.tremorsense) {
         const acuity = getSenseAcuity('tremorsense');
         reasons.push(
-          game.i18n.format('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DETECTED_BY_TREMORSENSE', {
+          game.i18n.format('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DETECTED_BY_TREMORSENSE', {
             acuity: acuity,
           }),
         );
@@ -1029,7 +1029,7 @@ export class Sf2eVisionerApi {
             if (sense.range > 0 && distance <= sense.range) {
               const senseName = senseType.replace(/-/g, ' ');
               reasons.push(
-                game.i18n.format('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DETECTED_BY_SENSE', {
+                game.i18n.format('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DETECTED_BY_SENSE', {
                   sense: senseName,
                 }),
               );
@@ -1052,7 +1052,7 @@ export class Sf2eVisionerApi {
 
         if (hasHearing && targetConditions.includes('invisible')) {
           reasons.push(
-            game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.HEARD_INVISIBLE_HIDDEN'),
+            game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.HEARD_INVISIBLE_HIDDEN'),
           );
           slugs.push('hearing');
         } else if (
@@ -1063,7 +1063,7 @@ export class Sf2eVisionerApi {
           // Target is hidden in darkness but can be heard
           reasons.push(
             game.i18n.format(
-              'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DETECTED_BY_SENSE_IMPRECISE',
+              'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DETECTED_BY_SENSE_IMPRECISE',
               { sense: 'hearing' },
             ),
           );
@@ -1073,7 +1073,7 @@ export class Sf2eVisionerApi {
         if (hasScent) {
           reasons.push(
             game.i18n.format(
-              'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DETECTED_BY_SENSE_IMPRECISE',
+              'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DETECTED_BY_SENSE_IMPRECISE',
               { sense: 'scent' },
             ),
           );
@@ -1089,7 +1089,7 @@ export class Sf2eVisionerApi {
               const senseName = senseType.replace(/-/g, ' ');
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DETECTED_BY_SENSE_IMPRECISE',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DETECTED_BY_SENSE_IMPRECISE',
                   { sense: senseName },
                 ),
               );
@@ -1105,13 +1105,13 @@ export class Sf2eVisionerApi {
         if (lightingFactor === 'bright') {
           reasons.push(
             game.i18n.localize(
-              'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.BRIGHT_LIGHT_NORMAL_VISION',
+              'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.BRIGHT_LIGHT_NORMAL_VISION',
             ),
           );
           slugs.push('bright-light');
         } else if (lightingFactor === 'dim' && visionCaps.hasLowLightVision) {
           reasons.push(
-            game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.LOW_LIGHT_VISION_DIM'),
+            game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.LOW_LIGHT_VISION_DIM'),
           );
           slugs.push('low-light-vision');
         } else if (
@@ -1123,7 +1123,7 @@ export class Sf2eVisionerApi {
             if (rank < 4) {
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DARKVISION_THROUGH_MAGICAL_DARKNESS',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DARKVISION_THROUGH_MAGICAL_DARKNESS',
                   { rank: rank },
                 ),
               );
@@ -1131,7 +1131,7 @@ export class Sf2eVisionerApi {
             } else if (visionCaps.hasGreaterDarkvision) {
               reasons.push(
                 game.i18n.format(
-                  'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.GREATER_DARKVISION_THROUGH_MAGICAL_DARKNESS',
+                  'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.GREATER_DARKVISION_THROUGH_MAGICAL_DARKNESS',
                   { rank: rank },
                 ),
               );
@@ -1139,7 +1139,7 @@ export class Sf2eVisionerApi {
             }
           } else {
             reasons.push(
-              game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.DARKVISION_IN_DARKNESS'),
+              game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.DARKVISION_IN_DARKNESS'),
             );
             slugs.push('darkvision');
           }
@@ -1152,21 +1152,21 @@ export class Sf2eVisionerApi {
           if (isDeafened) {
             reasons.push(
               game.i18n.localize(
-                'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_INVISIBLE_OBSERVER_DEAFENED',
+                'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_INVISIBLE_OBSERVER_DEAFENED',
               ),
             );
             slugs.push('invisible');
           } else {
             reasons.push(
               game.i18n.localize(
-                'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_INVISIBLE_NO_SENSES',
+                'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_INVISIBLE_NO_SENSES',
               ),
             );
             slugs.push('invisible');
           }
         } else {
           reasons.push(
-            game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.TARGET_NO_SENSES'),
+            game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.TARGET_NO_SENSES'),
           );
           slugs.push('undetected');
         }
@@ -1177,7 +1177,7 @@ export class Sf2eVisionerApi {
         // Check if there's a stored visibility state (could be from AVS or manual override)
         // But we can't tell if it's manual or automatic, so use generic wording
         reasons.push(
-          game.i18n.format('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.STORED_STATE', {
+          game.i18n.format('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.STORED_STATE', {
             state: resolvedVisibility,
           }),
         );
@@ -1190,18 +1190,18 @@ export class Sf2eVisionerApi {
         reasons.splice(
           0,
           reasons.length,
-          game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.MANUAL_OVERRIDE'),
+          game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.MANUAL_OVERRIDE'),
         );
         slugs.splice(0, slugs.length, 'manual-override');
       } else if (isConvertedSystemConditionOverride) {
         const stateLabel = game.i18n.localize(
-          `SF2E_VISIONER.VISIBILITY_STATES.${resolvedVisibility}`,
+          `SF2E_SIGHTLINES.VISIBILITY_STATES.${resolvedVisibility}`,
         );
         reasons.splice(
           0,
           reasons.length,
           game.i18n.format(
-            'SF2E_VISIONER.VISIBILITY_FACTORS.REASONS.CONVERTED_SYSTEM_CONDITION',
+            'SF2E_SIGHTLINES.VISIBILITY_FACTORS.REASONS.CONVERTED_SYSTEM_CONDITION',
             { state: stateLabel },
           ),
         );
@@ -1286,7 +1286,7 @@ export class Sf2eVisionerApi {
           );
         }
       } catch (e) {
-        console.warn('SF2e Visioner API: Failed to set AVS overrides for manual visibility', e);
+        console.warn('SF2e Sightlines API: Failed to set AVS overrides for manual visibility', e);
       }
 
       // Set visibility using utility function
@@ -1327,7 +1327,7 @@ export class Sf2eVisionerApi {
         }
       } catch (e) {
         console.warn(
-          'SF2e Visioner API: Failed to set AVS overrides for manual perception profile',
+          'SF2e Sightlines API: Failed to set AVS overrides for manual perception profile',
           e,
         );
       }
@@ -1336,7 +1336,7 @@ export class Sf2eVisionerApi {
       try {
         await updateTokenVisuals();
       } catch (refreshError) {
-        console.warn('SF2e Visioner | perception profile visual refresh failed:', refreshError);
+        console.warn('SF2e Sightlines | perception profile visual refresh failed:', refreshError);
       }
       return true;
     } catch (error) {
@@ -1371,7 +1371,7 @@ export class Sf2eVisionerApi {
         }
       } catch (e) {
         console.warn(
-          'SF2e Visioner API: Failed to set AVS overrides for manual perception profile map',
+          'SF2e Sightlines API: Failed to set AVS overrides for manual perception profile map',
           e,
         );
       }
@@ -1380,7 +1380,7 @@ export class Sf2eVisionerApi {
       try {
         await updateTokenVisuals();
       } catch (refreshError) {
-        console.warn('SF2e Visioner | perception profile map visual refresh failed:', refreshError);
+        console.warn('SF2e Sightlines | perception profile map visual refresh failed:', refreshError);
       }
       return true;
     } catch (error) {
@@ -1706,7 +1706,7 @@ export class Sf2eVisionerApi {
 
       return explanation;
     } catch (error) {
-      console.error('SF2e Visioner: Error explaining visibility:', error);
+      console.error('SF2e Sightlines: Error explaining visibility:', error);
       return { error: error.message };
     }
   }
@@ -1820,14 +1820,14 @@ export class Sf2eVisionerApi {
     try {
       if (!game.user.isGM) {
         ui.notifications.warn(
-          game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.SNEAK_CLEAR_GM_ONLY'),
+          game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.SNEAK_CLEAR_GM_ONLY'),
         );
         return false;
       }
 
       const scene = canvas?.scene;
       if (!scene) {
-        ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.NO_ACTIVE_SCENE'));
+        ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.NO_ACTIVE_SCENE'));
         return false;
       }
 
@@ -1847,14 +1847,14 @@ export class Sf2eVisionerApi {
 
       return true;
     } catch (error) {
-      console.error('SF2e Visioner: Error clearing sneak flags:', error);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.SNEAK_CLEAR_FAILED'));
+      console.error('SF2e Sightlines: Error clearing sneak flags:', error);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.SNEAK_CLEAR_FAILED'));
       return false;
     }
   }
 
   /**
-   * Clear all SF2e Visioner scene data for all tokens
+   * Clear all SF2e Sightlines scene data for all tokens
    * - Resets visibility/cover maps on all scene tokens
    * - Removes module-created ephemeral and aggregate effects from all actors
    * - Clears module scene caches
@@ -1864,14 +1864,14 @@ export class Sf2eVisionerApi {
     try {
       if (!game.user.isGM) {
         ui.notifications.warn(
-          game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.SCENE_CLEAR_GM_ONLY'),
+          game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.SCENE_CLEAR_GM_ONLY'),
         );
         return false;
       }
 
       const scene = canvas?.scene;
       if (!scene) {
-        ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.NO_ACTIVE_SCENE'));
+        ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.NO_ACTIVE_SCENE'));
         return false;
       }
 
@@ -1957,7 +1957,7 @@ export class Sf2eVisionerApi {
             ]),
           );
         } catch (error) {
-          console.error('SF2e Visioner | Error updating tokens:', error);
+          console.error('SF2e Sightlines | Error updating tokens:', error);
         }
       }
 
@@ -2060,7 +2060,7 @@ export class Sf2eVisionerApi {
           if (indicator && typeof indicator.hide === 'function') indicator.hide(true);
         } catch { }
       } catch (error) {
-        console.warn('SF2e Visioner | Error clearing AVS overrides:', error);
+        console.warn('SF2e Sightlines | Error clearing AVS overrides:', error);
       }
 
       // 5) Optional extra sweep for cover effects across all actors
@@ -2069,7 +2069,7 @@ export class Sf2eVisionerApi {
         await cleanupAllCoverEffects();
       } catch { }
 
-      // 5.5) Clean up chat message flags that might contain Visioner data
+      // 5.5) Clean up chat message flags that might contain Sightlines data
       try {
         const messages = game.messages?.contents ?? [];
         for (const message of messages) {
@@ -2095,11 +2095,11 @@ export class Sf2eVisionerApi {
         scheduleCanvasPerceptionUpdate({ refreshVision: true });
       } catch { }
 
-      ui.notifications.info(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.SCENE_DATA_CLEARED'));
+      ui.notifications.info(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.SCENE_DATA_CLEARED'));
       return true;
     } catch (error) {
-      console.error('SF2e Visioner: Error clearing scene data:', error);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.SCENE_CLEAR_FAILED'));
+      console.error('SF2e Sightlines: Error clearing scene data:', error);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.SCENE_CLEAR_FAILED'));
       return false;
     }
   }
@@ -2122,7 +2122,7 @@ export class Sf2eVisionerApi {
       if (typeof observer === 'string') {
         observerToken = canvas.tokens.get(observer);
         if (!observerToken) {
-          console.warn(`SF2e Visioner: Observer token with ID '${observer}' not found`);
+          console.warn(`SF2e Sightlines: Observer token with ID '${observer}' not found`);
           return null;
         }
       }
@@ -2130,25 +2130,25 @@ export class Sf2eVisionerApi {
       if (typeof target === 'string') {
         targetToken = canvas.tokens.get(target);
         if (!targetToken) {
-          console.warn(`SF2e Visioner: Target token with ID '${target}' not found`);
+          console.warn(`SF2e Sightlines: Target token with ID '${target}' not found`);
           return null;
         }
       }
 
       if (!observerToken || !targetToken) {
-        console.warn('SF2e Visioner: Invalid tokens provided to getAutoCoverState');
+        console.warn('SF2e Sightlines: Invalid tokens provided to getAutoCoverState');
         return null;
       }
 
       // Exclude same token (observer and target are the same)
       if (observerToken.id === targetToken.id) {
-        console.warn('SF2e Visioner: Cannot calculate cover between a token and itself');
+        console.warn('SF2e Sightlines: Cannot calculate cover between a token and itself');
         return null;
       }
 
       // Check if auto-cover is enabled
       if (!game.settings.get(MODULE_ID, 'autoCover')) {
-        console.warn('SF2e Visioner: Auto-cover is disabled in module settings');
+        console.warn('SF2e Sightlines: Auto-cover is disabled in module settings');
         return null;
       }
 
@@ -2173,13 +2173,13 @@ export class Sf2eVisionerApi {
 
       return coverState || 'none';
     } catch (error) {
-      console.error('SF2e Visioner: Error getting auto-cover state:', error);
+      console.error('SF2e Sightlines: Error getting auto-cover state:', error);
       return null;
     }
   }
 
   /**
-   * Clear all SF2e Visioner data for multiple selected tokens with comprehensive cleanup
+   * Clear all SF2e Sightlines data for multiple selected tokens with comprehensive cleanup
    * - Removes visibility/cover maps from selected tokens
    * - Removes module-created effects from all actors (same as clearAllSceneData)
    * - Clears scene-level caches
@@ -2188,22 +2188,22 @@ export class Sf2eVisionerApi {
   static async clearAllDataForSelectedTokens(tokens = []) {
     try {
       if (!game.user.isGM) {
-        ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.DATA_CLEAR_GM_ONLY'));
+        ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.DATA_CLEAR_GM_ONLY'));
         return false;
       }
 
       if (!tokens || tokens.length === 0) {
-        ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.NO_TOKENS_PROVIDED'));
+        ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.NO_TOKENS_PROVIDED'));
         return false;
       }
 
       const scene = canvas?.scene;
       if (!scene) {
-        ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.NO_ACTIVE_SCENE'));
+        ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.NO_ACTIVE_SCENE'));
         return false;
       }
 
-      // 1.5) Additional safety: explicitly clear ALL visioner flags from selected tokens
+      // 1.5) Additional safety: explicitly clear ALL sightlines flags from selected tokens
       try {
         const flagUpdates = tokens.map((t) => {
           const update = { _id: t.id };
@@ -2404,7 +2404,7 @@ export class Sf2eVisionerApi {
           if (indicator && typeof indicator.hide === 'function') indicator.hide(true);
         } catch { }
       } catch (error) {
-        console.warn('SF2e Visioner | Error clearing AVS overrides for selected tokens:', error);
+        console.warn('SF2e Sightlines | Error clearing AVS overrides for selected tokens:', error);
       }
 
       // 7) Clean up any chat message flags that reference the purged tokens
@@ -2448,12 +2448,12 @@ export class Sf2eVisionerApi {
       } catch { }
 
       ui.notifications.info(
-        `SF2e Visioner: Cleared all data for ${tokens.length} selected token${tokens.length === 1 ? '' : 's'}.`,
+        `SF2e Sightlines: Cleared all data for ${tokens.length} selected token${tokens.length === 1 ? '' : 's'}.`,
       );
       return true;
     } catch (error) {
-      console.error('SF2e Visioner: Error clearing data for selected tokens:', error);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.TOKEN_CLEAR_FAILED'));
+      console.error('SF2e Sightlines: Error clearing data for selected tokens:', error);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.TOKEN_CLEAR_FAILED'));
       return false;
     }
   }
@@ -2469,7 +2469,7 @@ export class Sf2eVisionerApi {
       if (!tokens) {
         await AvsOverrideManager.clearAllOverrides();
         ui.notifications.info(
-          'SF2e Visioner | All AVS overrides cleared (memory and persistent flags)',
+          'SF2e Sightlines | All AVS overrides cleared (memory and persistent flags)',
         );
         return;
       }
@@ -2489,11 +2489,11 @@ export class Sf2eVisionerApi {
 
       const count = tokenIds.length;
       ui.notifications.info(
-        `SF2e Visioner | AVS overrides cleared for ${count} token${count !== 1 ? 's' : ''}`,
+        `SF2e Sightlines | AVS overrides cleared for ${count} token${count !== 1 ? 's' : ''}`,
       );
     } catch (err) {
-      console.error('SF2e Visioner | clearAllAVSOverrides failed:', err);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.AVS_UNAVAILABLE'));
+      console.error('SF2e Sightlines | clearAllAVSOverrides failed:', err);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_UNAVAILABLE'));
     }
   }
 
@@ -2528,7 +2528,7 @@ export class Sf2eVisionerApi {
 
       return false;
     } catch (err) {
-      console.error('SF2e Visioner | hasAVSOverrides failed:', err);
+      console.error('SF2e Sightlines | hasAVSOverrides failed:', err);
       return false;
     }
   }
@@ -2596,7 +2596,7 @@ export class Sf2eVisionerApi {
 
       return overrides;
     } catch (err) {
-      console.error('SF2e Visioner | getAVSOverrides failed:', err);
+      console.error('SF2e Sightlines | getAVSOverrides failed:', err);
       return [];
     }
   }
@@ -2616,18 +2616,18 @@ export class Sf2eVisionerApi {
   }
 
   /**
-   * Take Cover through Visioner, for HUD modules: opens the preview (for a player, on the GM's client).
+   * Take Cover through Sightlines, for HUD modules: opens the preview (for a player, on the GM's client).
    * @param {Token} token - The token taking cover
    * @returns {Promise<'handled'|'active'|'unavailable'>} 'active': it already has Take Cover (the user was
    *   told). 'unavailable': automation is off or no GM is connected; use the system's action instead.
    */
   static async takeCover(token) {
-    return takeCoverWithVisioner(token);
+    return takeCoverWithSightlines(token);
   }
 
   /**
    * Whether the "Hide Health Estimates on Hidden Tokens" setting hides this token's health from this user.
-   * Can change with the 'sf2e-visioner.visibilityMapUpdated' hook, token selection and the setting.
+   * Can change with the 'sf2e-sightlines.visibilityMapUpdated' hook, token selection and the setting.
    * @param {Token} token
    * @returns {boolean}
    */
@@ -2652,12 +2652,12 @@ export class Sf2eVisionerApi {
 /**
  * Standalone function exports for internal use
  */
-export const openTokenManager = Sf2eVisionerApi.openTokenManager;
-export const openTokenManagerWithMode = Sf2eVisionerApi.openTokenManagerWithMode;
+export const openTokenManager = Sf2eSightlinesApi.openTokenManager;
+export const openTokenManagerWithMode = Sf2eSightlinesApi.openTokenManagerWithMode;
 
 // Legacy exports for backward compatibility
-export const openVisibilityManager = Sf2eVisionerApi.openTokenManager;
-export const openVisibilityManagerWithMode = Sf2eVisionerApi.openTokenManagerWithMode;
+export const openVisibilityManager = Sf2eSightlinesApi.openTokenManager;
+export const openVisibilityManagerWithMode = Sf2eSightlinesApi.openTokenManagerWithMode;
 
 /**
  * Standalone function to get auto-cover state between two tokens
@@ -2666,7 +2666,7 @@ export const openVisibilityManagerWithMode = Sf2eVisionerApi.openTokenManagerWit
  * @param {Object} options - Additional options for cover detection
  * @returns {string|null} The cover state: "none", "lesser", "standard", "greater", or null if error
  */
-export const getAutoCoverState = Sf2eVisionerApi.getAutoCoverState;
+export const getAutoCoverState = Sf2eSightlinesApi.getAutoCoverState;
 
 /**
  * Auto-Visibility System API
@@ -2684,13 +2684,13 @@ export const autoVisibility = {
   calculateVisibility: (observer, target) =>
     autoVisibilitySystem.calculateVisibility(observer, target),
   getPerceptionProfile: (observerId, targetId) =>
-    Sf2eVisionerApi.getPerceptionProfile(observerId, targetId),
+    Sf2eSightlinesApi.getPerceptionProfile(observerId, targetId),
   getPerceptionProfileMap: (observerId) =>
-    Sf2eVisionerApi.getPerceptionProfileMap(observerId),
+    Sf2eSightlinesApi.getPerceptionProfileMap(observerId),
   setPerceptionProfile: (observerId, targetId, profile, options = {}) =>
-    Sf2eVisionerApi.setPerceptionProfile(observerId, targetId, profile, options),
+    Sf2eSightlinesApi.setPerceptionProfile(observerId, targetId, profile, options),
   setPerceptionProfileMap: (observerId, profileMap, options = {}) =>
-    Sf2eVisionerApi.setPerceptionProfileMap(observerId, profileMap, options),
+    Sf2eSightlinesApi.setPerceptionProfileMap(observerId, profileMap, options),
   getMovementPerformanceSnapshot: () =>
     autoVisibilitySystem.getMovementPerformanceSnapshot?.() ?? {
       active: false,
@@ -2710,9 +2710,9 @@ export const autoVisibility = {
   clearLightCache: () => {
     if (autoVisibilitySystem.clearLightCache) {
       autoVisibilitySystem.clearLightCache();
-      ui.notifications.info(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.CACHE_CLEARED'));
+      ui.notifications.info(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.CACHE_CLEARED'));
     } else {
-      ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.CACHE_UNAVAILABLE'));
+      ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.CACHE_UNAVAILABLE'));
     }
   },
 
@@ -2726,7 +2726,7 @@ export const autoVisibility = {
       ui.notifications.info(message);
     } else {
       ui.notifications.warn(
-        game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.VISION_CACHE_UNAVAILABLE'),
+        game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.VISION_CACHE_UNAVAILABLE'),
       );
     }
   },
@@ -2740,14 +2740,14 @@ export const autoVisibility = {
       autoVisibilitySystem.clearVisionCache();
     }
     autoVisibilitySystem.recalculateAllVisibility();
-    ui.notifications.info(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.ALL_CACHES_CLEARED'));
+    ui.notifications.info(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.ALL_CACHES_CLEARED'));
   },
 
   // Test invisibility detection for selected tokens
   testInvisibility: () => {
     const controlled = canvas.tokens.controlled;
     if (controlled.length !== 2) {
-      ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.SELECT_TWO_TOKENS'));
+      ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.SELECT_TWO_TOKENS'));
       return;
     }
 
@@ -2763,7 +2763,7 @@ export const autoVisibility = {
   resetSceneConfigFlag: () => {
     if (autoVisibilitySystem.resetSceneConfigFlag) {
       autoVisibilitySystem.resetSceneConfigFlag();
-      ui.notifications.info(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.SCENE_CONFIG_RESET'));
+      ui.notifications.info(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.SCENE_CONFIG_RESET'));
     }
   },
 
@@ -2841,7 +2841,7 @@ export const autoVisibility = {
     const controlled = canvas.tokens.controlled;
     if (!observer && !target && controlled.length !== 2) {
       ui.notifications.warn(
-        game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.SELECT_TWO_TOKENS_OR_PARAMS'),
+        game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.SELECT_TWO_TOKENS_OR_PARAMS'),
       );
       return;
     }
@@ -2850,7 +2850,7 @@ export const autoVisibility = {
     const tgt = target || controlled[1];
 
     if (!obs || !tgt) {
-      ui.notifications.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.NEED_BOTH_TOKENS'));
+      ui.notifications.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.NEED_BOTH_TOKENS'));
       return;
     }
 
@@ -2950,9 +2950,9 @@ export const autoVisibility = {
 
 /**
  * Main API export - this is what external modules should use
- * Usage: game.modules.get("sf2e-visioner").api
+ * Usage: game.modules.get("sf2e-sightlines").api
  */
-export const api = Sf2eVisionerApi;
+export const api = Sf2eSightlinesApi;
 
 // Attach the autoVisibility object to the main API
 api.autoVisibility = autoVisibility;

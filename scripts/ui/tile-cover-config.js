@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,14 +17,14 @@ const COVER_OPTIONS = [
 ];
 
 function tooltipKey(value) {
-  return `SF2E_VISIONER.UI.TILE_COVER_${value.toUpperCase()}_TOOLTIP`;
+  return `SF2E_SIGHTLINES.UI.TILE_COVER_${value.toUpperCase()}_TOOLTIP`;
 }
 
 export function onRenderTileConfig(app, html) {
   try {
     const form =
       html?.querySelector?.('form') || html?.querySelector?.('.window-content') || html;
-    if (!form || form.querySelector('.sf2e-visioner-tile-cover-settings')) return;
+    if (!form || form.querySelector('.sf2e-sightlines-tile-cover-settings')) return;
 
     const current = app?.document?.getFlag?.(MODULE_ID, 'coverOverride') || 'auto';
     const hiddenTile = !!app?.document?.getFlag?.(MODULE_ID, 'hiddenTile');
@@ -32,16 +32,16 @@ export function onRenderTileConfig(app, html) {
     const stealthDC = Number.isFinite(savedStealthDC) && savedStealthDC > 0
       ? Math.round(savedStealthDC) : '';
     const fieldset = document.createElement('fieldset');
-    fieldset.className = 'sf2e-visioner-tile-cover-settings';
+    fieldset.className = 'sf2e-sightlines-tile-cover-settings';
     fieldset.innerHTML = `
-      <legend>SF2e Visioner</legend>
+      <legend>SF2e Sightlines</legend>
       <div class="form-group">
-        <label>${game.i18n.localize('SF2E_VISIONER.UI.COVER_LABEL')}</label>
+        <label>${game.i18n.localize('SF2E_SIGHTLINES.UI.COVER_LABEL')}</label>
         <div class="cover-override-buttons">
           ${COVER_OPTIONS.map(
             ({ value, icon }) => `
               <button type="button"
-                      class="visioner-icon-btn ${current === value ? 'active' : ''}"
+                      class="sightlines-icon-btn ${current === value ? 'active' : ''}"
                       data-cover-override="${value}"
                       data-tooltip="${game.i18n.localize(tooltipKey(value))}">
                 <i class="${icon}"></i>
@@ -99,6 +99,6 @@ export function onRenderTileConfig(app, html) {
       await runSearchExplorationForTile(tile);
     });
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to inject Tile cover configuration:', error);
+    console.warn('SF2e Sightlines | Failed to inject Tile cover configuration:', error);
   }
 }

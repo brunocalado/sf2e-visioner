@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -41,7 +41,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
     try {
       if (!dialog?.check || !Array.isArray(dialog.check.modifiers)) return;
       const mods = dialog.check.modifiers;
-      const existing = mods.find((m) => m?.slug === 'sf2e-visioner-cover');
+      const existing = mods.find((m) => m?.slug === 'sf2e-sightlines-cover');
 
       const shouldKeep = keepWhenZero ? bonus > 1 || bonus === 0 : bonus > 1;
 
@@ -67,7 +67,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
           try {
             if (game?.pf2e?.Modifier) {
               coverModifier = new game.pf2e.Modifier({
-                slug: 'sf2e-visioner-cover',
+                slug: 'sf2e-sightlines-cover',
                 label,
                 modifier: bonus,
                 type: 'circumstance',
@@ -75,7 +75,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
               });
             } else {
               coverModifier = {
-                slug: 'sf2e-visioner-cover',
+                slug: 'sf2e-sightlines-cover',
                 label,
                 modifier: bonus,
                 type: 'circumstance',
@@ -88,7 +88,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
               mods.push(coverModifier);
             }
           } catch (e) {
-            console.warn('SF2e Visioner | Failed to create cover modifier:', e);
+            console.warn('SF2e Sightlines | Failed to create cover modifier:', e);
           }
         }
       } else if (existing) {
@@ -99,14 +99,14 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
       try {
         if (typeof dialog.check.calculateTotal === 'function') dialog.check.calculateTotal();
       } catch (e) {
-        console.warn('SF2e Visioner | Failed to recalculate dialog total:', e);
+        console.warn('SF2e Sightlines | Failed to recalculate dialog total:', e);
       }
 
       if (render) {
         try {
           dialog.render(false);
         } catch (e) {
-          console.warn('SF2e Visioner | Dialog re-render failed:', e);
+          console.warn('SF2e Sightlines | Dialog re-render failed:', e);
         }
       }
     } catch (_) { }
@@ -184,7 +184,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
       let overrideSource = null;
       try {
         // Prefer roll-specific override if a rollId is present in message context
-        const rollId = ctx?._visionerRollId || data?.flags?.[MODULE_ID]?.rollId || null;
+        const rollId = ctx?._sightlinesRollId || data?.flags?.[MODULE_ID]?.rollId || null;
         const overrideData = this.autoCoverSystem.consumeCoverOverride(
           hider,
           target,
@@ -199,7 +199,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
           state = overrideData.state;
         }
       } catch (e) {
-        console.warn('SF2e Visioner | Failed to check override manager:', e);
+        console.warn('SF2e Sightlines | Failed to check override manager:', e);
       }
 
       // Store override information in chat message flags for later display
@@ -220,7 +220,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
           this.autoCoverSystem.setRollOverride(
             hider,
             target,
-            ctx?._visionerRollId,
+            ctx?._sightlinesRollId,
             overrideData.originalDetected,
             overrideData.finalState,
           );
@@ -230,11 +230,11 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
             try {
               doc.updateSource({ [`flags.${MODULE_ID}.coverOverride`]: overrideData });
             } catch (e) {
-              console.warn('SF2e Visioner | Failed to update document source:', e);
+              console.warn('SF2e Sightlines | Failed to update document source:', e);
             }
           }
         } catch (e) {
-          console.warn('SF2e Visioner | Failed to store override info in message flags:', e);
+          console.warn('SF2e Sightlines | Failed to store override info in message flags:', e);
         }
       }
 
@@ -246,7 +246,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
         this.autoCoverSystem.recordPair(hider.id, target.id);
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Error in onPreCreateChatMessage:', e);
+      console.warn('SF2e Sightlines | Error in onPreCreateChatMessage:', e);
     }
   }
 
@@ -327,7 +327,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
                     this.autoCoverSystem.setRollOverride(hider, tgt, rollId, detectedState, chosen);
                   } else {
                     console.warn(
-                      'SF2e Visioner | Could not resolve target token ID for dialog override',
+                      'SF2e Sightlines | Could not resolve target token ID for dialog override',
                     );
                   }
                 }
@@ -363,7 +363,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
                 this.autoCoverSystem.recordPair(hider.id, target.id);
               }
             } catch (cbErr) {
-              console.error('SF2e Visioner | Stealth onChosen callback error:', cbErr);
+              console.error('SF2e Sightlines | Stealth onChosen callback error:', cbErr);
             }
           },
         );
@@ -400,7 +400,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
         try {
           await this.autoCoverSystem.cleanupCover(target, attacker);
         } catch (e) {
-          console.warn('SF2e Visioner | Failed to cleanup ephemeral cover effects:', e);
+          console.warn('SF2e Sightlines | Failed to cleanup ephemeral cover effects:', e);
         }
       }
     } catch (_) { }
@@ -443,7 +443,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
             actor: context.actor || hider.actor,
             messageId: `stealth-check-${Date.now()}`, // Temporary ID until real message is created
             timestamp: Date.now(),
-            rollId: context._visionerRollId,
+            rollId: context._sightlinesRollId,
           };
 
           // Capture start positions immediately when stealth check begins, using stored coordinates
@@ -451,7 +451,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
 
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Failed to capture start positions during stealth check:', error);
+        console.warn('SF2e Sightlines | Failed to capture start positions during stealth check:', error);
       }
 
       try {
@@ -477,7 +477,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
             const originalDetectedState = state;
             const originalBonus = Number(COVER_STATES?.[originalDetectedState]?.bonusStealth ?? 0);
             const rollId = foundry?.utils?.randomID?.();
-            context._visionerRollId = rollId;
+            context._sightlinesRollId = rollId;
 
             let isOverride = false;
             try {
@@ -515,29 +515,29 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
                 isOverride = true;
               }
             } catch (e) {
-              console.warn('SF2e Visioner | Stealth-initiative cover resolution failed:', e);
+              console.warn('SF2e Sightlines | Stealth-initiative cover resolution failed:', e);
             }
 
             const bonus = Number(COVER_STATES?.[state]?.bonusStealth ?? 0);
 
             try {
-              context._visionerStealth = {
+              context._sightlinesStealth = {
                 state,
                 bonus,
                 isOverride,
-                rollId: context?._visionerRollId,
+                rollId: context?._sightlinesRollId,
                 source: isOverride ? 'override' : 'automatic',
               };
             } catch (_) { }
           } catch (e) {
-            console.warn('SF2e Visioner | ⚠️ Stealth cover handling failed', e);
+            console.warn('SF2e Sightlines | ⚠️ Stealth cover handling failed', e);
           }
         }
       } catch (e) {
-        console.warn('SF2e Visioner | ❌ Error in popup wrapper:', e);
+        console.warn('SF2e Sightlines | ❌ Error in popup wrapper:', e);
       }
 
-      const coverInfo = context?._visionerStealth;
+      const coverInfo = context?._sightlinesStealth;
       const bonus = Number(coverInfo?.bonus) || 0;
 
       if (bonus > 1 && this._shouldApplyStealthCoverModifier(context)) {
@@ -555,14 +555,14 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
         try {
           pf2eMod = game?.pf2e?.Modifier
             ? new game.pf2e.Modifier({
-              slug: 'sf2e-visioner-cover',
+              slug: 'sf2e-sightlines-cover',
               label,
               modifier: bonus,
               type: 'circumstance',
               enabled: true, // Explicitly set enabled to true
             })
             : {
-              slug: 'sf2e-visioner-cover',
+              slug: 'sf2e-sightlines-cover',
               label,
               modifier: bonus,
               type: 'circumstance',
@@ -570,7 +570,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
             };
         } catch (_) {
           pf2eMod = {
-            slug: 'sf2e-visioner-cover',
+            slug: 'sf2e-sightlines-cover',
             label,
             modifier: bonus,
             type: 'circumstance',
@@ -581,7 +581,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
         const already = !!(
           check?.modifiers &&
           typeof check.modifiers.some === 'function' &&
-          check.modifiers.some((m) => m?.slug === 'sf2e-visioner-cover')
+          check.modifiers.some((m) => m?.slug === 'sf2e-sightlines-cover')
         );
         if (!already && check && typeof check.push === 'function') {
           check.push(pf2eMod);
@@ -592,7 +592,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
         success: true,
       };
     } catch (error) {
-      console.error('SF2e Visioner | StealthCheckUseCase.handleRoll error:', error);
+      console.error('SF2e Sightlines | StealthCheckUseCase.handleRoll error:', error);
       return { success: false };
     }
   }
@@ -631,7 +631,7 @@ class StealthCheckUseCase extends BaseAutoCoverUseCase {
       // Debug logging removed - sneak action detection working correctly
       return hasActionSneak;
     } catch (error) {
-      console.warn('SF2e Visioner | Error detecting Sneak action:', error);
+      console.warn('SF2e Sightlines | Error detecting Sneak action:', error);
       return false;
     }
   }

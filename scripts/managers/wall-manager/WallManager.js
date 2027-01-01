@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,36 +7,36 @@
  */
 
 /**
- * Visioner Wall Manager - ApplicationV2 dialog to manage per-wall settings in bulk
+ * Sightlines Wall Manager - ApplicationV2 dialog to manage per-wall settings in bulk
  */
 
 import { MODULE_ID, TOOLKIT_ID } from '../../constants.js';
 import { loadDialogCSS, loadSharedUICSS } from '../../css-loader.js';
 import { getWallImage } from '../../utils.js';
 
-export class VisionerWallManager extends foundry.applications.api.ApplicationV2 {
+export class SightlinesWallManager extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = {
-    id: 'sf2e-visioner-wall-manager',
+    id: 'sf2e-sightlines-wall-manager',
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark'],
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.WALL_SETTINGS'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.WALL_SETTINGS'),
       icon: 'fas fa-grip-lines-vertical',
       resizable: true,
     },
     position: { width: 700, height: 600 },
     actions: {
-      apply: VisionerWallManager._onApply,
-      close: VisionerWallManager._onClose,
-      bulkHiddenOn: VisionerWallManager._onBulkHiddenOn,
-      bulkHiddenOff: VisionerWallManager._onBulkHiddenOff,
-      bulkCoverAuto: VisionerWallManager._onBulkCoverAuto,
-      bulkCoverNone: VisionerWallManager._onBulkCoverNone,
-      bulkCoverLesser: VisionerWallManager._onBulkCoverLesser,
-      bulkCoverStandard: VisionerWallManager._onBulkCoverStandard,
-      bulkCoverGreater: VisionerWallManager._onBulkCoverGreater,
-      setCoverOverride: VisionerWallManager._onSetCoverOverride,
-      selectWall: VisionerWallManager._onSelectWall,
+      apply: SightlinesWallManager._onApply,
+      close: SightlinesWallManager._onClose,
+      bulkHiddenOn: SightlinesWallManager._onBulkHiddenOn,
+      bulkHiddenOff: SightlinesWallManager._onBulkHiddenOff,
+      bulkCoverAuto: SightlinesWallManager._onBulkCoverAuto,
+      bulkCoverNone: SightlinesWallManager._onBulkCoverNone,
+      bulkCoverLesser: SightlinesWallManager._onBulkCoverLesser,
+      bulkCoverStandard: SightlinesWallManager._onBulkCoverStandard,
+      bulkCoverGreater: SightlinesWallManager._onBulkCoverGreater,
+      setCoverOverride: SightlinesWallManager._onSetCoverOverride,
+      selectWall: SightlinesWallManager._onSelectWall,
     },
   };
 
@@ -94,7 +94,7 @@ export class VisionerWallManager extends foundry.applications.api.ApplicationV2 
   static async _onApply(event, _button) {
     const app = this; // ApplicationV2 instance
     try {
-      const form = app.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+      const form = app.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
       if (!form) return app.close();
 
       // Close dialog early to show progress
@@ -240,7 +240,7 @@ export class VisionerWallManager extends foundry.applications.api.ApplicationV2 
       // Apply updates with progress (only if there are changes)
       if (updates.length > 0) {
         // Import progress system after we know we have work to do
-        const { VisionerProgress } = await import('../progress.js');
+        const { SightlinesProgress } = await import('../progress.js');
 
         // Use larger batches for better performance
         const batchSize = Math.max(50, Math.min(100, Math.ceil(updates.length / 10))); // Adaptive batch size
@@ -250,7 +250,7 @@ export class VisionerWallManager extends foundry.applications.api.ApplicationV2 
         }
 
         // Create progress bar with batch count instead of individual walls
-        const progressBar = new VisionerProgress(
+        const progressBar = new SightlinesProgress(
           `Applying Changes to ${updates.length} Walls`,
           wallBatches.length + 1,
         );
@@ -392,32 +392,32 @@ export class VisionerWallManager extends foundry.applications.api.ApplicationV2 
   }
 
   static async _onBulkHiddenOn(event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
     if (form) this.constructor._setAll(form, 'input[name$=".hiddenWall"]', true);
   }
   static async _onBulkHiddenOff(event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
     if (form) this.constructor._setAll(form, 'input[name$=".hiddenWall"]', false);
   }
 
   static async _onBulkCoverAuto(event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
     if (form) this.constructor._setAllCoverOverride(form, 'auto');
   }
   static async _onBulkCoverNone(event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
     if (form) this.constructor._setAllCoverOverride(form, 'none');
   }
   static async _onBulkCoverLesser(event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
     if (form) this.constructor._setAllCoverOverride(form, 'lesser');
   }
   static async _onBulkCoverStandard(event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
     if (form) this.constructor._setAllCoverOverride(form, 'standard');
   }
   static async _onBulkCoverGreater(event, _button) {
-    const form = this.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+    const form = this.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
     if (form) this.constructor._setAllCoverOverride(form, 'greater');
   }
 
@@ -428,7 +428,7 @@ export class VisionerWallManager extends foundry.applications.api.ApplicationV2 
       if (!wallId || !coverType) return;
 
       // Remove active class from all cover override buttons for this wall
-      const form = this.element?.querySelector?.('form.sf2e-visioner-wall-manager');
+      const form = this.element?.querySelector?.('form.sf2e-sightlines-wall-manager');
       if (form) {
         const wallButtons = form.querySelectorAll(
           `button[data-wall-id="${wallId}"][data-cover-override]`,

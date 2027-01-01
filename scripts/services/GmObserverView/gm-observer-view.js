@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,10 +30,10 @@ const SHOW_WALL_HIGHLIGHTS_SETTING_KEY = 'showGmObserverWallHighlights';
 const DARKNESS_STRENGTH_SETTING_KEY = 'gmObserverViewDarknessOpacity';
 const DEFAULT_DARKNESS_STRENGTH = 0.7;
 const TOKEN_PRESENTATION_KEY = '_pvGmObserverViewPresentation';
-const MODE_INDICATOR_ID = 'sf2e-visioner-gm-observer-indicator';
-const MODE_INDICATOR_POSITION_KEY = 'sf2e-visioner-gm-observer-indicator-pos';
+const MODE_INDICATOR_ID = 'sf2e-sightlines-gm-observer-indicator';
+const MODE_INDICATOR_POSITION_KEY = 'sf2e-sightlines-gm-observer-indicator-pos';
 const MODE_INDICATOR_DRAG_THRESHOLD = 4;
-const ACTIVE_BODY_CLASS = 'sf2e-visioner-gm-observer-view-active';
+const ACTIVE_BODY_CLASS = 'sf2e-sightlines-gm-observer-view-active';
 const HIDDEN_FILTER_UNIFORMS = Object.freeze({
   stripeColor: colorNumberToRgb(VISIBILITY_CANVAS_COLORS.hidden),
   outlineColor: colorNumberToRgb(VISIBILITY_CANVAS_COLORS.hidden),
@@ -373,7 +373,7 @@ function attachOwnedOutline(token, presentation) {
     outlineFilter.thickness = 2;
 
     const container = new Container();
-    container.name = 'SF2e Visioner GM Observer State Outline';
+    container.name = 'SF2e Sightlines GM Observer State Outline';
     let outlineSprite = null;
     let badge = null;
     if (typeof Sprite === 'function' && mesh.texture && typeof container.addChild === 'function') {
@@ -970,7 +970,7 @@ function syncModeIndicator(active) {
   indicator.className = `${MODULE_ID} ${TOOLKIT_ID} pv-float`;
   indicator.setAttribute('aria-pressed', 'true');
   indicator.title = localizeOrFallback(
-    'SF2E_VISIONER.GM_OBSERVER_VIEW_INDICATOR.hint',
+    'SF2E_SIGHTLINES.GM_OBSERVER_VIEW_INDICATOR.hint',
     'GM Observer View is active. Drag to move; click to disable.',
   );
 
@@ -979,9 +979,9 @@ function syncModeIndicator(active) {
   icon.setAttribute('aria-hidden', 'true');
 
   const label = document.createElement('span');
-  label.className = 'sf2e-visioner-gm-observer-indicator-label';
+  label.className = 'sf2e-sightlines-gm-observer-indicator-label';
   label.textContent = localizeOrFallback(
-    'SF2E_VISIONER.GM_OBSERVER_VIEW_INDICATOR.label',
+    'SF2E_SIGHTLINES.GM_OBSERVER_VIEW_INDICATOR.label',
     'GM Observer View',
   );
 
@@ -1030,7 +1030,7 @@ export const gmObserverView = {
     return token ? restoreTokenPresentation(token) : false;
   },
 
-  afterCoreTokenRefresh(token, { coreVisible = false, visionerState = null } = {}) {
+  afterCoreTokenRefresh(token, { coreVisible = false, sightlinesState = null } = {}) {
     if (!token) return 'unchanged';
     restoreTokenPresentation(token);
 
@@ -1042,7 +1042,7 @@ export const gmObserverView = {
       culled: isTokenCulled(token),
       hasObservers: hasCurrentObservers(),
       coreVisible,
-      visionerState,
+      sightlinesState,
     });
     if (presentation === 'unchanged') {
       removeOwnedFilter(token, { destroy: true });
@@ -1111,8 +1111,8 @@ export const gmObserverView = {
   },
 
   registerHooks() {
-    if (globalThis.__sf2eVisionerGmObserverViewHooksRegistered) return;
-    globalThis.__sf2eVisionerGmObserverViewHooksRegistered = true;
+    if (globalThis.__sf2eSightlinesGmObserverViewHooksRegistered) return;
+    globalThis.__sf2eSightlinesGmObserverViewHooksRegistered = true;
 
     globalThis.Hooks?.on?.('canvasReady', async () => {
       if (this.isActive()) await disableCompetingGmVision();

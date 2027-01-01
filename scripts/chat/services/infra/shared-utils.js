@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -261,12 +261,12 @@ export async function applyVisibilityChanges(observer, changes, options = {}) {
       // Default to true unless explicitly disabled
 
       if (changesByTarget.size === 0) {
-        console.warn('SF2e Visioner | No changes found - cannot set AVS overrides');
+        console.warn('SF2e Sightlines | No changes found - cannot set AVS overrides');
       } else {
         try {
           await AvsOverrideManager.setPairOverrides(observer, changesByTarget, options);
         } catch (avsError) {
-          console.warn('SF2e Visioner | Failed to set AVS pair overrides:', avsError);
+          console.warn('SF2e Sightlines | Failed to set AVS pair overrides:', avsError);
         }
       }
     }
@@ -813,13 +813,13 @@ export function calculateStealthRollTotals(
   allOutcomes = [],
 ) {
   // Get the original cover bonus that was applied to the base roll
-  const visionerContext = actionData?.context?._visionerStealth;
-  let originalCoverBonus = Number(visionerContext?.bonus || 0);
+  const sightlinesContext = actionData?.context?._sightlinesStealth;
+  let originalCoverBonus = Number(sightlinesContext?.bonus || 0);
 
   // Try to get original modifier from stored map if available
   const rollId =
-    visionerContext?.rollId ||
-    actionData?.context?._visionerRollId ||
+    sightlinesContext?.rollId ||
+    actionData?.context?._sightlinesRollId ||
     actionData?.flags?.[MODULE_ID]?.rollId;
   let originalModifier = null;
 
@@ -830,7 +830,7 @@ export function calculateStealthRollTotals(
         originalCoverBonus = Number(originalModifier.finalBonus || originalModifier.bonus || 0);
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to retrieve original cover modifier:', e);
+      console.warn('SF2e Sightlines | Failed to retrieve original cover modifier:', e);
     }
   }
 
@@ -843,7 +843,7 @@ export function calculateStealthRollTotals(
       const slug = mod.slug?.toLowerCase() || '';
       // Only match modifiers that are specifically cover-related, not just containing "cover"
       return (
-        slug === 'sf2e-visioner-cover' || // Our own cover modifier
+        slug === 'sf2e-sightlines-cover' || // Our own cover modifier
         label.includes('cover bonus') ||
         label.includes('cover stealth') ||
         (label.includes('cover') && label.includes('stealth')) ||
@@ -893,7 +893,7 @@ export function calculateStealthRollTotals(
       // it might be a detection error. Cap the adjustment to prevent unreasonable results.
       if (currentCoverState === 'none' && originalCoverBonus > 4) {
         console.warn(
-          'SF2e Visioner | Large cover bonus detected for no-cover situation. Limiting adjustment.',
+          'SF2e Sightlines | Large cover bonus detected for no-cover situation. Limiting adjustment.',
         );
         total = baseTotal;
       } else {

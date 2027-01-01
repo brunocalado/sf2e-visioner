@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,7 +12,7 @@ import { normalizeVisibilityFactorLightingKey } from '../HoverTooltip/hover-tool
 export const EXPLAIN_REASON_LIMIT = 3;
 export const EXPLAIN_OBSERVER_LIMIT = 4;
 
-const I18N = 'SF2E_VISIONER.HOVER_EXPLAIN';
+const I18N = 'SF2E_SIGHTLINES.HOVER_EXPLAIN';
 
 export function canExplainTarget(token, { isGM = false, playersAllowed = false } = {}) {
   if (!token || token.destroyed) return false;
@@ -65,13 +65,13 @@ function esc(value) {
 function stateName(state, { localize }) {
   const icon = VISIBILITY_STATES[state]?.icon;
   const mark = icon ? `<i class="${icon}" aria-hidden="true"></i>` : '';
-  return `<span class="pvhe-state-name visibility-${esc(state)}">${mark}${esc(localize(`SF2E_VISIONER.VISIBILITY_STATES.${state}`))}</span>`;
+  return `<span class="pvhe-state-name visibility-${esc(state)}">${mark}${esc(localize(`SF2E_SIGHTLINES.VISIBILITY_STATES.${state}`))}</span>`;
 }
 
 function lightingLabel(lighting, { localize }) {
   if (!lighting) return '';
   const key = normalizeVisibilityFactorLightingKey(lighting);
-  return esc(localize(`SF2E_VISIONER.VISIBILITY_FACTORS.LIGHTING.${key}`));
+  return esc(localize(`SF2E_SIGHTLINES.VISIBILITY_FACTORS.LIGHTING.${key}`));
 }
 
 function stateLine(entry, text) {

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -131,7 +131,7 @@ export class BasePreviewDialog extends foundry.applications.api.HandlebarsApplic
     const root = this.element;
     if (!root) return;
 
-    // Only apply to Visioner action dialogs (seek/hide/sneak/etc.) that contain tables
+    // Only apply to Sightlines action dialogs (seek/hide/sneak/etc.) that contain tables
     const isActionDialog = root.classList.contains(MODULE_ID) &&
       (
         root.classList.contains('seek-preview-dialog') ||

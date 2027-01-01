@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -106,11 +106,11 @@ async function handleCombatStart(combat) {
           retries--;
         }
       } catch (error) {
-        console.error('SF2e Visioner: Error recalculating visibility on combat start:', error);
+        console.error('SF2e Sightlines: Error recalculating visibility on combat start:', error);
       }
     }
   } catch (error) {
-    console.error('SF2e Visioner: Error setting up visibility recalculation on combat start:', error);
+    console.error('SF2e Sightlines: Error setting up visibility recalculation on combat start:', error);
   }
 
   const combatTracker = combat ?? game.combat;
@@ -207,7 +207,7 @@ export async function handleCombatEnd(combat = null) {
         if (Object.keys(update).length > 1) tokenUpdates.push(update);
         if (tokenChanged) clearedCount++;
       } catch (error) {
-        console.error(`SF2e Visioner: Error clearing flags for token ${token.document.name}:`, error);
+        console.error(`SF2e Sightlines: Error clearing flags for token ${token.document.name}:`, error);
       }
     }
 
@@ -227,10 +227,10 @@ export async function handleCombatEnd(combat = null) {
     }
 
     if (clearedCount > 0) {
-      ui.notifications.info(`SF2e Visioner: Cleared flags on ${clearedCount} combatant tokens after combat.`);
+      ui.notifications.info(`SF2e Sightlines: Cleared flags on ${clearedCount} combatant tokens after combat.`);
     }
   } catch (error) {
-    console.error('SF2e Visioner: Error resetting flags after combat:', error);
+    console.error('SF2e Sightlines: Error resetting flags after combat:', error);
   } finally {
     combatEndCleanupInProgress = false;
   }
@@ -376,6 +376,6 @@ export async function checkAvsOverrides() {
       indicator.hide(true);
     }
   } catch (e) {
-    console.error('SF2e Visioner | Error checking AVS overrides on turn change:', e);
+    console.error('SF2e Sightlines | Error checking AVS overrides on turn change:', e);
   }
 }

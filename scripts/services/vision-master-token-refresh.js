@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -107,7 +107,7 @@ export function createVisionMasterTokenRefresh({
       try {
         await updateSharedVisionIndicator(token);
       } catch (error) {
-        warn('SF2e Visioner | Failed to update shared vision indicator:', error);
+        warn('SF2e Sightlines | Failed to update shared vision indicator:', error);
       }
     }
 

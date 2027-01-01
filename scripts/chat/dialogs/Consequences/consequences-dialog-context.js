@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -178,7 +178,7 @@ function hasExistingConsequencesOverrides(app, processedOutcomes, context) {
       if (forwardOverride || reverseOverride) return true;
     }
   } catch (err) {
-    console.warn('SF2e Visioner | Error checking for existing overrides:', err);
+    console.warn('SF2e Sightlines | Error checking for existing overrides:', err);
   }
 
   return false;

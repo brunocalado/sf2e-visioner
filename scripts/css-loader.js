@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -9,7 +9,7 @@
 /**
  * Lazy CSS Loader
  * Loads module stylesheets on-demand instead of all at init.
- * Reduces style recalculation overhead when Visioner UI isn't active.
+ * Reduces style recalculation overhead when Sightlines UI isn't active.
  */
 
 import { MODULE_ID } from './constants.js';

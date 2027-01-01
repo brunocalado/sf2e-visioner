@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -38,11 +38,11 @@ import { logControlTokenVisibilitySnapshot } from '../helpers/visibility-debug.j
 import { getCacheInvalidationRevision } from '../utils/cache-invalidation.js';
 import { buildTokenSensesCacheKey } from '../visibility/auto-visibility/core/TokenSenseSignatureCache.js';
 
-const lifecycleBindingState = (globalThis.__sf2eVisionerLifecycleBindings ??= {
+const lifecycleBindingState = (globalThis.__sf2eSightlinesLifecycleBindings ??= {
   hookKeys: new Set(),
   windowKeys: new Set(),
 });
-const controlTokenSessionState = (globalThis.__sf2eVisionerControlTokenSessions ??= {
+const controlTokenSessionState = (globalThis.__sf2eSightlinesControlTokenSessions ??= {
   sequence: 0,
   tokenId: null,
   timers: new Set(),
@@ -63,12 +63,12 @@ const CONTROL_TOKEN_SELECTION_PERCEPTION_FLUSH_MS = 180;
 const CONTROL_TOKEN_POST_RECALC_VISIBILITY_REFRESH_DELAYS_MS = Object.freeze([75, 250]);
 const NO_OBSERVER_VISIBILITY_REFRESH_DELAYS_MS = Object.freeze([0, 75, 250]);
 const CONTROLLED_DRAG_POINTER_MOVE_REFRESH_MS = 50;
-const controlledDragPointerMoveRefreshState = (globalThis.__sf2eVisionerDragPointerMoveRefresh ??= {
+const controlledDragPointerMoveRefreshState = (globalThis.__sf2eSightlinesDragPointerMoveRefresh ??= {
   lastRefreshAt: 0,
   refreshFrameId: null,
   timeoutId: null,
 });
-const fallbackHudButtonState = (globalThis.__sf2eVisionerFallbackHudButton ??= {
+const fallbackHudButtonState = (globalThis.__sf2eSightlinesFallbackHudButton ??= {
   documentListenersBound: false,
   button: null,
   token: null,
@@ -367,7 +367,7 @@ function scheduleNoObserverVisibilityRefresh() {
 function refreshPendingVisibilityAfterControlToken(token = canvas?.tokens?.controlled?.[0]) {
   try {
     if (isSelectAllTokenVisibilityBypassActive()) {
-      restoreVisionerHiddenTokensForSelectAll();
+      restoreSightlinesHiddenTokensForSelectAll();
     }
     if (!restoreControlTokenHiddenRenderStates(token)) {
       captureControlTokenHiddenRenderStates(token);
@@ -395,7 +395,7 @@ async function refreshSystemHiddenHighlightsForControlToken(token) {
     const { updateSystemHiddenTokenHighlights } = await import('../services/visual-effects.js');
     await updateSystemHiddenTokenHighlights(token.document.id);
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to update system-hidden token highlights:', error);
+    console.warn('SF2e Sightlines | Failed to update system-hidden token highlights:', error);
   }
 }
 
@@ -489,7 +489,7 @@ function registerSelectAllTokenVisibilityBypassListener() {
   );
 }
 
-function restoreVisionerHiddenTokensForSelectAll() {
+function restoreSightlinesHiddenTokensForSelectAll() {
   // Freeze+settle: the select-all visibility bypass is applied by the detection
   // wrappers (isSelectAllTokenVisibilityBypassActive) returning core's result,
   // so core re-renders every token natively — no render-lock restore needed.
@@ -499,7 +499,7 @@ function restoreVisionerHiddenTokensForSelectAll() {
 
 function handleSelectAllTokenVisibilityBypassKeydown(event) {
   if (!primeSelectAllTokenVisibilityBypassFromKeyboard(event)) return;
-  restoreVisionerHiddenTokensForSelectAll();
+  restoreSightlinesHiddenTokensForSelectAll();
 }
 
 async function refreshVisionSharingTokenIds() {
@@ -600,10 +600,10 @@ async function reapplyRuleElementsOnLoad() {
       const itemsWithRules =
         actor.items?.filter((i) => {
           const rules = i.system?.rules || [];
-          return rules.some((rule) => rule.key === 'SF2eVisionerEffect');
+          return rules.some((rule) => rule.key === 'SF2eSightlinesEffect');
         }) || [];
       log.debug(() => ({
-        msg: 'Actor items with Visioner rules scanned',
+        msg: 'Actor items with Sightlines rules scanned',
         actor: actor.name,
         items: itemsWithRules.length,
       }));
@@ -612,7 +612,7 @@ async function reapplyRuleElementsOnLoad() {
         const rules = item.system?.rules || [];
 
         log.debug(() => ({
-          msg: 'Found SF2eVisionerEffect on existing item, reapplying',
+          msg: 'Found SF2eSightlinesEffect on existing item, reapplying',
           itemName: item.name,
           itemType: item.type,
           actorName: actor.name,
@@ -625,7 +625,7 @@ async function reapplyRuleElementsOnLoad() {
         await new Promise((resolve) => setTimeout(resolve, 100));
 
         for (const rule of rules) {
-          if (rule.key === 'SF2eVisionerEffect') {
+          if (rule.key === 'SF2eSightlinesEffect') {
             try {
               // Try to get the rule element instance from the effect
               let instance = null;
@@ -711,12 +711,12 @@ async function reapplyRuleElementsOnLoad() {
     }));
 
     try {
-      if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateForTokens) {
-        await window.sf2eVisioner.services.autoVisibilitySystem.recalculateForTokens(
+      if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateForTokens) {
+        await window.sf2eSightlines.services.autoVisibilitySystem.recalculateForTokens(
           tokensWithRuleElements,
         );
-      } else if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll) {
-        await window.sf2eVisioner.services.autoVisibilitySystem.recalculateAll();
+      } else if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll) {
+        await window.sf2eSightlines.services.autoVisibilitySystem.recalculateAll();
       } else if (canvas?.perception) {
         scheduleCanvasPerceptionUpdate({ refreshVision: true, refreshOcclusion: true });
       }
@@ -881,13 +881,13 @@ export async function onCanvasReady() {
   try {
     await refreshVisionSharingTokenIds();
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to refresh vision sharing on scene change:', error);
+    console.warn('SF2e Sightlines | Failed to refresh vision sharing on scene change:', error);
   }
 
   try {
     await reapplyRuleElementsOnLoad();
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to reapply rule elements on load:', error);
+    console.warn('SF2e Sightlines | Failed to reapply rule elements on load:', error);
   }
 
   try {
@@ -941,7 +941,7 @@ export async function onCanvasReady() {
           } catch (error) {
             // If the optimized method fails, do nothing rather than triggering AVS
             console.warn(
-              'SF2e Visioner | Failed to use optimized wall indicator update, skipping:',
+              'SF2e Sightlines | Failed to use optimized wall indicator update, skipping:',
               error,
             );
           }
@@ -958,7 +958,7 @@ export async function onCanvasReady() {
           );
           await updateSystemHiddenTokenHighlights(null, null, { allowControlledFallback: false });
         } catch (error) {
-          console.warn('SF2e Visioner | Failed to clear system-hidden token highlights:', error);
+          console.warn('SF2e Sightlines | Failed to clear system-hidden token highlights:', error);
         }
         scheduleNoObserverVisibilityRefresh();
       }
@@ -1025,7 +1025,7 @@ export async function onCanvasReady() {
         }
       }, 100);
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to update highlights on condition add:', error);
+      console.warn('SF2e Sightlines | Failed to update highlights on condition add:', error);
     }
   });
 
@@ -1066,7 +1066,7 @@ export async function onCanvasReady() {
         }
       }, 100);
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to update highlights on condition remove:', error);
+      console.warn('SF2e Sightlines | Failed to update highlights on condition remove:', error);
     }
   });
 
@@ -1096,7 +1096,7 @@ export async function onCanvasReady() {
       indicator.hide(true);
       indicator.forgetRejections();
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to hide indicator on scene change:', error);
+      console.warn('SF2e Sightlines | Failed to hide indicator on scene change:', error);
     }
   });
 
@@ -1108,7 +1108,7 @@ export async function onCanvasReady() {
       indicator.hide();
     } catch (error) {
       console.warn(
-        'SF2e Visioner | Failed to hide shared vision indicator on scene change:',
+        'SF2e Sightlines | Failed to hide shared vision indicator on scene change:',
         error,
       );
     }
@@ -1136,7 +1136,7 @@ export async function onCanvasReady() {
         indicator.hide();
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to update shared vision indicator:', error);
+      console.warn('SF2e Sightlines | Failed to update shared vision indicator:', error);
     }
   });
 
@@ -1161,7 +1161,7 @@ export async function onCanvasReady() {
           try {
             const shouldRecalculate = shouldRunControlTokenSelectionAvsRecalc(token);
             const result = shouldRecalculate
-              ? window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateForTokens?.([
+              ? window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateForTokens?.([
                   session.tokenId,
                 ])
               : undefined;
@@ -1324,7 +1324,7 @@ export function setupFallbackHUDButton() {
       button.classList.remove('dragging');
       if (fallbackHudButtonState.hasDragged) {
         localStorage.setItem(
-          'sf2e-visioner-button-pos',
+          'sf2e-sightlines-button-pos',
           JSON.stringify({ left: button.style.left, top: button.style.top }),
         );
         setTimeout(() => (fallbackHudButtonState.hasDragged = false), 100);
@@ -1336,13 +1336,13 @@ export function setupFallbackHUDButton() {
   }
 
   bindHookOnce('fallbackHudButtonControlToken', 'controlToken', (token, controlled) => {
-    document.querySelectorAll('.sf2e-visioner-floating-button').forEach((btn) => btn.remove());
+    document.querySelectorAll('.sf2e-sightlines-floating-button').forEach((btn) => btn.remove());
     fallbackHudButtonState.button = null;
     fallbackHudButtonState.token = null;
     fallbackHudButtonState.isDragging = false;
     if (controlled && game.user.isGM && !game.settings.get(MODULE_ID, 'useHudButton')) {
       const button = document.createElement('div');
-      button.className = `sf2e-visioner-floating-button ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
+      button.className = `sf2e-sightlines-floating-button ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
       button.innerHTML = '<i class="fas fa-face-hand-peeking"></i>';
       button.title = 'Token Manager (Left: Target, Right: Observer) - Drag to move';
       fallbackHudButtonState.button = button;
@@ -1361,7 +1361,7 @@ export function setupFallbackHUDButton() {
         }
       });
 
-      const savedPos = localStorage.getItem('sf2e-visioner-button-pos');
+      const savedPos = localStorage.getItem('sf2e-sightlines-button-pos');
       if (savedPos) {
         try {
           const pos = JSON.parse(savedPos);
@@ -1382,7 +1382,7 @@ export function setupFallbackHUDButton() {
           const { openTokenManagerWithMode } = await import('../api.js');
           await openTokenManagerWithMode(token, 'target');
         } catch (error) {
-          console.error('SF2e Visioner: Error opening token manager:', error);
+          console.error('SF2e Sightlines: Error opening token manager:', error);
         }
       });
       button.addEventListener('contextmenu', async (event) => {
@@ -1397,7 +1397,7 @@ export function setupFallbackHUDButton() {
           const { openTokenManagerWithMode } = await import('../api.js');
           await openTokenManagerWithMode(token, 'observer');
         } catch (error) {
-          console.error('SF2e Visioner: Error opening token manager:', error);
+          console.error('SF2e Sightlines: Error opening token manager:', error);
         }
       });
 

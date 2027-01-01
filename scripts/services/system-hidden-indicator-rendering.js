@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -162,7 +162,7 @@ function lifesenseTargetKeyHandler(event) {
     event.stopPropagation();
     event.stopImmediatePropagation();
   } catch (err) {
-    console.warn('SF2e Visioner | Error keyboard targeting system-hidden token:', err);
+    console.warn('SF2e Sightlines | Error keyboard targeting system-hidden token:', err);
   }
 }
 
@@ -535,8 +535,8 @@ export function removeSystemHiddenIndicator(token, options = {}) {
 async function buildSystemHiddenFactorsBadge({ indicator, observer, token, canvasLayer, pixi }) {
   try {
     if (indicator._pvFactorsActive) return;
-    const { Sf2eVisionerApi } = await import('../api.js');
-    const factors = await Sf2eVisionerApi.getVisibilityFactors(observer.id, token.id);
+    const { Sf2eSightlinesApi } = await import('../api.js');
+    const factors = await Sf2eSightlinesApi.getVisibilityFactors(observer.id, token.id);
     if (!factors) return;
 
     indicator._pvFactorsActive = true;
@@ -658,7 +658,7 @@ async function addDistanceText({ indicator, observer, token, size, pixi }) {
     indicator.addChild(distanceText);
     indicator._distanceText = distanceText;
   } catch (err) {
-    console.warn('SF2e Visioner | Error showing distance for lifesense indicator:', err);
+    console.warn('SF2e Sightlines | Error showing distance for lifesense indicator:', err);
   }
 }
 
@@ -679,7 +679,7 @@ export async function showObserverHoverTooltips({ indicator, token }) {
     HoverTooltips.currentHoveredToken = token;
     showVisibilityIndicators?.(token);
   } catch (err) {
-    console.warn('SF2e Visioner | Error showing hover tooltips for lifesense indicator:', err);
+    console.warn('SF2e Sightlines | Error showing hover tooltips for lifesense indicator:', err);
   }
 }
 
@@ -704,7 +704,7 @@ function restoreObserverHoverTooltips({ indicator, observer }) {
       HoverTooltips.currentHoveredToken = null;
     }
   } catch (err) {
-    console.warn('SF2e Visioner | Error hiding hover tooltips for lifesense indicator:', err);
+    console.warn('SF2e Sightlines | Error hiding hover tooltips for lifesense indicator:', err);
   }
 }
 
@@ -803,7 +803,7 @@ function attachPulseAnimation({
       const cancelFn = scheduleRAF(animate, true);
       indicator._pvAnimationFrameId = cancelFn || null;
     } catch (error) {
-      console.error(`[SF2e Visioner] System-hidden token animation error:`, error);
+      console.error(`[SF2e Sightlines] System-hidden token animation error:`, error);
     }
   };
 

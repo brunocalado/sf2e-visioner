@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ export class CreateADiversionPreviewDialog extends BaseActionDialog {
     // Set localized title before calling super
     if (!options.window) options.window = {};
     options.window.title =
-      game?.i18n?.localize('SF2E_VISIONER.DIALOG_TITLES.CREATE_DIVERSION_RESULTS') ||
+      game?.i18n?.localize('SF2E_SIGHTLINES.DIALOG_TITLES.CREATE_DIVERSION_RESULTS') ||
       'Create a Diversion Results';
 
     super(options);
@@ -63,7 +63,7 @@ export class CreateADiversionPreviewDialog extends BaseActionDialog {
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'create-a-diversion-preview-dialog'],
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.CREATE_DIVERSION_RESULTS'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.CREATE_DIVERSION_RESULTS'),
       icon: 'fas fa-theater-masks',
       resizable: true,
     },

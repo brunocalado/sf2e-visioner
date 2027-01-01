@@ -3,7 +3,7 @@
 <section class="table-section active-timers-section" data-collapsed="false">
   <div class="table-section-header">
     <button type="button" class="vm-section-toggle" data-action="toggleTimersSection">
-      <span class="vm-section-title sf-label"><i class="fas fa-clock" inert></i> {{localize 'SF2E_VISIONER.TIMED_OVERRIDE.ACTIVE_TIMERS'}} <span class="timer-count vm-count">{{activeTimers.length}}</span></span>
+      <span class="vm-section-title sf-label"><i class="fas fa-clock" inert></i> {{localize 'SF2E_SIGHTLINES.TIMED_OVERRIDE.ACTIVE_TIMERS'}} <span class="timer-count vm-count">{{activeTimers.length}}</span></span>
       <i class="fas fa-chevron-down collapse-indicator" inert></i>
     </button>
   </div>
@@ -11,9 +11,9 @@
     <table class="pv-results-table vm-timers-table">
       <thead>
         <tr class="sf-row-head">
-          <th>{{localize 'SF2E_VISIONER.UI.NAME'}}</th>
-          <th>{{localize 'SF2E_VISIONER.UI.CURRENT_STATE'}}</th>
-          <th>{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.REMAINING'}}</th>
+          <th>{{localize 'SF2E_SIGHTLINES.UI.NAME'}}</th>
+          <th>{{localize 'SF2E_SIGHTLINES.UI.CURRENT_STATE'}}</th>
+          <th>{{localize 'SF2E_SIGHTLINES.TIMED_OVERRIDE.REMAINING'}}</th>
           <th></th>
         </tr>
       </thead>
@@ -27,7 +27,7 @@
             {{#if timer.turnTimingDisplay}}<span class="timer-turn-info pv-sub">{{timer.turnTimingDisplay}}</span>{{/if}}
           </td>
           <td>
-            <button type="button" class="cancel-timer-btn sf-btn is-quiet is-icon" data-action="cancelTimer" data-observer-id="{{timer.observerId}}" data-target-id="{{timer.targetId}}" data-tooltip="{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.CANCEL_TIMER'}}" aria-label="{{localize 'SF2E_VISIONER.TIMED_OVERRIDE.CANCEL_TIMER'}}">
+            <button type="button" class="cancel-timer-btn sf-btn is-quiet is-icon" data-action="cancelTimer" data-observer-id="{{timer.observerId}}" data-target-id="{{timer.targetId}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.TIMED_OVERRIDE.CANCEL_TIMER'}}" aria-label="{{localize 'SF2E_SIGHTLINES.TIMED_OVERRIDE.CANCEL_TIMER'}}">
               <i class="fas fa-times" inert></i>
             </button>
           </td>

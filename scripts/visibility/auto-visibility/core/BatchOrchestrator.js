@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -241,7 +241,7 @@ export class BatchOrchestrator {
       try {
         this.cacheManager?.clearLosCache?.();
       } catch (error) {
-        console.warn('SF2e Visioner | Failed to clear LOS cache on movement start:', error);
+        console.warn('SF2e Sightlines | Failed to clear LOS cache on movement start:', error);
       }
     }
 
@@ -698,7 +698,7 @@ export class BatchOrchestrator {
         this.clearBurstLosMemo();
       } catch (err) {
         console.warn(
-          'SF2e Visioner | BatchOrchestrator.processBatch: Failed to clear caches:',
+          'SF2e Sightlines | BatchOrchestrator.processBatch: Failed to clear caches:',
           err,
         );
       }
@@ -822,7 +822,7 @@ export class BatchOrchestrator {
       }
 
       // Fire custom hook to notify other systems that AVS batch is complete
-      Hooks.callAll('sf2eVisionerAvsBatchComplete', {
+      Hooks.callAll('sf2eSightlinesAvsBatchComplete', {
         batchId,
         changedTokens: Array.from(visibleChangedTokens),
         allTokens,
@@ -832,7 +832,7 @@ export class BatchOrchestrator {
     } catch (error) {
       detectionBatch.discardIfOpen();
       try {
-        console.error('SF2e Visioner | processBatch error:', error);
+        console.error('SF2e Sightlines | processBatch error:', error);
       } catch {}
     } finally {
       this.workflowFactory.runFinalization({
@@ -937,7 +937,7 @@ export class BatchOrchestrator {
     } catch (error) {
       // Best effort - continue without precomputation
       try {
-        console.warn('SF2e Visioner | Failed to precompute lighting:', error);
+        console.warn('SF2e Sightlines | Failed to precompute lighting:', error);
       } catch {}
     }
 
@@ -1034,7 +1034,7 @@ export class BatchOrchestrator {
     } catch (error) {
       // Fail silently to avoid disrupting batch processing
       try {
-        console.warn('SF2e Visioner | Failed to refresh perception after batch:', error);
+        console.warn('SF2e Sightlines | Failed to refresh perception after batch:', error);
       } catch {
         /* noop */
       }
@@ -1072,7 +1072,7 @@ export class BatchOrchestrator {
       // Also refresh via socket
       await this._refreshEveryonesPerception();
     } catch (error) {
-      console.warn('[SF2e Visioner] Error forcing perception refresh:', error);
+      console.warn('[SF2e Sightlines] Error forcing perception refresh:', error);
     }
   }
 
@@ -1130,7 +1130,7 @@ export class BatchOrchestrator {
         });
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to sync ephemeral effects:', error);
+      console.warn('SF2e Sightlines | Failed to sync ephemeral effects:', error);
     }
   }
 
@@ -1283,7 +1283,7 @@ export class BatchOrchestrator {
 
     for (const result of persistResults) {
       if (result.status === 'rejected') {
-        console.warn('SF2e Visioner | Failed to persist visibility map:', result.reason);
+        console.warn('SF2e Sightlines | Failed to persist visibility map:', result.reason);
       }
     }
 

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ export class TakeCoverPreviewDialog extends BaseActionDialog {
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'take-cover-preview-dialog'],
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.TAKE_COVER_RESULTS'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.TAKE_COVER_RESULTS'),
       icon: 'fas fa-shield-alt',
       resizable: true,
     },

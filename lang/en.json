@@ -1,10 +1,10 @@
 {
-  "SF2E_VISIONER": {
+  "SF2E_SIGHTLINES": {
     "GM_OBSERVER_VIEW_INDICATOR": {
       "label": "GM Observer View",
       "hint": "GM Observer View is active. Drag to move; click to disable."
     },
-    "MODULE_TITLE": "SF2e Visioner",
+    "MODULE_TITLE": "SF2e Sightlines",
     "MECHANICAL_EFFECTS": {
       "HIDDEN_FLAT_CHECK": "DC 11 flat check required for targeting",
       "CONCEALED_FLAT_CHECK": "DC 5 flat check required for targeting",
@@ -22,7 +22,7 @@
       "GREATER_COVER_TOOLTIP": "Greater Cover: +4 circumstance bonus to AC, Reflex saves, and Stealth checks. Can Hide behind this cover."
     },
     "TOKEN_MANAGER": {
-      "TITLE": "Visioner Manager",
+      "TITLE": "Sightlines Manager",
       "OBSERVER": "Observer Token",
       "TARGET": "Target Token",
       "VISIBILITY_STATE": "Visibility State",
@@ -193,36 +193,36 @@
         "SET_OTHER": "visibility set for {count} creatures",
         "NOTHING": "Applied consequences: no visibility needed to change."
       },
-      "UPSTREAM_ACTIVE": "SF2e Visioner: PF2e Visioner is also active. Both modules would answer every roll. Disable PF2e Visioner.",
+      "UPSTREAM_ACTIVE": "SF2e Sightlines: PF2e Visioner is also active. Both modules would answer every roll. Disable PF2e Visioner.",
       "NO_OBSERVER_SELECTED": "Please select an observer token first",
       "MULTIPLE_OBSERVERS": "Multiple observer tokens selected - please select only one",
-      "AVS_WRITER_UNRESPONSIVE": "SF2e Visioner: AVS writer {name} has not processed recent token moves, so visibility states may be stale. Ask {name} to check the browser console (F12) for SF2e Visioner errors or reload.",
-      "PERCEPTIVE_CONFLICT": "SF2e Visioner: Perceptive is also active. Running these modules together is unsupported and can cause severe lag or conflicting visibility and door-peeking behavior. Disable Perceptive.",
+      "AVS_WRITER_UNRESPONSIVE": "SF2e Sightlines: AVS writer {name} has not processed recent token moves, so visibility states may be stale. Ask {name} to check the browser console (F12) for SF2e Sightlines errors or reload.",
+      "PERCEPTIVE_CONFLICT": "SF2e Sightlines: Perceptive is also active. Running these modules together is unsupported and can cause severe lag or conflicting visibility and door-peeking behavior. Disable Perceptive.",
       "DISABLE_PERCEPTIVE": "Disable Perceptive",
-      "DISABLE_PERCEPTIVE_FAILED": "SF2e Visioner: Failed to disable Perceptive. See console.",
+      "DISABLE_PERCEPTIVE_FAILED": "SF2e Sightlines: Failed to disable Perceptive. See console.",
       "PERMISSION_DENIED": "Only GMs can manage token visibility and cover",
       "SNEAK_CLEAR_GM_ONLY": "Only GMs can clear sneak flags",
-      "SCENE_CLEAR_GM_ONLY": "Only GMs can clear Visioner scene data",
-      "DATA_CLEAR_GM_ONLY": "Only GMs can clear Visioner data",
+      "SCENE_CLEAR_GM_ONLY": "Only GMs can clear Sightlines scene data",
+      "DATA_CLEAR_GM_ONLY": "Only GMs can clear Sightlines data",
       "NO_ACTIVE_SCENE": "No active scene.",
       "NO_TOKENS_PROVIDED": "No tokens provided for cleanup",
-      "SNEAK_CLEARED": "SF2e Visioner: Cleared all sneak flags.",
-      "SNEAK_CLEAR_FAILED": "SF2e Visioner: Failed to clear sneak flags. See console.",
-      "SCENE_DATA_CLEARED": "SF2e Visioner: Cleared all scene data.",
-      "SCENE_CLEAR_FAILED": "SF2e Visioner: Failed to clear scene data. See console.",
-      "TOKEN_DATA_CLEARED": "SF2e Visioner: Cleared all token data.",
-      "TOKEN_CLEAR_FAILED": "SF2e Visioner: Failed to clear token data. See console.",
+      "SNEAK_CLEARED": "SF2e Sightlines: Cleared all sneak flags.",
+      "SNEAK_CLEAR_FAILED": "SF2e Sightlines: Failed to clear sneak flags. See console.",
+      "SCENE_DATA_CLEARED": "SF2e Sightlines: Cleared all scene data.",
+      "SCENE_CLEAR_FAILED": "SF2e Sightlines: Failed to clear scene data. See console.",
+      "TOKEN_DATA_CLEARED": "SF2e Sightlines: Cleared all token data.",
+      "TOKEN_CLEAR_FAILED": "SF2e Sightlines: Failed to clear token data. See console.",
       "CACHE_CLEARED": "Light-emitting tokens cache cleared",
       "CACHE_UNAVAILABLE": "Cache clearing not available",
       "VISION_CACHE_UNAVAILABLE": "Vision cache clearing not available",
       "ALL_CACHES_CLEARED": "All caches cleared and visibility recalculated",
       "SELECT_TWO_TOKENS": "Select exactly 2 tokens: observer and target",
       "SCENE_CONFIG_RESET": "Scene Config flag reset - updates should resume",
-      "AVS_UNAVAILABLE": "SF2e Visioner | Auto-visibility system not available",
+      "AVS_UNAVAILABLE": "SF2e Sightlines | Auto-visibility system not available",
       "NEED_BOTH_TOKENS": "Need both observer and target tokens",
       "SELECT_TWO_TOKENS_OR_PARAMS": "Select exactly 2 tokens or provide observer and target parameters",
-      "PARTY_RESTORE_FAILED": "SF2e Visioner: Failed to restore party tokens",
-      "PARTY_RESTORE_SUCCESS": "SF2e Visioner: Restored state for {count} party tokens",
+      "PARTY_RESTORE_FAILED": "SF2e Sightlines: Failed to restore party tokens",
+      "PARTY_RESTORE_SUCCESS": "SF2e Sightlines: Restored state for {count} party tokens",
       "OVERRIDE_CLEAR_FAILED": "Failed to clear overrides for this table",
       "OVERRIDE_KEEP_FAILED": "Failed to keep override",
       "AVS_ACCEPT_FAILED": "Failed to accept AVS change",
@@ -238,7 +238,7 @@
       "AVS_ACCEPTED_PLURAL": "Accepted {count} AVS change{plural}",
       "AVS_CLEARED_PLURAL": "Accepted {count} AVS change{plural}",
       "SNEAK_APPLY_FAILED": "Failed to apply sneak changes: {errors}",
-      "INIT_FAILED": "SF2e Visioner failed to initialize: {error}",
+      "INIT_FAILED": "SF2e Sightlines failed to initialize: {error}",
       "NO_ENCOUNTER_TOKENS": "{moduleId}: No encounter tokens found. Filter disabled.",
       "NO_VALID_CONSEQUENCES": "No valid targets found for Attack Consequences. you can only see consequences if you are Hidden or Undetected from at least one observer."
     },
@@ -256,7 +256,7 @@
     "DIALOG_TITLES": {
       "HIDE_RESULTS": "Hide Results",
       "POINT_OUT_RESULTS": "Point Out Results",
-      "POINT_OUT_ACTION": "SF2e Visioner - Point Out Action",
+      "POINT_OUT_ACTION": "SF2e Sightlines - Point Out Action",
       "SEEK_RESULTS": "Seek Results",
       "SEEK_DEFERRED": "Deferred (No Line of Sight)",
       "SEEK_DEFERRED_SHORT": "No LOS",
@@ -267,15 +267,15 @@
       "COVER_OVERRIDE": "Cover Override",
       "STEALTH_INITIATIVE_COVER": "Set Cover — {NAME}'s Stealth Roll",
       "STEALTH_INITIATIVE_COVER_WAITING": "Waiting for GM",
-      "WALL_SETTINGS": "SF2e Visioner: Wall Settings",
+      "WALL_SETTINGS": "SF2e Sightlines: Wall Settings",
       "TOGGLE_HIDDEN_WALL": "Toggle Hidden Wall (Selected Walls)",
-      "QUICK_EDIT": "SF2e Visioner: Quick Edit (Selected ↔ Targeted)",
-      "PURGE_DATA": "SF2e Visioner: Purge Data (Scene/Selected Tokens)",
-      "VISIONER_QUICK_PANEL": "Visioner Quick Edit",
+      "QUICK_EDIT": "SF2e Sightlines: Quick Edit (Selected ↔ Targeted)",
+      "PURGE_DATA": "SF2e Sightlines: Purge Data (Scene/Selected Tokens)",
+      "SIGHTLINES_QUICK_PANEL": "Sightlines Quick Edit",
       "APPLYING_CHANGES": "Applying Changes",
-      "WALL_QUICK": "SF2e Visioner: Wall Settings",
+      "WALL_QUICK": "SF2e Sightlines: Wall Settings",
       "AVS_VALIDATION": "AVS Changes Validation",
-      "DARKNESS_MODE": "SF2e Visioner: Set Darkness Mode",
+      "DARKNESS_MODE": "SF2e Sightlines: Set Darkness Mode",
       "OVERRIDE_VALIDATION": "Override Validation",
       "ATTACK_CONSEQUENCES": "Attack Consequences Results",
       "CREATE_DIVERSION_RESULTS": "Create a Diversion Results",
@@ -350,7 +350,7 @@
         "LABEL": "Rule Effect"
       },
       "EFFECT": {
-        "NAME": "SF2eVisionerEffect",
+        "NAME": "SF2eSightlinesEffect",
         "DESCRIPTION": "Advanced visibility, cover, and sense modifications for spells, items and feats",
         "MESSAGES": {
           "NO_QUALIFYING_CONCEALMENT": "Your concealment doesn't qualify for this action",
@@ -503,7 +503,7 @@
       "EFFECT_NAME": "Effect: {item}",
       "DESCRIPTION": "You can Hide and Sneak without cover or concealment.",
       "DESCRIPTION_DISTANCE": "You can Hide and Sneak without cover or concealment from creatures at least {distance} feet away.",
-      "BUTTON": "Apply Visioner Effect",
+      "BUTTON": "Apply Sightlines Effect",
       "BUTTON_TOOLTIP": "Apply the effect that lets you Hide and Sneak without cover or concealment while the ability lasts",
       "APPLIED": "{item} effect applied to {actor}",
       "NO_PERMISSION": "You don't own the creature this effect applies to",
@@ -571,7 +571,7 @@
         "owl": "Owl"
       },
       "SKY": {
-        "legend": "Outdoor Sky (Visioner)",
+        "legend": "Outdoor Sky (Sightlines)",
         "hint": "Sets darkness level and global light color for a night sky on save. Moonlit presets count as dim light, starlight as darkness.",
         "animaterControlled": "Animater's \"Darkness follows the sun\" controls this scene's darkness and moonlight, so the sky preset is off.",
         "clockWarning": "This scene syncs darkness with the system's world clock, which will override the darkness level.",
@@ -636,7 +636,7 @@
       },
       "TOOLTIP_BADGE_OPENS_MANAGER": {
         "name": "Tooltip Badges Open Token Manager",
-        "hint": "Clicking a hover tooltip badge opens the Visioner Token Manager. When off, badges ignore the pointer so clicks reach the token underneath (badge hover labels are not shown)."
+        "hint": "Clicking a hover tooltip badge opens the Sightlines Token Manager. When off, badges ignore the pointer so clicks reach the token underneath (badge hover labels are not shown)."
       },
       "TOOLTIP_FONT_SIZE": {
         "name": "Tooltip Size",
@@ -667,7 +667,7 @@
       },
       "ENABLE_STEALTH_INITIATIVE_VISIBILITY": {
         "name": "Encounter Stealth Initiative Visibility",
-        "hint": "When enabled, SF2e Visioner handles Stealth-initiative encounter setup: combatants who rolled Stealth are initially undetected and hidden from tracker rows for creatures they beat their perception DC, and an enemy's Stealth roll goes to the GM only. Leave disabled if the system's Avoid Notice or another module manages this."
+        "hint": "When enabled, SF2e Sightlines handles Stealth-initiative encounter setup: combatants who rolled Stealth are initially undetected and hidden from tracker rows for creatures they beat their perception DC, and an enemy's Stealth roll goes to the GM only. Leave disabled if the system's Avoid Notice or another module manages this."
       },
       "RAISE_PC_SHIELDS_WHEN_DEFENDING": {
         "name": "Raise PC Shields when Defending",
@@ -687,11 +687,11 @@
       },
       "IGNORE_ALLIES_DEFAULT": {
         "name": "Set Default \"Ignore Allies\" State",
-        "hint": "Determines whether the Ignore Allies checkbox in Visioner Manager/Action dialogs starts enabled or disabled but can still be toggled manually"
+        "hint": "Determines whether the Ignore Allies checkbox in Sightlines Manager/Action dialogs starts enabled or disabled but can still be toggled manually"
       },
       "HIDE_FOUNDRY_HIDDEN_TOKENS": {
         "name": "Set Default \"Hide Foundry Hidden\" State",
-        "hint": "Determines whether the Hide Foundry Hidden checkbox in Visioner Manager/Action dialogs starts enabled or disabled but can still be toggled manually"
+        "hint": "Determines whether the Hide Foundry Hidden checkbox in Sightlines Manager/Action dialogs starts enabled or disabled but can still be toggled manually"
       },
       "HIDE_HIDDEN_TOKEN_HEALTH_ESTIMATES": {
         "name": "Hide Health Estimates on Hidden Tokens",
@@ -732,7 +732,7 @@
       },
       "DEFAULT_ENCOUNTER_FILTER": {
         "name": "Set Default \"Encounter Only\" State",
-        "hint": "Determines whether the Encounter Only checkbox in Visioner Manager/Action dialogs starts enabled or disabled but can still be toggled manually\n(This checkbox only appears in dialogs during encounters)"
+        "hint": "Determines whether the Encounter Only checkbox in Sightlines Manager/Action dialogs starts enabled or disabled but can still be toggled manually\n(This checkbox only appears in dialogs during encounters)"
       },
       "LIMIT_SEEK_RANGE": {
         "name": "Limit Combat Seek Range",
@@ -748,7 +748,7 @@
       },
       "SEEK_USE_TEMPLATE": {
         "name": "Use Seek Template",
-        "hint": "When Seeking, targets will be decided using a 15-foot burst template. Template button replaces standard Visioner buttons in Seek chat card"
+        "hint": "When Seeking, targets will be decided using a 15-foot burst template. Template button replaces standard Sightlines buttons in Seek chat card"
       },
       "LIMIT_SEEK_RANGE_OUT_OF_COMBAT": {
         "name": "Limit Exploration Seek Range",
@@ -780,11 +780,11 @@
       },
       "INCLUDE_LOOT_ACTORS": {
         "name": "Hidden Loot Actors",
-        "hint": "Allows configuring of loot actors conditional visibility states within the Visioner manager \n(visual only - no conditions)"
+        "hint": "Allows configuring of loot actors conditional visibility states within the Sightlines manager \n(visual only - no conditions)"
       },
       "HIDDEN_WALLS": {
         "name": "Hidden Walls",
-        "hint": "Allows configuring of walls conditional visibility states within the Visioner manager. Visual indicator when succeeding at Seek"
+        "hint": "Allows configuring of walls conditional visibility states within the Sightlines manager. Visual indicator when succeeding at Seek"
       },
       "HIDDEN_TILES": {
         "name": "Hidden Tiles",
@@ -799,7 +799,7 @@
         "hint": "When a token's movement type changes away from swimming, automatically turn back on any light source this module auto-extinguished."
       },
       "SYSTEM_CONDITION_OVERRIDES": {
-        "name": "System conditions act as Visioner overrides",
+        "name": "System conditions act as Sightlines overrides",
         "hint": "When a token has the Hidden, Concealed, or Undetected condition, force that visibility toward the token for its enemies. Removing the condition reverts to automatic visibility. Manual overrides are never replaced."
       },
       "FLANKING_SIZE_RULE": {
@@ -823,15 +823,15 @@
       },
       "TOKEN_HUD_BUTTON": {
         "name": "Token HUD Button",
-        "hint": "Adds a button to Foundry's token HUD for opening up the Visioner Manager. When disabled, a movable floating button will appear while a token is selected"
+        "hint": "Adds a button to Foundry's token HUD for opening up the Sightlines Manager. When disabled, a movable floating button will appear while a token is selected"
       },
       "SEARCH_HUD_BUTTON": {
         "name": "Search Exploration HUD Button",
         "hint": "Shows the magnifier button on the token HUD of hidden NPCs, loot and hazards with a Stealth DC, for rolling Search exploration. Requires the Token HUD Button setting"
       },
-      "VISIONER_SCENE_CONTROLS": {
-        "name": "Visioner Scene Controls",
-        "hint": "Adds specific Visioner features as buttons to Token Controls and Wall Controls on the left sidebar. If disabled, features can still be accessed via individual token/wall settings or keybinds"
+      "SIGHTLINES_SCENE_CONTROLS": {
+        "name": "Sightlines Scene Controls",
+        "hint": "Adds specific Sightlines features as buttons to Token Controls and Wall Controls on the left sidebar. If disabled, features can still be accessed via individual token/wall settings or keybinds"
       },
       "HIDDEN_WALL_INDICATOR_WIDTH": {
         "name": "Hidden Wall Indicator Width",
@@ -866,8 +866,8 @@
         }
       },
       "MANAGER_ROLL_COMPARISON": {
-        "name": "Visioner Manager Roll Comparison",
-        "hint": "Adds a roll comparison column to the Visioner Manager comparing the last relevant roll vs relevant DC"
+        "name": "Sightlines Manager Roll Comparison",
+        "hint": "Adds a roll comparison column to the Sightlines Manager comparing the last relevant roll vs relevant DC"
       },
       "TOKEN_INTERSECTION_MODE": {
         "name": "Token Ray Intersection Mode",
@@ -881,7 +881,7 @@
       },
       "AUTO_COVER_IGNORE_UNDETECTED": {
         "name": "Ignore Undetected Tokens",
-        "hint": "Undetected tokens, per Visioner effect, will not provide Auto-Cover"
+        "hint": "Undetected tokens, per Sightlines effect, will not provide Auto-Cover"
       },
       "AUTO_COVER_VISUALIZATION_COMBAT_ONLY": {
         "name": "Restrict Auto-Cover Visualization to Combat",
@@ -973,11 +973,11 @@
       },
       "KEYBIND_OPEN_MANAGER_TARGET_MODE": {
         "name": "Keybinding Opens Manager in Target Mode",
-        "hint": "Open Visioner Manager in Target mode rather than Observer via keybinding."
+        "hint": "Open Sightlines Manager in Target mode rather than Observer via keybinding."
       },
-      "VISIONER_QUICK_EDIT_TOOL": {
-        "name": "Visioner Quick Edit Tool",
-        "hint": "Adds a button to Token Controls sidebar to open the Visioner Quick Edit tool. If disabled, the tool can be accessed with a keybind"
+      "SIGHTLINES_QUICK_EDIT_TOOL": {
+        "name": "Sightlines Quick Edit Tool",
+        "hint": "Adds a button to Token Controls sidebar to open the Sightlines Quick Edit tool. If disabled, the tool can be accessed with a keybind"
       },
       "STEALTH_BREAKING_ACTION_CONSEQUENCES": {
         "name": "Reveal stealthed creatures after other actions",
@@ -995,7 +995,7 @@
     "UI": {
       "WALL_BLOCKS_SCENT": "Blocks scent",
       "WALL_BLOCKS_SCENT_HINT": "Stop scent through this wall, independently of sight and sound. Open doors allow scent through.",
-      "WALL_QUICK_NO_WALLS_SELECTED": "Select one or more walls to apply Visioner wall settings.",
+      "WALL_QUICK_NO_WALLS_SELECTED": "Select one or more walls to apply Sightlines wall settings.",
       "WALL_LEDGE": "Ledge",
       "WALL_LEDGE_HINT": "Treat this wall as the edge of a ledge. Creatures on either side get terrain cover based on how much of them the edge hides, using the wall cover thresholds. Applying sets the wall's sight, light and sound to None; movement is left as is.",
       "WALL_LEDGE_ELEVATION": "Ledge elevation (ft)",
@@ -1083,7 +1083,7 @@
       "TARGET_ALL_PARTY": "Target all party tokens",
       "TARGET_ALL_ENEMIES": "Target all enemy tokens",
       "CLEAR_ALL_SELECTIONS": "Clear all selections and targets",
-      "SF2E_VISIONER": "SF2e Visioner",
+      "SF2E_SIGHTLINES": "SF2e Sightlines",
       "CONFIGURE_SETTINGS_BELOW": "Configure settings below.",
       "APPLY_COVER_CHANGE": "Apply this cover change",
       "REVERT_TO_ORIGINAL_COVER": "Revert to original cover",
@@ -1255,12 +1255,12 @@
     },
     "KEYBINDINGS": {
       "OPEN_TOKEN_MANAGER": {
-        "name": "Open Visioner Manager",
+        "name": "Open Sightlines Manager",
         "hint": "Open the token manager for selected tokens"
       },
       "HOLD_COVER_OVERRIDE": {
         "name": "Hold to Override Cover on Quick Rolls",
-        "hint": "When held while clicking a strike/attack (no dialog), use Visioner cover override instead of auto-calculated cover. No default; configure your own key."
+        "hint": "When held while clicking a strike/attack (no dialog), use Sightlines cover override instead of auto-calculated cover. No default; configure your own key."
       },
       "TOGGLE_OBSERVER_MODE": {
         "name": "Toggle Observer Mode for Hover Tooltips",
@@ -1268,11 +1268,11 @@
       },
       "TOGGLE_GM_OBSERVER_VIEW": {
         "name": "Toggle GM Observer View",
-        "hint": "Toggle Visioner's GM-only observer rendering without changing token perception rules. Ctrl+G is reserved for this action while Visioner is active."
+        "hint": "Toggle Sightlines' GM-only observer rendering without changing token perception rules. Ctrl+G is reserved for this action while Sightlines is active."
       },
       "OPEN_QUICK_PANEL": {
-        "name": "Open Visioner Quick Panel",
-        "hint": "Open the compact Visioner Quick Edit panel."
+        "name": "Open Sightlines Quick Panel",
+        "hint": "Open the compact Sightlines Quick Edit panel."
       },
       "SHOW_AUTO_COVER_OVERLAY": {
         "name": "Show Auto-Cover Overlay",
@@ -1296,11 +1296,11 @@
       },
       "OPEN_WALL_MANAGER": {
         "name": "Open Wall Manager",
-        "hint": "Open the Visioner Wall Manager dialog to bulk edit wall settings."
+        "hint": "Open the Sightlines Wall Manager dialog to bulk edit wall settings."
       },
       "OPEN_HAZARD_LOOT_MANAGER": {
         "name": "Open Hazard/Loot Manager",
-        "hint": "Open the Visioner Hazard/Loot Manager dialog to bulk edit scene loot and hazard visibility."
+        "hint": "Open the Sightlines Hazard/Loot Manager dialog to bulk edit scene loot and hazard visibility."
       },
       "SHOW_VISIBILITY_FACTORS": {
         "name": "Show Visibility Factors",
@@ -1308,7 +1308,7 @@
       }
     },
     "HOVER_EXPLAIN": {
-      "TITLE": "Visioner",
+      "TITLE": "Sightlines",
       "FROM": "from {name}",
       "MORE": "and {count} more"
     },
@@ -1335,7 +1335,7 @@
         "TARGET_CONCEALED_CONDITION": "Target has concealed condition",
         "RULE_ELEMENT_OVERRIDE": "Rule element overrides state",
         "MANUAL_OVERRIDE": "Manual override",
-        "CONVERTED_SYSTEM_CONDITION": "The {state} condition was converted into a Visioner override",
+        "CONVERTED_SYSTEM_CONDITION": "The {state} condition was converted into an override of this module",
         "STORED_STATE": "Visibility state is {state} (stored state - reason not captured)",
         "REGION_CONCEALMENT": "Ray crosses concealment region boundary (e.g., magical darkness template)",
         "RAY_GREATER_DARKNESS_WITH_DARKVISION": "Ray passes through greater magical darkness (rank {rank}) - concealed even with darkvision",
@@ -1392,7 +1392,7 @@
           "hint": "The opening only lets light in while the scene darkness level is at or below this value (daytime)."
         }
       },
-      "TYPE_LABEL": "SF2e Visioner Visibility",
+      "TYPE_LABEL": "SF2e Sightlines Visibility",
       "TYPES": {
         "DAYLIGHT_OPENING": {
           "label": "Daylight Through Opening"
@@ -1404,7 +1404,7 @@
           "label": "Region Cover"
         },
         "VISIBILITY": {
-          "label": "Visioner Visibility"
+          "label": "Sightlines Visibility"
         },
         "SENSE_SUPPRESSION": {
           "label": "Sense Suppression"

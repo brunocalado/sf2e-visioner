@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,7 @@ export function registerUIHooks() {
   // Light config injection: add Heightened Darkness (rank 4+) checkbox
   Hooks.on('renderLightConfig', onRenderLightConfig);
   Hooks.on('renderAmbientLightConfig', onRenderLightConfig);
-  // We no longer create a separate Visioner tool; tools are injected into Tokens/Walls below
+  // We no longer create a separate Sightlines tool; tools are injected into Tokens/Walls below
   // Helper utilities to support both array- and object-shaped tool containers
   const getNamedTool = (toolsContainer, name) => {
     try {
@@ -70,7 +70,7 @@ export function registerUIHooks() {
     try {
       const lightingTools =
         ui.controls.controls?.lighting?.tools || ui.controls.controls?.lights?.tools;
-      const tool = getNamedTool(lightingTools, 'sf2e-visioner-darkness-mode');
+      const tool = getNamedTool(lightingTools, 'sf2e-sightlines-darkness-mode');
       if (!tool) return;
 
       const selectedLights = canvas?.lighting?.controlled ?? [];
@@ -125,7 +125,7 @@ export function registerUIHooks() {
   const refreshTokenTool = () => {
     try {
       const tokenTools = ui.controls.controls?.tokens?.tools;
-      const tool = getNamedTool(tokenTools, 'sf2e-visioner-cycle-token-cover');
+      const tool = getNamedTool(tokenTools, 'sf2e-sightlines-cycle-token-cover');
       if (!tool) return;
       const selected = canvas?.tokens?.controlled ?? [];
 
@@ -179,7 +179,7 @@ export function registerUIHooks() {
         return {
           icon: 'fas fa-bolt-auto',
           color: 0x888888,
-          tooltip: game.i18n.localize('SF2E_VISIONER.TOOLTIPS.AUTO_COVER_DETECTION'),
+          tooltip: game.i18n.localize('SF2E_SIGHTLINES.TOOLTIPS.AUTO_COVER_DETECTION'),
         };
       }
 
@@ -195,13 +195,13 @@ export function registerUIHooks() {
       return {
         icon: 'fas fa-bolt-auto',
         color: 0x888888,
-        tooltip: game.i18n.localize('SF2E_VISIONER.TOOLTIPS.AUTO_COVER_DETECTION'),
+        tooltip: game.i18n.localize('SF2E_SIGHTLINES.TOOLTIPS.AUTO_COVER_DETECTION'),
       };
     } catch {
       return {
         icon: 'fas fa-bolt-auto',
         color: 0x888888,
-        tooltip: game.i18n.localize('SF2E_VISIONER.TOOLTIPS.AUTO_COVER_DETECTION'),
+        tooltip: game.i18n.localize('SF2E_SIGHTLINES.TOOLTIPS.AUTO_COVER_DETECTION'),
       };
     }
   };
@@ -320,12 +320,12 @@ export function registerUIHooks() {
               try {
                 child.parent?.removeChild?.(child);
               } catch (e) {
-                console.warn('[SF2e Visioner] Error removing cover icon:', e);
+                console.warn('[SF2e Sightlines] Error removing cover icon:', e);
               }
               try {
                 child.destroy?.();
               } catch (e) {
-                console.warn('[SF2e Visioner] Error destroying cover icon:', e);
+                console.warn('[SF2e Sightlines] Error destroying cover icon:', e);
               }
             }
           }
@@ -411,12 +411,12 @@ export function registerUIHooks() {
             try {
               w._pvCoverIcon.parent?.removeChild?.(w._pvCoverIcon);
             } catch (e) {
-              console.warn('[SF2e Visioner] Error removing cover icon:', e);
+              console.warn('[SF2e Sightlines] Error removing cover icon:', e);
             }
             try {
               w._pvCoverIcon.destroy?.();
             } catch (e) {
-              console.warn('[SF2e Visioner] Error destroying cover icon:', e);
+              console.warn('[SF2e Sightlines] Error destroying cover icon:', e);
             }
             delete w._pvCoverIcon;
           }
@@ -450,12 +450,12 @@ export function registerUIHooks() {
             try {
               orphanedIcon.parent?.removeChild?.(orphanedIcon);
             } catch (e) {
-              console.warn('[SF2e Visioner] Error removing orphaned icon:', e);
+              console.warn('[SF2e Sightlines] Error removing orphaned icon:', e);
             }
             try {
               orphanedIcon.destroy?.();
             } catch (e) {
-              console.warn('[SF2e Visioner] Error destroying orphaned icon:', e);
+              console.warn('[SF2e Sightlines] Error destroying orphaned icon:', e);
             }
           }
         }
@@ -477,12 +477,12 @@ export function registerUIHooks() {
             try {
               w._pvCoverIcon.parent?.removeChild?.(w._pvCoverIcon);
             } catch (e) {
-              console.warn('[SF2e Visioner] Error removing cover icon:', e);
+              console.warn('[SF2e Sightlines] Error removing cover icon:', e);
             }
             try {
               w._pvCoverIcon.destroy?.();
             } catch (e) {
-              console.warn('[SF2e Visioner] Error destroying cover icon:', e);
+              console.warn('[SF2e Sightlines] Error destroying cover icon:', e);
             }
             delete w._pvCoverIcon;
           }
@@ -672,7 +672,7 @@ export function registerUIHooks() {
         }
       })
       .catch((err) => {
-        console.error('[SF2e Visioner] Error in refreshWallIdentifierLabels:', err);
+        console.error('[SF2e Sightlines] Error in refreshWallIdentifierLabels:', err);
       })
       .finally(() => {
         isRefreshingWallLabels = false;
@@ -692,7 +692,7 @@ export function registerUIHooks() {
       let hiddenToolChanged = false;
 
       // Cover cycling tool
-      const coverTool = getNamedTool(wallTools, 'sf2e-visioner-cycle-wall-cover');
+      const coverTool = getNamedTool(wallTools, 'sf2e-sightlines-cycle-wall-cover');
       if (coverTool) {
         let newIcon, newTitle;
         if (!selected.length) {
@@ -734,7 +734,7 @@ export function registerUIHooks() {
       }
 
       // Hidden Wall toggle state
-      const hiddenTool = getNamedTool(wallTools, 'sf2e-visioner-toggle-hidden-wall');
+      const hiddenTool = getNamedTool(wallTools, 'sf2e-sightlines-toggle-hidden-wall');
       if (hiddenTool) {
         const hiddenActive =
           selected.length > 0 &&
@@ -784,11 +784,11 @@ export function registerUIHooks() {
   Hooks.on('createToken', refreshTokenTool);
   Hooks.on('updateToken', (tokenDoc, changes) => {
     const changeKeys = Object.keys(changes);
-    const hasVisionerChanges =
+    const hasSightlinesChanges =
       changeKeys.some((k) => k.startsWith(`flags.${MODULE_ID}`)) ||
       changes.flags?.[MODULE_ID]?.coverOverride !== undefined;
 
-    if (hasVisionerChanges) {
+    if (hasSightlinesChanges) {
       refreshTokenTool();
     }
   });
@@ -801,7 +801,7 @@ export function registerUIHooks() {
     try {
       const controls = ui.controls?.controls || {};
       const lightingTools = controls.lighting?.tools || controls.lights?.tools;
-      const tool = getNamedTool(lightingTools, 'sf2e-visioner-toggle-magical-darkness');
+      const tool = getNamedTool(lightingTools, 'sf2e-sightlines-toggle-magical-darkness');
       if (!tool) return;
 
       const selected = canvas?.lighting?.controlled ?? [];
@@ -1042,9 +1042,9 @@ export function registerUIHooks() {
   ]) {
     Hooks.on(hook, (app, root) => {
       try {
-        injectSF2eVisionerBox(app, root);
+        injectSF2eSightlinesBox(app, root);
       } catch (e) {
-        console.error('[sf2e-visioner]', e);
+        console.error('[sf2e-sightlines]', e);
       }
     });
   }
@@ -1053,8 +1053,8 @@ export function registerUIHooks() {
   Hooks.on('getSceneControlButtons', (controls) => {
     if (!game.user.isGM) return;
     try {
-      // Respect setting to hide Visioner tools from scene controls
-      const showTools = game.settings.get(MODULE_ID, 'showVisionerSceneTools');
+      // Respect setting to hide Sightlines tools from scene controls
+      const showTools = game.settings.get(MODULE_ID, 'showSightlinesSceneTools');
       if (!showTools) return;
 
       const groups = Array.isArray(controls) ? controls : Object.values(controls || {});
@@ -1065,19 +1065,19 @@ export function registerUIHooks() {
       if (walls) {
         // Wall Manager
         addTool(walls.tools, {
-          name: 'sf2e-visioner-wall-manager',
-          title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.WALL_SETTINGS'),
+          name: 'sf2e-sightlines-wall-manager',
+          title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.WALL_SETTINGS'),
           icon: 'fas fa-grip-lines-vertical',
           button: true,
           onChange: async () => {
-            const { VisionerWallManager } = await import('../managers/wall-manager/WallManager.js');
-            new VisionerWallManager().render(true);
+            const { SightlinesWallManager } = await import('../managers/wall-manager/WallManager.js');
+            new SightlinesWallManager().render(true);
           },
         });
 
         addTool(walls.tools, {
-          name: 'sf2e-visioner-simplify-walls',
-          title: game.i18n.localize('SF2E_VISIONER.WALL_SIMPLIFY.TITLE'),
+          name: 'sf2e-sightlines-simplify-walls',
+          title: game.i18n.localize('SF2E_SIGHTLINES.WALL_SIMPLIFY.TITLE'),
           icon: 'fas fa-compress-alt',
           button: true,
           onChange: async () => {
@@ -1127,7 +1127,7 @@ export function registerUIHooks() {
         }
 
         addTool(walls.tools, {
-          name: 'sf2e-visioner-cycle-wall-cover',
+          name: 'sf2e-sightlines-cycle-wall-cover',
           title: titleText,
           icon: iconClass,
           toggle: false,
@@ -1161,7 +1161,7 @@ export function registerUIHooks() {
               // Force controls to re-render to update icon
               ui.controls.render(true);
             } catch (e) {
-              console.error('SF2e Visioner | Error cycling wall cover:', e);
+              console.error('SF2e Sightlines | Error cycling wall cover:', e);
             }
           },
         });
@@ -1171,8 +1171,8 @@ export function registerUIHooks() {
           selectedWalls.length > 0 &&
           selectedWalls.every((w) => !!w?.document?.getFlag?.(MODULE_ID, 'hiddenWall'));
         addTool(walls.tools, {
-          name: 'sf2e-visioner-toggle-hidden-wall',
-          title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.TOGGLE_HIDDEN_WALL'),
+          name: 'sf2e-sightlines-toggle-hidden-wall',
+          title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.TOGGLE_HIDDEN_WALL'),
           icon: currentHiddenState ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye',
           toggle: true,
           active: currentHiddenState,
@@ -1202,7 +1202,7 @@ export function registerUIHooks() {
         });
 
         addTool(walls.tools, {
-          name: 'sf2e-visioner-search-exploration-wall',
+          name: 'sf2e-sightlines-search-exploration-wall',
           title: 'Roll Search Exploration (Selected Hidden Wall)',
           icon: 'fa-solid fa-search',
           button: true,
@@ -1210,7 +1210,7 @@ export function registerUIHooks() {
             try {
               const selected = canvas?.walls?.controlled ?? [];
               if (!selected.length) {
-                ui.notifications?.warn?.('SF2e Visioner: Select a hidden wall first.');
+                ui.notifications?.warn?.('SF2e Sightlines: Select a hidden wall first.');
                 return;
               }
 
@@ -1218,7 +1218,7 @@ export function registerUIHooks() {
                 !!wall?.document?.getFlag?.(MODULE_ID, 'hiddenWall'),
               );
               if (!hiddenWalls.length) {
-                ui.notifications?.warn?.('SF2e Visioner: Selected wall is not a hidden wall.');
+                ui.notifications?.warn?.('SF2e Sightlines: Selected wall is not a hidden wall.');
                 return;
               }
 
@@ -1232,12 +1232,12 @@ export function registerUIHooks() {
 
               if (rolled > 0 && hiddenWalls.length > 1) {
                 ui.notifications?.info?.(
-                  `SF2e Visioner: Rolled Search exploration for ${hiddenWalls.length} hidden walls.`,
+                  `SF2e Sightlines: Rolled Search exploration for ${hiddenWalls.length} hidden walls.`,
                 );
               }
             } catch (error) {
-              console.error('SF2e Visioner | Error rolling Search exploration for wall:', error);
-              ui.notifications?.error?.('SF2e Visioner: Failed to roll Search exploration.');
+              console.error('SF2e Sightlines | Error rolling Search exploration for wall:', error);
+              ui.notifications?.error?.('SF2e Sightlines: Failed to roll Search exploration.');
             }
           },
         });
@@ -1251,7 +1251,7 @@ export function registerUIHooks() {
         );
         const blockModePresentation = peekBlockModePresentation(playerPeekBlockMode);
         const peekBlockTool = {
-          name: 'sf2e-visioner-block-player-peek',
+          name: 'sf2e-sightlines-block-player-peek',
           title: game.i18n.localize(blockModePresentation.title),
           icon: blockModePresentation.icon,
           active: blockModePresentation.active,
@@ -1270,42 +1270,42 @@ export function registerUIHooks() {
         };
         addTool(tokens.tools, peekBlockTool);
 
-        // Quick Edit button (opens Visioner Quick Panel) - only show if setting is disabled
+        // Quick Edit button (opens Sightlines Quick Panel) - only show if setting is disabled
         if (game.settings.get(MODULE_ID, 'showQuickEditTool')) {
           addTool(tokens.tools, {
-            name: 'sf2e-visioner-quick-edit',
-            title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.QUICK_EDIT'),
+            name: 'sf2e-sightlines-quick-edit',
+            title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.QUICK_EDIT'),
             icon: 'fa-solid fa-bolt',
             button: true,
             onChange: async () => {
               try {
-                const { VisionerQuickPanel } = await import('../managers/QuickPanel.js');
+                const { SightlinesQuickPanel } = await import('../managers/QuickPanel.js');
                 if (!game.user?.isGM) return;
-                new VisionerQuickPanel({}).render(true);
+                new SightlinesQuickPanel({}).render(true);
               } catch {}
             },
           });
         }
 
         addTool(tokens.tools, {
-          name: 'sf2e-visioner-hazard-loot-manager',
+          name: 'sf2e-sightlines-hazard-loot-manager',
           title: 'Hazard/Loot Manager',
           icon: 'fa-solid fa-box-open',
           button: true,
           onChange: async () => {
             try {
-              const { VisionerHazardLootManager } = await import(
+              const { SightlinesHazardLootManager } = await import(
                 '../managers/hazard-loot-manager/HazardLootManager.js'
               );
-              new VisionerHazardLootManager().render(true);
+              new SightlinesHazardLootManager().render(true);
             } catch (error) {
-              console.error('SF2e Visioner | Error opening Hazard/Loot Manager:', error);
+              console.error('SF2e Sightlines | Error opening Hazard/Loot Manager:', error);
             }
           },
         });
 
         addTool(tokens.tools, {
-          name: 'sf2e-visioner-hidden-scene-visibility',
+          name: 'sf2e-sightlines-hidden-scene-visibility',
           title: 'Hidden Scene Visibility',
           icon: 'fa-solid fa-eye-slash',
           button: true,
@@ -1313,8 +1313,8 @@ export function registerUIHooks() {
             try {
               if (!game.user?.isGM) return;
 
-              const { VisionerConfirmDialog } = await import('../ui/dialogs/ConfirmDialog.js');
-              const action = await VisionerConfirmDialog.confirm({
+              const { SightlinesConfirmDialog } = await import('../ui/dialogs/ConfirmDialog.js');
+              const action = await SightlinesConfirmDialog.confirm({
                 title: 'Hidden Scene Visibility',
                 content:
                   '<p>Set loot, hazards, hidden walls, and hidden tiles to <strong>Hidden</strong> for current and future PC tokens, or clear that prep back to <strong>Observed</strong>.</p>',
@@ -1340,7 +1340,7 @@ export function registerUIHooks() {
 
                 if (result.tokenTargets === 0 && result.wallTargets === 0 && result.tileTargets === 0) {
                   ui.notifications?.warn?.(
-                    'SF2e Visioner: No loot tokens, hazards, hidden walls, or hidden tiles found.',
+                    'SF2e Sightlines: No loot tokens, hazards, hidden walls, or hidden tiles found.',
                   );
                 } else if (result.observers === 0) {
                   const prepParts = [];
@@ -1356,14 +1356,14 @@ export function registerUIHooks() {
 
                   if (prepParts.length > 0) {
                     ui.notifications?.info?.(
-                      `SF2e Visioner: Prepared ${prepParts.join(' and ')} as Hidden for future PC token(s).`,
+                      `SF2e Sightlines: Prepared ${prepParts.join(' and ')} as Hidden for future PC token(s).`,
                     );
                   } else {
-                    ui.notifications?.warn?.('SF2e Visioner: No player character tokens found.');
+                    ui.notifications?.warn?.('SF2e Sightlines: No player character tokens found.');
                   }
                 } else {
                   ui.notifications?.info?.(
-                    `SF2e Visioner: Set ${result.tokenPairs} token, ${result.wallEntries} wall, and ${result.tileEntries} tile visibility entries to Hidden for ${result.observers} PC token(s).`,
+                    `SF2e Sightlines: Set ${result.tokenPairs} token, ${result.wallEntries} wall, and ${result.tileEntries} tile visibility entries to Hidden for ${result.observers} PC token(s).`,
                   );
                 }
               } else if (action === 'clear-prep') {
@@ -1379,19 +1379,19 @@ export function registerUIHooks() {
                   result.actorPrepCleared === 0
                 ) {
                   ui.notifications?.warn?.(
-                    'SF2e Visioner: No loot tokens, hazards, hidden walls, or hidden tiles found.',
+                    'SF2e Sightlines: No loot tokens, hazards, hidden walls, or hidden tiles found.',
                   );
                 } else {
                   ui.notifications?.info?.(
-                    `SF2e Visioner: Cleared ${result.defaultsCleared} token and ${result.wallDefaultsCleared} wall prep default(s); reset ${result.tileDefaultsCleared} tile prep default(s) to Observed. Cleared ${result.actorPrepCleared} actor prep result(s); set ${result.tokenPairs} token, ${result.wallEntries} wall, and ${result.tileEntries} tile visibility entries to Observed for ${result.observers} PC token(s).`,
+                    `SF2e Sightlines: Cleared ${result.defaultsCleared} token and ${result.wallDefaultsCleared} wall prep default(s); reset ${result.tileDefaultsCleared} tile prep default(s) to Observed. Cleared ${result.actorPrepCleared} actor prep result(s); set ${result.tokenPairs} token, ${result.wallEntries} wall, and ${result.tileEntries} tile visibility entries to Observed for ${result.observers} PC token(s).`,
                   );
                 }
               }
 
               ui.controls?.render?.(true);
             } catch (error) {
-              console.error('SF2e Visioner | Error updating hidden scene visibility:', error);
-              ui.notifications?.error?.('SF2e Visioner: Failed to update hidden scene visibility.');
+              console.error('SF2e Sightlines | Error updating hidden scene visibility:', error);
+              ui.notifications?.error?.('SF2e Sightlines: Failed to update hidden scene visibility.');
             }
           },
         });
@@ -1437,7 +1437,7 @@ export function registerUIHooks() {
         }
 
         addTool(tokens.tools, {
-          name: 'sf2e-visioner-cycle-token-cover',
+          name: 'sf2e-sightlines-cycle-token-cover',
           title: titleText,
           icon: iconClass,
           toggle: false,
@@ -1467,15 +1467,15 @@ export function registerUIHooks() {
               // Force controls to re-render to update icon
               ui.controls.render(true);
             } catch (e) {
-              console.error('SF2e Visioner | Error cycling token cover:', e);
+              console.error('SF2e Sightlines | Error cycling token cover:', e);
             }
           },
         });
 
-        // Purge: clear all Visioner scene data or selected token data
+        // Purge: clear all Sightlines scene data or selected token data
         addTool(tokens.tools, {
-          name: 'sf2e-visioner-purge-scene',
-          title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.PURGE_DATA'),
+          name: 'sf2e-sightlines-purge-scene',
+          title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.PURGE_DATA'),
           icon: 'fa-solid fa-trash',
           button: true,
           onChange: async () => {
@@ -1485,10 +1485,10 @@ export function registerUIHooks() {
               if (selectedTokens.length > 0) {
                 // Tokens selected - offer to clear all selected tokens' data
                 const tokenNames = selectedTokens.map((t) => t.name).join(', ');
-                const { VisionerConfirmDialog } = await import('../ui/dialogs/ConfirmDialog.js');
-                const confirmed = await VisionerConfirmDialog.confirm({
-                  title: game.i18n.localize('SF2E_VISIONER.MODULE_TITLE'),
-                  content: `<p>Clear all SF2e Visioner data for <strong>${selectedTokens.length === 1 ? tokenNames : `${selectedTokens.length} selected tokens`}</strong>? This will reset all visibility and cover relationships for ${selectedTokens.length === 1 ? 'this token' : 'all selected tokens'}.</p>`,
+                const { SightlinesConfirmDialog } = await import('../ui/dialogs/ConfirmDialog.js');
+                const confirmed = await SightlinesConfirmDialog.confirm({
+                  title: game.i18n.localize('SF2E_SIGHTLINES.MODULE_TITLE'),
+                  content: `<p>Clear all SF2e Sightlines data for <strong>${selectedTokens.length === 1 ? tokenNames : `${selectedTokens.length} selected tokens`}</strong>? This will reset all visibility and cover relationships for ${selectedTokens.length === 1 ? 'this token' : 'all selected tokens'}.</p>`,
                   yes: 'Clear',
                   no: 'Cancel',
                 });
@@ -1499,10 +1499,10 @@ export function registerUIHooks() {
                 await api.clearAllDataForSelectedTokens(selectedTokens);
               } else {
                 // No tokens or multiple tokens selected - offer to clear entire scene
-                const { VisionerConfirmDialog } = await import('../ui/dialogs/ConfirmDialog.js');
-                const confirmed = await VisionerConfirmDialog.confirm({
-                  title: game.i18n.localize('SF2E_VISIONER.MODULE_TITLE'),
-                  content: `<p>Clear all SF2e Visioner data for this scene? This cannot be undone.</p>`,
+                const { SightlinesConfirmDialog } = await import('../ui/dialogs/ConfirmDialog.js');
+                const confirmed = await SightlinesConfirmDialog.confirm({
+                  title: game.i18n.localize('SF2E_SIGHTLINES.MODULE_TITLE'),
+                  content: `<p>Clear all SF2e Sightlines data for this scene? This cannot be undone.</p>`,
                   yes: 'Clear Scene',
                   no: 'Cancel',
                 });
@@ -1511,13 +1511,13 @@ export function registerUIHooks() {
                 await api.clearAllSceneData();
               }
             } catch (e) {
-              console.error('[sf2e-visioner] purge scene error', e);
+              console.error('[sf2e-sightlines] purge scene error', e);
             }
           },
         });
       } else {
         console.warn(
-          '[sf2e-visioner] Tokens tool not found. Control groups:',
+          '[sf2e-sightlines] Tokens tool not found. Control groups:',
           groups.map((c) => c?.name),
         );
       }
@@ -1526,8 +1526,8 @@ export function registerUIHooks() {
       const lighting = groups.find((c) => c?.name === 'lighting' || c?.name === 'lights');
       if (lighting) {
         addTool(lighting.tools, {
-          name: 'sf2e-visioner-gm-observer-view',
-          title: game.i18n.localize('SF2E_VISIONER.SETTINGS.GM_OBSERVER_VIEW.name'),
+          name: 'sf2e-sightlines-gm-observer-view',
+          title: game.i18n.localize('SF2E_SIGHTLINES.SETTINGS.GM_OBSERVER_VIEW.name'),
           icon: 'fa-solid fa-eye',
           toggle: true,
           active: gmObserverView.isActive(),
@@ -1538,8 +1538,8 @@ export function registerUIHooks() {
         });
 
         addTool(lighting.tools, {
-          name: 'sf2e-visioner-simplify-lights',
-          title: game.i18n.localize('SF2E_VISIONER.LIGHT_SIMPLIFY.TITLE'),
+          name: 'sf2e-sightlines-simplify-lights',
+          title: game.i18n.localize('SF2E_SIGHTLINES.LIGHT_SIMPLIFY.TITLE'),
           icon: 'fas fa-lightbulb',
           button: true,
           onChange: async () => {
@@ -1584,7 +1584,7 @@ export function registerUIHooks() {
         }
 
         addTool(lighting.tools, {
-          name: 'sf2e-visioner-darkness-mode',
+          name: 'sf2e-sightlines-darkness-mode',
           title: titleText,
           icon: iconClass,
           toggle: false,
@@ -1685,7 +1685,7 @@ export function registerUIHooks() {
               else if (choice === 'clear') await clearDarkness();
               await refreshAfterChange();
             } catch (e) {
-              console.error('[sf2e-visioner] Darkness Mode dialog failed', e);
+              console.error('[sf2e-sightlines] Darkness Mode dialog failed', e);
             }
           },
         });
@@ -1707,7 +1707,7 @@ export function registerUIHooks() {
       };
       Hooks.on('controlWall', showWallIdentifierTooltip);
     } catch (_) {
-      console.error('[sf2e-visioner] getSceneControlButtons error', _);
+      console.error('[sf2e-sightlines] getSceneControlButtons error', _);
     }
   });
 }
@@ -1715,7 +1715,7 @@ export function registerUIHooks() {
 function onGetTokenDirectoryEntryContext(html, options) {
   if (!game.user.isGM) return;
   options.push({
-    name: 'SF2E_VISIONER.CONTEXT_MENU.MANAGE_TOKEN',
+    name: 'SF2E_SIGHTLINES.CONTEXT_MENU.MANAGE_TOKEN',
     icon: '<i class="fas fa-eye"></i>',
     callback: async (li) => {
       const tokenId = li.data('token-id');
@@ -1728,15 +1728,15 @@ function onGetTokenDirectoryEntryContext(html, options) {
   });
 }
 
-function injectSF2eVisionerBox(app, root) {
+function injectSF2eSightlinesBox(app, root) {
   // Scene Config injection
   try {
     if (app?.object?.documentName === 'Scene' || app?.document?.documentName === 'Scene') {
       const container = root;
       const form = container?.querySelector?.('form') || container;
-      if (form && !form.querySelector('.sf2e-visioner-scene-settings')) {
+      if (form && !form.querySelector('.sf2e-sightlines-scene-settings')) {
         const fs = document.createElement('fieldset');
-        fs.className = 'sf2e-visioner-scene-settings';
+        fs.className = 'sf2e-sightlines-scene-settings';
         const scene = app?.object || app?.document || canvas?.scene;
 
         // Use scene-specific flags if set, otherwise fall back to global settings
@@ -1748,11 +1748,11 @@ function injectSF2eVisionerBox(app, root) {
         const disableAVS = !!scene?.getFlag?.(MODULE_ID, 'disableAVS');
 
         fs.innerHTML = `
-          <legend>SF2e Visioner</legend>
+          <legend>SF2e Sightlines</legend>
           <div class="form-group" style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
-            <label data-tooltip="${game.i18n.localize('SF2E_VISIONER.SETTINGS.DISABLE_AVS_PER_SCENE.hint')}">
+            <label data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.SETTINGS.DISABLE_AVS_PER_SCENE.hint')}">
               <input type="checkbox" name="flags.${MODULE_ID}.disableAVS" ${disableAVS ? 'checked' : ''}>
-              ${game.i18n.localize('SF2E_VISIONER.SETTINGS.DISABLE_AVS_PER_SCENE.name')}
+              ${game.i18n.localize('SF2E_SIGHTLINES.SETTINGS.DISABLE_AVS_PER_SCENE.name')}
             </label>
             <label>Hidden Wall Indicator Width (half, px)</label>
             <div style="display:flex; align-items:center; gap:8px; width:100%;">
@@ -1808,7 +1808,7 @@ function injectSF2eVisionerBox(app, root) {
 
   const container = root;
   const panel = container.querySelector('.tab[data-group="sheet"][data-tab="vision"]');
-  if (!panel || panel.querySelector('.sf2e-visioner-box')) return;
+  if (!panel || panel.querySelector('.sf2e-sightlines-box')) return;
 
   // Find the detection fieldset (used as an anchor) if present
   const detectionFS = [...panel.querySelectorAll('fieldset')].find(
@@ -1817,7 +1817,7 @@ function injectSF2eVisionerBox(app, root) {
       (fs.querySelector('legend')?.textContent || '').trim().toLowerCase().startsWith('detection'),
   );
   const box = document.createElement('fieldset');
-  box.className = 'sf2e-visioner-box';
+  box.className = 'sf2e-sightlines-box';
 
   // Current values: token flags may live on a Token document or inside an Actor's
   // `prototypeToken.flags` for prototype token configuration forms (PF2e).
@@ -1841,48 +1841,48 @@ function injectSF2eVisionerBox(app, root) {
   const masterDisplayText =
     encounterMasterTokenId && masterName
       ? masterName
-      : game.i18n.localize('SF2E_VISIONER.UI.ENCOUNTER_MASTER_CHOOSE');
+      : game.i18n.localize('SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_CHOOSE');
 
   const visionMasterToken = visionMasterTokenId ? canvas?.tokens?.get(visionMasterTokenId) : null;
   const visionMasterName = visionMasterToken?.name || visionMasterToken?.document?.name || '';
   const visionSharingMode = tokenDoc?.getFlag?.(MODULE_ID, 'visionSharingMode') || 'one-way';
   const modeLabels = {
-    'one-way': game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_ONE_WAY'),
-    'two-way': game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_TWO_WAY'),
-    replace: game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_REPLACE'),
-    reverse: game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_REVERSE'),
+    'one-way': game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_ONE_WAY'),
+    'two-way': game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_TWO_WAY'),
+    replace: game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_REPLACE'),
+    reverse: game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_REVERSE'),
   };
   const visionMasterDisplayText =
     visionMasterTokenId && visionMasterName
       ? visionMasterName
-      : game.i18n.localize('SF2E_VISIONER.UI.VISION_MASTER_CHOOSE');
+      : game.i18n.localize('SF2E_SIGHTLINES.UI.VISION_MASTER_CHOOSE');
 
   const showMasterControls = !['hazard', 'loot'].includes(actor.type);
 
   // Build content
   let inner = `
-    <legend>SF2e Visioner</legend>
+    <legend>SF2e Sightlines</legend>
     <div class="form-group">
       <label>Cover</label>
       <div class="cover-override-buttons" style="display: flex; gap: 4px; margin-top: 4px;">
-        <button type="button" class="visioner-icon-btn ${!coverOverride ? 'active' : ''}" 
-                data-cover-override="auto" data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.TOKEN_COVER_AUTO_TOOLTIP')}">
+        <button type="button" class="sightlines-icon-btn ${!coverOverride ? 'active' : ''}" 
+                data-cover-override="auto" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.TOKEN_COVER_AUTO_TOOLTIP')}">
           <i class="fas fa-bolt-auto" style="color:#888"></i>
         </button>
-        <button type="button" class="visioner-icon-btn ${coverOverride === 'none' ? 'active' : ''}" 
-                data-cover-override="none" data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.TOKEN_COVER_NONE_TOOLTIP')}">
+        <button type="button" class="sightlines-icon-btn ${coverOverride === 'none' ? 'active' : ''}" 
+                data-cover-override="none" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.TOKEN_COVER_NONE_TOOLTIP')}">
           <i class="fas fa-shield-slash" style="color:var(--cover-none)"></i>
         </button>
-        <button type="button" class="visioner-icon-btn ${coverOverride === 'lesser' ? 'active' : ''}" 
-                data-cover-override="lesser" data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.TOKEN_COVER_LESSER_TOOLTIP')}">
+        <button type="button" class="sightlines-icon-btn ${coverOverride === 'lesser' ? 'active' : ''}" 
+                data-cover-override="lesser" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.TOKEN_COVER_LESSER_TOOLTIP')}">
           <i class="fa-regular fa-shield" style="color:var(--cover-lesser)"></i>
         </button>
-        <button type="button" class="visioner-icon-btn ${coverOverride === 'standard' ? 'active' : ''}" 
-                data-cover-override="standard" data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.TOKEN_COVER_STANDARD_TOOLTIP')}">
+        <button type="button" class="sightlines-icon-btn ${coverOverride === 'standard' ? 'active' : ''}" 
+                data-cover-override="standard" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.TOKEN_COVER_STANDARD_TOOLTIP')}">
           <i class="fas fa-shield-alt" style="color:var(--cover-standard)"></i>
         </button>
-        <button type="button" class="visioner-icon-btn ${coverOverride === 'greater' ? 'active' : ''}" 
-                data-cover-override="greater" data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.TOKEN_COVER_GREATER_TOOLTIP')}">
+        <button type="button" class="sightlines-icon-btn ${coverOverride === 'greater' ? 'active' : ''}" 
+                data-cover-override="greater" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.TOKEN_COVER_GREATER_TOOLTIP')}">
           <i class="fas fa-shield" style="color:var(--cover-greater)"></i>
         </button>
       </div>
@@ -1894,7 +1894,7 @@ function injectSF2eVisionerBox(app, root) {
   if (showMasterControls) {
     inner += `
       <div class="form-group">
-        <label data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.ENCOUNTER_MASTER_TOOLTIP')}">${game.i18n.localize('SF2E_VISIONER.UI.ENCOUNTER_MASTER_LABEL')}</label>
+        <label data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_TOOLTIP')}">${game.i18n.localize('SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_LABEL')}</label>
         <div style="display: flex; gap: 4px; align-items: center;">
           <button type="button" class="pv-encounter-master-btn" style="flex: 1; text-align: left;">
             <i class="fas fa-users" style="margin-right: 4px;"></i>
@@ -1905,7 +1905,7 @@ function injectSF2eVisionerBox(app, root) {
         <input type="hidden" name="flags.${MODULE_ID}.encounterMasterTokenId" class="pv-encounter-master-input" value="${encounterMasterTokenId}">
       </div>
       <div class="form-group">
-        <label data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.VISION_MASTER_TOOLTIP')}">${game.i18n.localize('SF2E_VISIONER.UI.VISION_MASTER_LABEL')}</label>
+        <label data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.VISION_MASTER_TOOLTIP')}">${game.i18n.localize('SF2E_SIGHTLINES.UI.VISION_MASTER_LABEL')}</label>
         <div style="display: flex; gap: 4px; align-items: center;">
           <button type="button" class="pv-vision-master-btn" style="flex: 1; text-align: left;">
             <i class="fas fa-eye" style="margin-right: 4px;"></i>
@@ -1917,7 +1917,7 @@ function injectSF2eVisionerBox(app, root) {
           visionMasterTokenId
             ? `
           <div class="pv-vision-mode-dropdown-container" style="margin-top: 8px;">
-            <label style="font-size: 0.9em; margin-bottom: 4px; display: block;">${game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_LABEL')}</label>
+            <label style="font-size: 0.9em; margin-bottom: 4px; display: block;">${game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_LABEL')}</label>
             <select name="flags.${MODULE_ID}.visionSharingMode" class="pv-vision-mode-select" style="width: 100%;">
               <option value="one-way" ${visionSharingMode === 'one-way' ? 'selected' : ''}>${modeLabels['one-way']}</option>
               <option value="two-way" ${visionSharingMode === 'two-way' ? 'selected' : ''}>${modeLabels['two-way']}</option>
@@ -1959,7 +1959,7 @@ function injectSF2eVisionerBox(app, root) {
 
   // Add event listeners for cover override buttons
   try {
-    const coverButtons = box.querySelectorAll('.cover-override-buttons .visioner-icon-btn');
+    const coverButtons = box.querySelectorAll('.cover-override-buttons .sightlines-icon-btn');
     const hiddenInput = box.querySelector('input[name$=".coverOverride"]');
 
     coverButtons.forEach((button) => {
@@ -2008,7 +2008,7 @@ function injectSF2eVisionerBox(app, root) {
                 selectedToken?.name || selectedToken?.document?.name || selectedId;
             } else {
               masterLabel.textContent = game.i18n.localize(
-                'SF2E_VISIONER.UI.ENCOUNTER_MASTER_CHOOSE',
+                'SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_CHOOSE',
               );
             }
           }
@@ -2025,7 +2025,7 @@ function injectSF2eVisionerBox(app, root) {
               masterInput.value = '';
               if (masterLabel)
                 masterLabel.textContent = game.i18n.localize(
-                  'SF2E_VISIONER.UI.ENCOUNTER_MASTER_CHOOSE',
+                  'SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_CHOOSE',
                 );
               newClearBtn.remove();
             });
@@ -2043,7 +2043,7 @@ function injectSF2eVisionerBox(app, root) {
         ev.stopPropagation();
         if (masterInput) masterInput.value = '';
         if (masterLabel)
-          masterLabel.textContent = game.i18n.localize('SF2E_VISIONER.UI.ENCOUNTER_MASTER_CHOOSE');
+          masterLabel.textContent = game.i18n.localize('SF2E_SIGHTLINES.UI.ENCOUNTER_MASTER_CHOOSE');
         clearBtn.remove();
       });
     }
@@ -2093,16 +2093,16 @@ function injectSF2eVisionerBox(app, root) {
             actorUuidInput.value = '';
             if (visionMasterLabel) {
               visionMasterLabel.textContent = game.i18n.localize(
-                'SF2E_VISIONER.UI.VISION_MASTER_CHOOSE',
+                'SF2E_SIGHTLINES.UI.VISION_MASTER_CHOOSE',
               );
             }
           }
           // Add or update mode dropdown
           const modeLabels = {
-            'one-way': game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_ONE_WAY'),
-            'two-way': game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_TWO_WAY'),
-            replace: game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_REPLACE'),
-            reverse: game.i18n.localize('SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_REVERSE'),
+            'one-way': game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_ONE_WAY'),
+            'two-way': game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_TWO_WAY'),
+            replace: game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_REPLACE'),
+            reverse: game.i18n.localize('SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_REVERSE'),
           };
 
           let modeDropdownContainer = box.querySelector('.pv-vision-mode-dropdown-container');
@@ -2119,7 +2119,7 @@ function injectSF2eVisionerBox(app, root) {
               label.style.marginBottom = '4px';
               label.style.display = 'block';
               label.textContent = game.i18n.localize(
-                'SF2E_VISIONER.VISION_MASTER_DIALOG.MODE_LABEL',
+                'SF2E_SIGHTLINES.VISION_MASTER_DIALOG.MODE_LABEL',
               );
 
               const select = document.createElement('select');
@@ -2168,7 +2168,7 @@ function injectSF2eVisionerBox(app, root) {
               if (actorUuidInput) actorUuidInput.value = '';
               if (visionMasterLabel)
                 visionMasterLabel.textContent = game.i18n.localize(
-                  'SF2E_VISIONER.UI.VISION_MASTER_CHOOSE',
+                  'SF2E_SIGHTLINES.UI.VISION_MASTER_CHOOSE',
                 );
               newClearBtn.remove();
               // Also remove mode dropdown
@@ -2192,7 +2192,7 @@ function injectSF2eVisionerBox(app, root) {
         if (actorUuidInput) actorUuidInput.value = '';
         if (visionMasterLabel)
           visionMasterLabel.textContent = game.i18n.localize(
-            'SF2E_VISIONER.UI.VISION_MASTER_CHOOSE',
+            'SF2E_SIGHTLINES.UI.VISION_MASTER_CHOOSE',
           );
         visionClearBtn.remove();
       });
@@ -2208,15 +2208,15 @@ function onRenderWallConfig(app, html) {
     if (!html) return;
     const form = html.querySelector('form') || html;
     // Avoid duplicate injection
-    if (form.querySelector('.sf2e-visioner-wall-settings')) return;
+    if (form.querySelector('.sf2e-sightlines-wall-settings')) return;
 
-    // Keep the native wall form compact; Visioner fields live in its wall popup.
+    // Keep the native wall form compact; Sightlines fields live in its wall popup.
     const fs = document.createElement('fieldset');
-    fs.className = `sf2e-visioner-wall-settings ${MODULE_ID} ${TOOLKIT_ID}`;
+    fs.className = `sf2e-sightlines-wall-settings ${MODULE_ID} ${TOOLKIT_ID}`;
     fs.innerHTML = `
-      <legend>SF2e Visioner</legend>
+      <legend>SF2e Sightlines</legend>
       <div class="form-group">
-        <button type="button" class="sf-btn" data-action="open-visioner-wall-quick">Open Visioner Wall Settings</button>
+        <button type="button" class="sf-btn" data-action="open-sightlines-wall-quick">Open Sightlines Wall Settings</button>
       </div>
     `;
 
@@ -2231,15 +2231,15 @@ function onRenderWallConfig(app, html) {
     // Bind event handlers
     try {
       // Quick settings button
-      const btn = fs.querySelector('[data-action="open-visioner-wall-quick"]');
+      const btn = fs.querySelector('[data-action="open-sightlines-wall-quick"]');
       if (btn) {
         btn.addEventListener('click', async (ev) => {
           ev.preventDefault();
           ev.stopPropagation();
-          const { VisionerWallQuickSettings } =
+          const { SightlinesWallQuickSettings } =
             await import('../managers/wall-manager/WallQuick.js');
           const doorInput = form.querySelector('[name="door"]');
-          new VisionerWallQuickSettings(app.document, { doorType: doorInput?.value }).render(true);
+          new SightlinesWallQuickSettings(app.document, { doorType: doorInput?.value }).render(true);
         });
       }
     } catch {}
@@ -2250,16 +2250,16 @@ function onRenderLightConfig(app, html) {
   try {
     if (!html) return;
     const form = html.querySelector('form') || html;
-    if (!form || form.querySelector('.sf2e-visioner-light-settings')) return;
+    if (!form || form.querySelector('.sf2e-sightlines-light-settings')) return;
 
     const fs = document.createElement('fieldset');
-    fs.className = 'sf2e-visioner-light-settings';
+    fs.className = 'sf2e-sightlines-light-settings';
     const lightDoc = app?.document || app?.object || null;
     const checked = !!lightDoc?.getFlag?.(MODULE_ID, 'heightenedDarkness');
     const derivedRank = Number(lightDoc?.getFlag?.(MODULE_ID, 'darknessRank') ?? 0) || 0;
     const linkedRegionId = lightDoc?.getFlag?.(MODULE_ID, 'linkedRegionId') || '';
     fs.innerHTML = `
-        <legend>SF2e Visioner</legend>
+        <legend>SF2e Sightlines</legend>
         <div class="pvv-card">
           <label class="checkbox pvv-title-row">
             <input type="checkbox" name="flags.${MODULE_ID}.heightenedDarkness" ${checked ? 'checked' : ''}>
@@ -2269,7 +2269,7 @@ function onRenderLightConfig(app, html) {
               <span class="pvv-subtle">In this area: darkvision sees Concealed; greater darkvision sees normally.</span>
             </div>
           </label>
-          ${linkedRegionId ? `<div class="pvv-chip-row"><span class="pvv-chip" data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.FROM_LINKED_DARKNESS')}"><i class="fas fa-moon"></i> Derived rank: <strong>${derivedRank || '—'}</strong></span></div>` : ''}
+          ${linkedRegionId ? `<div class="pvv-chip-row"><span class="pvv-chip" data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.FROM_LINKED_DARKNESS')}"><i class="fas fa-moon"></i> Derived rank: <strong>${derivedRank || '—'}</strong></span></div>` : ''}
           <div class="pvv-help">Applies the rank 4 Darkness visibility rule.</div>
         </div>
     `;
@@ -2391,7 +2391,7 @@ function onRenderLightConfig(app, html) {
             }
             // Debug logs removed
           } catch (e) {
-            console.warn('SF2e Visioner | Failed to update light document flags:', e);
+            console.warn('SF2e Sightlines | Failed to update light document flags:', e);
           }
 
           // Trigger AVS recalculation when heightened darkness checkbox changes
@@ -2408,7 +2408,7 @@ function onRenderLightConfig(app, html) {
             // Debug logs removed
           } catch (e) {
             console.warn(
-              'SF2e Visioner | Failed to trigger AVS recalculation on heightened darkness change:',
+              'SF2e Sightlines | Failed to trigger AVS recalculation on heightened darkness change:',
               e,
             );
           }
@@ -2436,7 +2436,7 @@ function onRenderLightConfig(app, html) {
           autoVisibility.recalculateAll(true); // Force recalculation
         } catch (e) {
           console.warn(
-            'SF2e Visioner | Failed to trigger AVS recalculation on native darkness change:',
+            'SF2e Sightlines | Failed to trigger AVS recalculation on native darkness change:',
             e,
           );
         }
@@ -2447,4 +2447,4 @@ function onRenderLightConfig(app, html) {
   } catch {}
 }
 
-// Removed: onGetSceneControlButtons for a separate 'visioner' control group
+// Removed: onGetSceneControlButtons for a separate 'sightlines' control group

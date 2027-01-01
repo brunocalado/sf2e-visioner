@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -75,7 +75,7 @@ export function reachesVisibilityThreshold(origin, target, threshold, config = {
   if (!origin?.actor || !target?.actor) return false;
 
   if (!config.visibility) {
-    config.visibility = getVisionerVisibilityBetweenTokens(origin, target);
+    config.visibility = getSightlinesVisibilityBetweenTokens(origin, target);
   }
 
   const profile = legacyVisibilityToProfile(config.visibility);
@@ -84,7 +84,7 @@ export function reachesVisibilityThreshold(origin, target, threshold, config = {
   return VISIBILITY_DETECTION_THRESHOLDS[config.visibility] >= threshold;
 }
 
-export function getVisionerVisibilityBetweenTokens(observer, target) {
+export function getSightlinesVisibilityBetweenTokens(observer, target) {
   if (isSceneTokenVisionDisabled()) return 'observed';
   if (!observer || !target) return 'observed';
   if (!observer.document?.getFlag || !target.document?.id) return 'observed';

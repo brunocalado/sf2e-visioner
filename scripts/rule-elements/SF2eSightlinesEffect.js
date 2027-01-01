@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,15 +27,15 @@ function isGMClient() {
   return !!globalThis.game?.user?.isGM;
 }
 
-export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields) {
+export function createSF2eSightlinesEffectRuleElement(baseRuleElementClass, fields) {
   if (!baseRuleElementClass || !fields) {
-    console.error('SF2e Visioner | Missing dependencies for SF2eVisionerEffect creation');
+    console.error('SF2e Sightlines | Missing dependencies for SF2eSightlinesEffect creation');
     return null;
   }
 
-  return class SF2eVisionerEffect extends baseRuleElementClass {
+  return class SF2eSightlinesEffect extends baseRuleElementClass {
     static get name() {
-      return 'SF2eVisionerEffect';
+      return 'SF2eSightlinesEffect';
     }
 
     static get documentation() {
@@ -43,11 +43,11 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
     }
 
     static get description() {
-      return game.i18n.localize('SF2E_VISIONER.RULE_ELEMENTS.EFFECT.DESCRIPTION');
+      return game.i18n.localize('SF2E_SIGHTLINES.RULE_ELEMENTS.EFFECT.DESCRIPTION');
     }
 
     static get defaultKey() {
-      return 'SF2eVisionerEffect';
+      return 'SF2eSightlinesEffect';
     }
 
     static defineSchema() {
@@ -336,7 +336,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
             this.collectRemovalUpdates(operation, token, updates);
           } catch (error) {
             console.error(
-              `SF2e Visioner | Error collecting removal updates for ${operation.type}:`,
+              `SF2e Sightlines | Error collecting removal updates for ${operation.type}:`,
               error,
             );
           }
@@ -369,10 +369,10 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
       }
 
       if (tokenIds.length) {
-        if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateForTokens) {
-          await window.sf2eVisioner.services.autoVisibilitySystem.recalculateForTokens(tokenIds);
-        } else if (window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll) {
-          await window.sf2eVisioner.services.autoVisibilitySystem.recalculateAll();
+        if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateForTokens) {
+          await window.sf2eSightlines.services.autoVisibilitySystem.recalculateForTokens(tokenIds);
+        } else if (window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll) {
+          await window.sf2eSightlines.services.autoVisibilitySystem.recalculateAll();
         } else if (canvas?.perception) {
           scheduleCanvasPerceptionUpdate({ refreshVision: true, refreshOcclusion: true });
         }
@@ -605,7 +605,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
       }
 
       if (!this.operations || this.operations.length === 0) {
-        console.warn(`SF2e Visioner | No operations defined for rule element`);
+        console.warn(`SF2e Sightlines | No operations defined for rule element`);
         return;
       }
 
@@ -630,7 +630,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
             item: this.item?.name,
           }));
         } catch (error) {
-          console.error(`SF2e Visioner | Error applying operation ${operation.type}:`, error);
+          console.error(`SF2e Sightlines | Error applying operation ${operation.type}:`, error);
         }
       }
     }
@@ -780,7 +780,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
       // Log warnings
       if (warnings.length > 0) {
         console.warn(
-          `SF2e Visioner | Operation compatibility warnings for ${this.item?.name || 'effect'}:`,
+          `SF2e Sightlines | Operation compatibility warnings for ${this.item?.name || 'effect'}:`,
         );
         warnings.forEach((warning) => console.warn(`  - ${warning}`));
       }
@@ -829,7 +829,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
           const { setIgnoredVisibilitySources } = await import('./visibility-source-tags.js');
           await setIgnoredVisibilitySources(token, this.ruleElementId, operation);
           if (triggerRecalculation)
-            await window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll?.();
+            await window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll?.();
           break;
         }
 
@@ -886,7 +886,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
           break;
 
         default:
-          console.warn(`SF2e Visioner | Unknown operation type: ${operation.type}`);
+          console.warn(`SF2e Sightlines | Unknown operation type: ${operation.type}`);
       }
     }
 
@@ -940,7 +940,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
             }
           } catch (error) {
             console.error(
-              `SF2e Visioner | Error removing operation ${operation.type} in removeAllFlagsForRuleElement:`,
+              `SF2e Sightlines | Error removing operation ${operation.type} in removeAllFlagsForRuleElement:`,
               error,
             );
           }
@@ -957,7 +957,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
             updates[`flags.${MODULE_ID}.${flagPath}`] = null;
           }
         } else {
-          const allSf2eVisionerFlags = token.document.getFlag(MODULE_ID) || {};
+          const allSf2eSightlinesFlags = token.document.getFlag(MODULE_ID) || {};
           const simpleFlags = [
             'distanceBasedVisibility',
             'ruleElementOverride',
@@ -969,12 +969,12 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
           ];
 
           for (const flagName of simpleFlags) {
-            if (allSf2eVisionerFlags[flagName]) {
+            if (allSf2eSightlinesFlags[flagName]) {
               updates[`flags.${MODULE_ID}.${flagName}`] = null;
             }
           }
 
-          const lightingModifications = allSf2eVisionerFlags.lightingModification || {};
+          const lightingModifications = allSf2eSightlinesFlags.lightingModification || {};
           for (const modId of Object.keys(lightingModifications)) {
             updates[`flags.${MODULE_ID}.lightingModification.${modId}`] = null;
           }
@@ -1007,7 +1007,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
           try {
             await this.removeOperation(operation, token);
           } catch (error) {
-            console.error(`SF2e Visioner | Error removing operation ${operation.type}:`, error);
+            console.error(`SF2e Sightlines | Error removing operation ${operation.type}:`, error);
           }
         }
 
@@ -1058,7 +1058,7 @@ export function createSF2eVisionerEffectRuleElement(baseRuleElementClass, fields
         case 'ignoreVisibilitySources': {
           const { removeIgnoredVisibilitySources } = await import('./visibility-source-tags.js');
           await removeIgnoredVisibilitySources(token, ruleElementId);
-          await window.sf2eVisioner?.services?.autoVisibilitySystem?.recalculateAll?.();
+          await window.sf2eSightlines?.services?.autoVisibilitySystem?.recalculateAll?.();
           break;
         }
 

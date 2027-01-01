@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -172,9 +172,9 @@ export class SceneEventHandler {
 
     #isVisibilityAffectingBehavior(behavior) {
         return behavior?.type === 'defineSurface' || [
-            `${MODULE_ID}.Sf2eVisionerConcealment`,
-            `${MODULE_ID}.Sf2eVisionerVisibility`,
-            `${MODULE_ID}.Sf2eVisionerSenseSuppression`,
+            `${MODULE_ID}.Sf2eSightlinesConcealment`,
+            `${MODULE_ID}.Sf2eSightlinesVisibility`,
+            `${MODULE_ID}.Sf2eSightlinesSenseSuppression`,
         ].includes(behavior?.type);
     }
 
@@ -250,7 +250,7 @@ export class SceneEventHandler {
         // Editing an active event-driven region must update stationary occupants.
         // Cache invalidation alone retains its previous manual region override.
         const system = behavior?.system;
-        if (behavior?.type === `${MODULE_ID}.Sf2eVisionerVisibility` &&
+        if (behavior?.type === `${MODULE_ID}.Sf2eSightlinesVisibility` &&
             behavior.disabled !== true && changes.system &&
             system?.events?.has?.(CONST.REGION_EVENTS.BEHAVIOR_ACTIVATED)) {
             void system._handleRegionEvent?.({ name: CONST.REGION_EVENTS.BEHAVIOR_ACTIVATED });

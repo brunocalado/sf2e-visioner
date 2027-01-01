@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ export async function injectAutomationUI(message, html, actionData) {
     const panelHtml = buildAutomationPanel(actionData, message);
     const messageContent = html.querySelector('.message-content');
     if (!messageContent) return;
-    html.querySelectorAll('.sf2e-visioner-automation-panel').forEach((old) => old.remove());
+    html.querySelectorAll('.sf2e-sightlines-automation-panel').forEach((old) => old.remove());
     const template = document.createElement('template');
     template.innerHTML = panelHtml.trim();
     const panel = template.content.firstElementChild;

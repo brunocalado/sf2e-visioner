@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ export class TimerDurationDialog extends foundry.applications.api.HandlebarsAppl
   constructor(options = {}) {
     options.window = options.window || {};
     options.window.title =
-      game?.i18n?.localize('SF2E_VISIONER.TIMED_OVERRIDE.DIALOG_TITLE') || 'Apply Timed Override';
+      game?.i18n?.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.DIALOG_TITLE') || 'Apply Timed Override';
 
     loadDialogCSS();
     loadSharedUICSS();
@@ -136,21 +136,21 @@ export class TimerDurationDialog extends foundry.applications.api.HandlebarsAppl
     if (hasCombat) {
       presets.push({
         key: '1round',
-        label: game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.PRESET_1_ROUND'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.PRESET_1_ROUND'),
         icon: 'fas fa-dice-one',
         type: TIMED_OVERRIDE_TYPES.ROUNDS,
         value: 1,
       });
       presets.push({
         key: '3rounds',
-        label: game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.PRESET_3_ROUNDS'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.PRESET_3_ROUNDS'),
         icon: 'fas fa-dice-three',
         type: TIMED_OVERRIDE_TYPES.ROUNDS,
         value: 3,
       });
       presets.push({
         key: '5rounds',
-        label: game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.PRESET_5_ROUNDS'),
+        label: game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.PRESET_5_ROUNDS'),
         icon: 'fas fa-dice-five',
         type: TIMED_OVERRIDE_TYPES.ROUNDS,
         value: 5,
@@ -159,14 +159,14 @@ export class TimerDurationDialog extends foundry.applications.api.HandlebarsAppl
 
     presets.push({
       key: '1min',
-      label: game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.PRESET_1_MIN'),
+      label: game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.PRESET_1_MIN'),
       icon: 'fas fa-hourglass-half',
       type: TIMED_OVERRIDE_TYPES.REALTIME,
       value: 1,
     });
     presets.push({
       key: '5min',
-      label: game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.PRESET_5_MIN'),
+      label: game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.PRESET_5_MIN'),
       icon: 'fas fa-hourglass',
       type: TIMED_OVERRIDE_TYPES.REALTIME,
       value: 5,
@@ -293,7 +293,7 @@ export class TimerDurationDialog extends foundry.applications.api.HandlebarsAppl
   static async _onApplyTimer(event, target) {
     if (!this.selectedDuration) {
       ui.notifications?.warn(
-        game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.NO_DURATION_SELECTED'),
+        game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.NO_DURATION_SELECTED'),
       );
       return;
     }
@@ -301,7 +301,7 @@ export class TimerDurationDialog extends foundry.applications.api.HandlebarsAppl
     const timerConfig = this._buildTimerConfig();
     if (!timerConfig) {
       ui.notifications?.warn(
-        game.i18n.localize('SF2E_VISIONER.TIMED_OVERRIDE.NO_COMBAT_FOR_ROUNDS'),
+        game.i18n.localize('SF2E_SIGHTLINES.TIMED_OVERRIDE.NO_COMBAT_FOR_ROUNDS'),
       );
       return;
     }

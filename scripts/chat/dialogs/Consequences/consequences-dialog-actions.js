@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -140,7 +140,7 @@ async function buildConsequencesOverrideValue(effectiveNewState, rowTimerConfig)
     const timedOverride = TimedOverrideManager._buildTimedOverrideData(rowTimerConfig);
     return { state: effectiveNewState, timedOverride };
   } catch (error) {
-    console.error('SF2e Visioner | Consequences row apply: Failed to build timer:', error);
+    console.error('SF2e Sightlines | Consequences row apply: Failed to build timer:', error);
     return effectiveNewState;
   }
 }

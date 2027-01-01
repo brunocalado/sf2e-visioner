@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -93,7 +93,7 @@ export class SneakActionHandler extends ActionHandlerBase {
 
       return result;
     } catch (error) {
-      console.error('SF2e Visioner | Error getting cached outcomes:', error);
+      console.error('SF2e Sightlines | Error getting cached outcomes:', error);
       return [];
     }
   }
@@ -125,7 +125,7 @@ export class SneakActionHandler extends ActionHandlerBase {
 
       if (errorResult.fallbackApplied) {
         console.warn(
-          'SF2e Visioner | Using fallback for sneak prerequisites:',
+          'SF2e Sightlines | Using fallback for sneak prerequisites:',
           errorResult.fallbackData,
         );
         // Continue with basic prerequisite validation if fallback is available
@@ -184,7 +184,7 @@ export class SneakActionHandler extends ActionHandlerBase {
   async analyzeOutcome(actionData, subject) {
     // Guard against null subject (observer)
     if (!subject) {
-      console.warn('SF2e Visioner | SneakAction.analyzeOutcome called with null subject');
+      console.warn('SF2e Sightlines | SneakAction.analyzeOutcome called with null subject');
       return null;
     }
 
@@ -218,7 +218,7 @@ export class SneakActionHandler extends ActionHandlerBase {
       current = await optimizedVisibilityCalculator.calculateVisibility(subject, actionData.actor);
     } catch (error) {
       console.warn(
-        'SF2e Visioner | Failed to calculate fresh visibility, using stored state:',
+        'SF2e Sightlines | Failed to calculate fresh visibility, using stored state:',
         error,
       );
       current = getVisibilityBetween(subject, actionData.actor);
@@ -505,7 +505,7 @@ export class SneakActionHandler extends ActionHandlerBase {
   async apply(actionData, button) {
     try {
       if (!this._currentSessionId) {
-        console.warn('SF2e Visioner | No active sneak session for apply');
+        console.warn('SF2e Sightlines | No active sneak session for apply');
         return 0;
       }
 
@@ -526,7 +526,7 @@ export class SneakActionHandler extends ActionHandlerBase {
         return 0;
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error applying sneak results:', error);
+      console.error('SF2e Sightlines | Error applying sneak results:', error);
       notify.error('Failed to apply sneak changes');
       return 0;
     }
@@ -550,7 +550,7 @@ export class SneakActionHandler extends ActionHandlerBase {
       }
       await super.revert(actionData, button);
     } catch (error) {
-      console.error('SF2e Visioner | Enhanced revert failed:', error);
+      console.error('SF2e Sightlines | Enhanced revert failed:', error);
       await super.revert(actionData, button);
     }
   }

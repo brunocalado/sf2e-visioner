@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,7 +12,7 @@ import {
   getStealthPrerequisiteItemConfig,
 } from './stealth-prerequisite-items.js';
 
-const BUTTON_CLASS = 'sf2e-visioner-stealth-bypass-btn';
+const BUTTON_CLASS = 'sf2e-sightlines-stealth-bypass-btn';
 
 function getOrigin(message) {
   return message?.flags?.[SYSTEM_ID]?.origin ?? null;
@@ -47,7 +47,7 @@ function shouldShowButton(message) {
 
 function createPanel(button) {
   const panel = document.createElement('div');
-  panel.className = `sf2e-visioner-automation-panel ${MODULE_ID} ${TOOLKIT_ID} hide-panel`;
+  panel.className = `sf2e-sightlines-automation-panel ${MODULE_ID} ${TOOLKIT_ID} hide-panel`;
   const actions = document.createElement('div');
   actions.className = 'automation-actions';
   actions.appendChild(button);
@@ -58,10 +58,10 @@ function createPanel(button) {
 function createButton() {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = `visioner-btn visioner-btn-stealth-item ${BUTTON_CLASS}`;
-  button.dataset.tooltip = game.i18n.localize('SF2E_VISIONER.STEALTH_PREREQ_ITEMS.BUTTON_TOOLTIP');
+  button.className = `sightlines-btn sightlines-btn-stealth-item ${BUTTON_CLASS}`;
+  button.dataset.tooltip = game.i18n.localize('SF2E_SIGHTLINES.STEALTH_PREREQ_ITEMS.BUTTON_TOOLTIP');
   button.innerHTML = `<i class="fas fa-user-secret"></i> ${game.i18n.localize(
-    'SF2E_VISIONER.STEALTH_PREREQ_ITEMS.BUTTON',
+    'SF2E_SIGHTLINES.STEALTH_PREREQ_ITEMS.BUTTON',
   )}`;
   return button;
 }
@@ -70,12 +70,12 @@ export async function onStealthBypassButtonClick(message, item, config) {
   // These abilities only ever hide whoever uses them, whatever is targeted.
   const actor = getSpeakerActor(message);
   if (!actor?.isOwner) {
-    ui.notifications?.warn(game.i18n.localize('SF2E_VISIONER.STEALTH_PREREQ_ITEMS.NO_PERMISSION'));
+    ui.notifications?.warn(game.i18n.localize('SF2E_SIGHTLINES.STEALTH_PREREQ_ITEMS.NO_PERMISSION'));
     return;
   }
   await applyStealthBypassEffect(actor, config, item);
   ui.notifications?.info(
-    game.i18n.format('SF2E_VISIONER.STEALTH_PREREQ_ITEMS.APPLIED', {
+    game.i18n.format('SF2E_SIGHTLINES.STEALTH_PREREQ_ITEMS.APPLIED', {
       item: item?.name ?? config.slug,
       actor: actor.name,
     }),
@@ -90,7 +90,7 @@ export function injectStealthBypassButton(message, element) {
     button.addEventListener('click', () => onStealthBypassButtonClick(message, match.item, match.config));
     (element.querySelector('.message-content') ?? element).appendChild(createPanel(button));
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to add stealth prerequisite item button:', error);
+    console.warn('SF2e Sightlines | Failed to add stealth prerequisite item button:', error);
   }
 }
 

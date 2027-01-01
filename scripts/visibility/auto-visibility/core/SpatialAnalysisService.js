@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -256,7 +256,7 @@ export class SpatialAnalysisService {
                 }
             }
         } catch (error) {
-            console.warn('SF2e Visioner | Viewport token detection failed:', error);
+            console.warn('SF2e Sightlines | Viewport token detection failed:', error);
         }
 
         return tokenIds;
@@ -444,7 +444,7 @@ export class SpatialAnalysisService {
                 Number(lightConfig.dim || 0) > 0 ||
                 Number(lightConfig.range || 0) > 0;
         } catch (error) {
-            console.warn('SF2e Visioner | Error checking token light emission:', error);
+            console.warn('SF2e Sightlines | Error checking token light emission:', error);
             return false;
         }
     }
@@ -495,7 +495,7 @@ export class SpatialAnalysisService {
                 }
             }
         } catch (error) {
-            console.warn('SF2e Visioner | Error calculating dynamic max distance:', error);
+            console.warn('SF2e Sightlines | Error calculating dynamic max distance:', error);
         }
 
         this.#dynamicMaxDistance = maxDistance;

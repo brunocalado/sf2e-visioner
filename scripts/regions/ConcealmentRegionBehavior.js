@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,10 +30,10 @@ const RegionBehaviorBase =
         : class { };
 
 export class ConcealmentRegionBehavior extends RegionBehaviorBase {
-    static LOCALIZATION_PREFIXES = ['SF2E_VISIONER.REGION_BEHAVIOR'];
+    static LOCALIZATION_PREFIXES = ['SF2E_SIGHTLINES.REGION_BEHAVIOR'];
 
     static get label() {
-        return 'SF2e Visioner AVS Concealment';
+        return 'SF2e Sightlines AVS Concealment';
     }
 
     static defineSchema() {
@@ -47,8 +47,8 @@ export class ConcealmentRegionBehavior extends RegionBehaviorBase {
             enabled: new fields.BooleanField({
                 required: false,
                 initial: true,
-                label: 'SF2E_VISIONER.REGION_BEHAVIOR.CONCEALMENT_ENABLED.label',
-                hint: 'SF2E_VISIONER.REGION_BEHAVIOR.CONCEALMENT_ENABLED.hint',
+                label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.CONCEALMENT_ENABLED.label',
+                hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.CONCEALMENT_ENABLED.hint',
             }),
             sourceTags: new fields.StringField({
                 required: false, initial: '', label: 'Source Tags',
@@ -71,7 +71,7 @@ export class ConcealmentRegionBehavior extends RegionBehaviorBase {
         const behaviorsCollection = region.behaviors || region?.document?.behaviors;
         if (behaviorsCollection) {
             for (const b of behaviorsCollection) {
-                if (b.type === `${MODULE_ID}.Sf2eVisionerConcealment`) {
+                if (b.type === `${MODULE_ID}.Sf2eSightlinesConcealment`) {
                     behavior = b;
                     break;
                 }
@@ -144,7 +144,7 @@ export class ConcealmentRegionBehavior extends RegionBehaviorBase {
                 segments.push({ p1, p2 });
             }
         } catch (err) {
-            console.warn('SF2e Visioner | Failed to extract region boundary segments:', err);
+            console.warn('SF2e Sightlines | Failed to extract region boundary segments:', err);
         }
 
         return segments;
@@ -167,7 +167,7 @@ export class ConcealmentRegionBehavior extends RegionBehaviorBase {
                 for (const behavior of behaviorsCollection) {
 
                     // Check if this is our concealment behavior and it's enabled
-                    if (behavior.type === `${MODULE_ID}.Sf2eVisionerConcealment`) {
+                    if (behavior.type === `${MODULE_ID}.Sf2eSightlinesConcealment`) {
                         // In Foundry v13, check both 'enabled' and absence of 'disabled'
                         const isEnabled = (behavior.system?.enabled ?? behavior.enabled) !== false && behavior.disabled !== true;
                         if (isEnabled) {
@@ -193,7 +193,7 @@ export class ConcealmentRegionBehavior extends RegionBehaviorBase {
         for (const region of regions) {
             const behaviors = region.behaviors || region.document?.behaviors || [];
             const activeBehaviors = Array.from(behaviors).filter(b =>
-                b.type === `${MODULE_ID}.Sf2eVisionerConcealment` &&
+                b.type === `${MODULE_ID}.Sf2eSightlinesConcealment` &&
                 (b.system?.enabled ?? b.enabled) !== false && b.disabled !== true);
             if (activeBehaviors.length && activeBehaviors.every(b =>
                 ignoresVisibilitySource(observer, b.system?.sourceTags))) continue;

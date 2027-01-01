@@ -5,7 +5,7 @@
   "author": "6K5NDHq2rzrxbkaI",
   "img": "icons/svg/cowled.svg",
   "scope": "global",
-  "command": "(async () => {\n  if (!game.user.isGM) { ui.notifications.warn('Only GMs can open the Token Manager.'); return; }\n  const api = game.modules.get('sf2e-visioner')?.api;\n  if (!api) { ui.notifications.error('SF2e Visioner API not available.'); return; }\n  await api.openTokenManager(); // Uses the currently controlled token\n})();",
+  "command": "(async () => {\n  if (!game.user.isGM) { ui.notifications.warn('Only GMs can open the Token Manager.'); return; }\n  const api = game.modules.get('sf2e-sightlines')?.api;\n  if (!api) { ui.notifications.error('SF2e Sightlines API not available.'); return; }\n  await api.openTokenManager(); // Uses the currently controlled token\n})();",
   "folder": null,
   "sort": 0,
   "ownership": {

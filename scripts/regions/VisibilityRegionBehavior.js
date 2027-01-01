@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * SF2e Visioner Region Behavior
+ * SF2e Sightlines Region Behavior
  *
  * A custom region behavior that manages visibility states for tokens
  * entering and exiting regions.
@@ -36,10 +36,10 @@ const DEFAULT_DEBOUNCE_MS = 50;
 const eventQueues = new Map();
 
 export class VisibilityRegionBehavior extends RegionBehaviorBase {
-  static LOCALIZATION_PREFIXES = ['SF2E_VISIONER.REGION_BEHAVIOR'];
+  static LOCALIZATION_PREFIXES = ['SF2E_SIGHTLINES.REGION_BEHAVIOR'];
 
   static get label() {
-    return 'SF2e Visioner Visibility';
+    return 'SF2e Sightlines Visibility';
   }
 
   static defineSchema() {
@@ -64,25 +64,25 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
         choices: Object.fromEntries(
           Object.entries(VISIBILITY_STATES)
             .filter(([, config]) => config.manual !== false)
-            .map(([key]) => [key, `SF2E_VISIONER.VISIBILITY_STATES.${key}`]),
+            .map(([key]) => [key, `SF2E_SIGHTLINES.VISIBILITY_STATES.${key}`]),
         ),
         initial: 'hidden',
-        label: 'SF2E_VISIONER.REGION_BEHAVIOR.VISIBILITY_STATE.label',
-        hint: 'SF2E_VISIONER.REGION_BEHAVIOR.VISIBILITY_STATE.hint',
+        label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.VISIBILITY_STATE.label',
+        hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.VISIBILITY_STATE.hint',
       }),
 
       applyToInsideTokens: new fields.BooleanField({
         required: false,
         initial: true,
-        label: 'SF2E_VISIONER.REGION_BEHAVIOR.APPLY_TO_INSIDE_TOKENS.label',
-        hint: 'SF2E_VISIONER.REGION_BEHAVIOR.APPLY_TO_INSIDE_TOKENS.hint',
+        label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.APPLY_TO_INSIDE_TOKENS.label',
+        hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.APPLY_TO_INSIDE_TOKENS.hint',
       }),
 
       twoWayRegion: new fields.BooleanField({
         required: false,
         initial: true,
-        label: 'SF2E_VISIONER.REGION_BEHAVIOR.TWO_WAY_REGION.label',
-        hint: 'SF2E_VISIONER.REGION_BEHAVIOR.TWO_WAY_REGION.hint',
+        label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.TWO_WAY_REGION.label',
+        hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.TWO_WAY_REGION.hint',
       }),
     };
   }
@@ -121,7 +121,7 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
         } catch {}
       }
     } catch (err) {
-      console.error('SF2e Visioner | Error resolving token from event:', err, event);
+      console.error('SF2e Sightlines | Error resolving token from event:', err, event);
     }
 
     // Classify events: IN/START are entering, OUT/END/EXIT are exiting
@@ -157,7 +157,7 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
         for (const inside of this._getTokensInRegion()) this._scheduleTokenEvent(inside, isEntering, name);
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error scheduling visibility update for token:', error);
+      console.error('SF2e Sightlines | Error scheduling visibility update for token:', error);
     }
   }
 
@@ -189,7 +189,7 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
       }, DEFAULT_DEBOUNCE_MS);
       if (queue) queue.timer = this._pendingTimer;
     } catch (err) {
-      console.warn('SF2e Visioner | Failed to schedule token event:', err);
+      console.warn('SF2e Sightlines | Failed to schedule token event:', err);
     }
   }
 
@@ -469,7 +469,7 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
 
       await this._applyVisibilityUpdates(filtered);
     } catch (err) {
-      console.error('SF2e Visioner | Error processing pending region events:', err);
+      console.error('SF2e Sightlines | Error processing pending region events:', err);
     }
   }
 
@@ -542,7 +542,7 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
           const targetToken = typeof target === 'string' ? canvas.tokens.get(target) : target;
           if (!sourceToken || !targetToken) {
             console.warn(
-              'SF2e Visioner | Could not resolve source/target tokens for update',
+              'SF2e Sightlines | Could not resolve source/target tokens for update',
               update,
             );
             continue;
@@ -577,7 +577,7 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
             });
           }
         } catch (err) {
-          console.error('SF2e Visioner | Error resolving update:', err, update);
+          console.error('SF2e Sightlines | Error resolving update:', err, update);
         }
       }
 
@@ -585,7 +585,7 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
         try {
           await AvsOverrideManager.removeOverride(removal.observerId, removal.targetId);
         } catch (err) {
-          console.warn('SF2e Visioner | Failed to remove override:', err);
+          console.warn('SF2e Sightlines | Failed to remove override:', err);
         }
       }
 
@@ -595,7 +595,7 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
             source: 'region_override',
           });
         } catch (err) {
-          console.error('SF2e Visioner | Error applying region overrides:', err);
+          console.error('SF2e Sightlines | Error applying region overrides:', err);
         }
       }
 
@@ -610,16 +610,16 @@ export class VisibilityRegionBehavior extends RegionBehaviorBase {
           indicator.hide();
         }
       } catch (err) {
-        console.warn('SF2e Visioner | Failed to update override indicator:', err);
+        console.warn('SF2e Sightlines | Failed to update override indicator:', err);
       }
 
       try {
         scheduleCanvasPerceptionUpdate({ refreshVision: true });
       } catch (err) {
-        console.error('SF2e Visioner | Error requesting canvas perception refresh:', err);
+        console.error('SF2e Sightlines | Error requesting canvas perception refresh:', err);
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error applying visibility updates:', error);
+      console.error('SF2e Sightlines | Error applying visibility updates:', error);
     }
   }
 }

@@ -3,32 +3,32 @@
 --}}
 <div class="tab-panel visibility-section {{#if isVisibilityTab}}active{{/if}}">
   <div class="tables-content">
-    {{> "sf2e-visioner.active-timers"}}
+    {{> "sf2e-sightlines.active-timers"}}
 
     {{#if hasTargets}}
       {{#if hasPCs}}
         <section class="table-section">
           <div class="table-section-header">
-            <h4 class="vm-section-title sf-label"><i class="fas fa-users" inert></i> {{localize 'SF2E_VISIONER.UI.PLAYER_CHARACTERS'}} <span class="vm-count">{{pcTargets.length}}</span></h4>
+            <h4 class="vm-section-title sf-label"><i class="fas fa-users" inert></i> {{localize 'SF2E_SIGHTLINES.UI.PLAYER_CHARACTERS'}} <span class="vm-count">{{pcTargets.length}}</span></h4>
             <div class="bulk-actions-header pv-bulk-group">
-              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <span class="pv-bulk-label">{{localize 'SF2E_SIGHTLINES.UI.SET_ALL'}}</span>
               <div class="pv-state-picker">
                 {{#each visibilityStates as |state|}}
-                  <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkPC{{capitalize state.key}}" data-state="{{state.value}}" data-target-type="pc" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='PCs' state=state.label}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='PCs' state=state.label}}"><i class="{{state.icon}}" inert></i></button>
+                  <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkPC{{capitalize state.key}}" data-state="{{state.value}}" data-target-type="pc" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='PCs' state=state.label}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='PCs' state=state.label}}"><i class="{{state.icon}}" inert></i></button>
                 {{/each}}
               </div>
             </div>
           </div>
-          {{> "sf2e-visioner.visibility-table" tokens=pcTargets sectionType="pc"}}
+          {{> "sf2e-sightlines.visibility-table" tokens=pcTargets sectionType="pc"}}
         </section>
       {{/if}}
 
       {{#if includeTiles}}
         <section class="table-section tiles-section">
           <div class="table-section-header">
-            <h4 class="vm-section-title sf-label"><i class="fas fa-border-all" inert></i> {{localize 'SF2E_VISIONER.UI.HIDDEN_TILES_LABEL'}} <span class="vm-count">{{tileTargets.length}}</span></h4>
+            <h4 class="vm-section-title sf-label"><i class="fas fa-border-all" inert></i> {{localize 'SF2E_SIGHTLINES.UI.HIDDEN_TILES_LABEL'}} <span class="vm-count">{{tileTargets.length}}</span></h4>
             <div class="bulk-actions-header pv-bulk-group">
-              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <span class="pv-bulk-label">{{localize 'SF2E_SIGHTLINES.UI.SET_ALL'}}</span>
               <div class="pv-state-picker">
                 <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkTilesObserved" data-state="observed" data-target-type="tiles" data-tooltip="Set all tiles Observed" aria-label="Set all tiles Observed"><i class="fas fa-eye" inert></i></button>
                 <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-hidden" data-action="bulkTilesHidden" data-state="hidden" data-target-type="tiles" data-tooltip="Set all tiles Hidden" aria-label="Set all tiles Hidden"><i class="fas fa-eye-slash" inert></i></button>
@@ -39,10 +39,10 @@
             <thead>
               <tr class="sf-row-head">
                 <th>Tile</th>
-                <th>{{localize 'SF2E_VISIONER.UI.IDENTIFIER'}}</th>
-                <th>{{localize 'SF2E_VISIONER.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
-                <th>{{localize 'SF2E_VISIONER.UI.CURRENT_STATE'}}</th>
-                <th>{{localize 'SF2E_VISIONER.UI.DC'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.IDENTIFIER'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.CURRENT_STATE'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.DC'}}</th>
               </tr>
             </thead>
             <tbody>
@@ -70,57 +70,57 @@
       {{#if hasNPCs}}
         <section class="table-section">
           <div class="table-section-header">
-            <h4 class="vm-section-title sf-label"><i class="fas fa-dragon" inert></i> {{localize 'SF2E_VISIONER.UI.NPCS_LABEL'}} <span class="vm-count">{{npcTargets.length}}</span></h4>
+            <h4 class="vm-section-title sf-label"><i class="fas fa-dragon" inert></i> {{localize 'SF2E_SIGHTLINES.UI.NPCS_LABEL'}} <span class="vm-count">{{npcTargets.length}}</span></h4>
             <div class="bulk-actions-header pv-bulk-group">
-              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <span class="pv-bulk-label">{{localize 'SF2E_SIGHTLINES.UI.SET_ALL'}}</span>
               <div class="pv-state-picker">
                 {{#each visibilityStates as |state|}}
-                  <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkNPC{{capitalize state.key}}" data-state="{{state.value}}" data-target-type="npc" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='NPCs' state=state.label}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='NPCs' state=state.label}}"><i class="{{state.icon}}" inert></i></button>
+                  <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option {{state.cssClass}}" data-action="bulkNPC{{capitalize state.key}}" data-state="{{state.value}}" data-target-type="npc" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='NPCs' state=state.label}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='NPCs' state=state.label}}"><i class="{{state.icon}}" inert></i></button>
                 {{/each}}
               </div>
             </div>
           </div>
-          {{> "sf2e-visioner.visibility-table" tokens=npcTargets sectionType="npc"}}
+          {{> "sf2e-sightlines.visibility-table" tokens=npcTargets sectionType="npc"}}
         </section>
       {{/if}}
 
       {{#if hasHazards}}
         <section class="table-section hazards-section">
           <div class="table-section-header">
-            <h4 class="vm-section-title sf-label"><i class="fas fa-exclamation-triangle" inert></i> {{localize 'SF2E_VISIONER.UI.HAZARDS_LABEL'}} <span class="vm-count">{{hazardTargets.length}}</span></h4>
+            <h4 class="vm-section-title sf-label"><i class="fas fa-exclamation-triangle" inert></i> {{localize 'SF2E_SIGHTLINES.UI.HAZARDS_LABEL'}} <span class="vm-count">{{hazardTargets.length}}</span></h4>
             <div class="bulk-actions-header pv-bulk-group">
-              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <span class="pv-bulk-label">{{localize 'SF2E_SIGHTLINES.UI.SET_ALL'}}</span>
               <div class="pv-state-picker">
-                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkHazardsObserved" data-state="observed" data-target-type="hazards" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Hazards' state='Observed'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Hazards' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
-                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-undetected" data-action="bulkHazardsUndetected" data-state="undetected" data-target-type="hazards" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Hazards' state='Undetected'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Hazards' state='Undetected'}}"><i class="fas fa-ghost" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkHazardsObserved" data-state="observed" data-target-type="hazards" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='Hazards' state='Observed'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='Hazards' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-undetected" data-action="bulkHazardsUndetected" data-state="undetected" data-target-type="hazards" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='Hazards' state='Undetected'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='Hazards' state='Undetected'}}"><i class="fas fa-ghost" inert></i></button>
               </div>
             </div>
           </div>
-          {{> "sf2e-visioner.visibility-table" tokens=hazardTargets sectionType="hazards"}}
+          {{> "sf2e-sightlines.visibility-table" tokens=hazardTargets sectionType="hazards"}}
         </section>
       {{/if}}
 
       {{#if hasLoots}}
         <section class="table-section loot-section">
           <div class="table-section-header">
-            <h4 class="vm-section-title sf-label"><i class="fas fa-box" inert></i> {{localize 'SF2E_VISIONER.UI.LOOT_LABEL'}} <span class="vm-count">{{lootTargets.length}}</span></h4>
+            <h4 class="vm-section-title sf-label"><i class="fas fa-box" inert></i> {{localize 'SF2E_SIGHTLINES.UI.LOOT_LABEL'}} <span class="vm-count">{{lootTargets.length}}</span></h4>
             <div class="bulk-actions-header pv-bulk-group">
-              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <span class="pv-bulk-label">{{localize 'SF2E_SIGHTLINES.UI.SET_ALL'}}</span>
               <div class="pv-state-picker">
-                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkLootObserved" data-state="observed" data-target-type="loot" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Loot' state='Observed'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Loot' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
-                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-undetected" data-action="bulkLootUndetected" data-state="undetected" data-target-type="loot" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Loot' state='Undetected'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_AS' type='Loot' state='Undetected'}}"><i class="fas fa-ghost" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkLootObserved" data-state="observed" data-target-type="loot" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='Loot' state='Observed'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='Loot' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-undetected" data-action="bulkLootUndetected" data-state="undetected" data-target-type="loot" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='Loot' state='Undetected'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_AS' type='Loot' state='Undetected'}}"><i class="fas fa-ghost" inert></i></button>
               </div>
             </div>
           </div>
           <table class="pv-results-table vm-visibility-table {{#if showOutcomeColumn}}has-outcome{{/if}}">
             <thead>
               <tr class="sf-row-head">
-                <th>{{localize 'SF2E_VISIONER.UI.TOKEN'}}</th>
-                <th>{{localize 'SF2E_VISIONER.UI.NAME'}}</th>
-                <th>{{localize 'SF2E_VISIONER.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
-                <th>{{localize 'SF2E_VISIONER.UI.CURRENT_STATE'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.TOKEN'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.NAME'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.CURRENT_STATE'}}</th>
                 <th>{{#if isTargetMode}}Perception DC{{else}}Stealth DC{{/if}}</th>
-                {{#if showOutcomeColumn}}<th>{{localize 'SF2E_VISIONER.UI.OUTCOME'}}</th>{{/if}}
+                {{#if showOutcomeColumn}}<th>{{localize 'SF2E_SIGHTLINES.UI.OUTCOME'}}</th>{{/if}}
               </tr>
             </thead>
             <tbody>
@@ -130,7 +130,7 @@
                     <span class="token-img-wrapper">
                       <img src="{{target.img}}" alt="" />
                       {{#if target.isFoundryHidden}}
-                        <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_VISIONER.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
+                        <span class="foundry-hidden-indicator" role="img" aria-label="{{localize 'SF2E_SIGHTLINES.UI.FOUNDRY_HIDDEN'}}" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.FOUNDRY_HIDDEN'}}"><i class="fas fa-eye-slash" inert></i></span>
                       {{/if}}
                     </span>
                   </td>
@@ -160,23 +160,23 @@
       {{#if includeWalls}}
         <section class="table-section walls-section">
           <div class="table-section-header">
-            <h4 class="vm-section-title sf-label"><i class="fas fa-grip-lines-vertical" inert></i> {{localize 'SF2E_VISIONER.UI.HIDDEN_WALLS_LABEL'}} <span class="vm-count">{{wallTargets.length}}</span></h4>
+            <h4 class="vm-section-title sf-label"><i class="fas fa-grip-lines-vertical" inert></i> {{localize 'SF2E_SIGHTLINES.UI.HIDDEN_WALLS_LABEL'}} <span class="vm-count">{{wallTargets.length}}</span></h4>
             <div class="bulk-actions-header pv-bulk-group">
-              <span class="pv-bulk-label">{{localize 'SF2E_VISIONER.UI.SET_ALL'}}</span>
+              <span class="pv-bulk-label">{{localize 'SF2E_SIGHTLINES.UI.SET_ALL'}}</span>
               <div class="pv-state-picker">
-                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkWallsObserved" data-state="observed" data-target-type="walls" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AS' state='Observed'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AS' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
-                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-hidden" data-action="bulkWallsHidden" data-state="hidden" data-target-type="walls" data-tooltip="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AS' state='Hidden'}}" aria-label="{{localize 'SF2E_VISIONER.UI.SET_ALL_WALLS_AS' state='Hidden'}}"><i class="fas fa-eye-slash" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-observed" data-action="bulkWallsObserved" data-state="observed" data-target-type="walls" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_WALLS_AS' state='Observed'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_WALLS_AS' state='Observed'}}"><i class="fas fa-eye" inert></i></button>
+                <button type="button" class="bulk-state-header sf-btn is-quiet is-icon pv-state-option visibility-hidden" data-action="bulkWallsHidden" data-state="hidden" data-target-type="walls" data-tooltip="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_WALLS_AS' state='Hidden'}}" aria-label="{{localize 'SF2E_SIGHTLINES.UI.SET_ALL_WALLS_AS' state='Hidden'}}"><i class="fas fa-eye-slash" inert></i></button>
               </div>
             </div>
           </div>
           <table class="pv-results-table vm-place-table">
             <thead>
               <tr class="sf-row-head">
-                <th>{{localize 'SF2E_VISIONER.UI.WALL_HEADER'}}</th>
-                <th>{{localize 'SF2E_VISIONER.UI.IDENTIFIER'}}</th>
-                <th>{{localize 'SF2E_VISIONER.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
-                <th>{{localize 'SF2E_VISIONER.UI.CURRENT_STATE'}}</th>
-                <th>{{localize 'SF2E_VISIONER.UI.DC'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.WALL_HEADER'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.IDENTIFIER'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.TOKEN_MANAGER.VISIBILITY_STATE'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.CURRENT_STATE'}}</th>
+                <th>{{localize 'SF2E_SIGHTLINES.UI.DC'}}</th>
               </tr>
             </thead>
             <tbody>
@@ -201,7 +201,7 @@
         </section>
       {{/if}}
     {{else}}
-      <p class="sf-empty">{{localize 'SF2E_VISIONER.TOKEN_MANAGER.NO_TOKENS'}}</p>
+      <p class="sf-empty">{{localize 'SF2E_SIGHTLINES.TOKEN_MANAGER.NO_TOKENS'}}</p>
     {{/if}}
   </div>
 </div>

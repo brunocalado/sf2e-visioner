@@ -1,12 +1,12 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3.
  */
 
-// Visioner hides a Hidden/Undetected creature's art from the selected observer by switching off
+// Sightlines hides a Hidden/Undetected creature's art from the selected observer by switching off
 // its token mesh, while the token itself stays "visible". Sequencer shows an attached effect
 // while its token is visible, so lasting effects on that creature (condition markers, auras,
 // other modules' persistent animations) stayed on screen and gave its position away. Each
@@ -31,7 +31,7 @@ export function attachedToken(effect, tokens) {
   return id ? (tokens?.get?.(id) ?? null) : null;
 }
 
-// Visioner (and Foundry) hide a token by switching its mesh off, never by alpha alone. A mesh
+// Sightlines (and Foundry) hide a token by switching its mesh off, never by alpha alone. A mesh
 // at alpha 0 that is still visible and renderable is another module's cosmetic choice (an
 // animation hiding the art for a moment), not a hidden creature.
 export function tokenArtHidden(token) {
@@ -76,7 +76,7 @@ export function registerAttachedEffectVisibility() {
     const ticker = globalThis.canvas?.app?.ticker;
     if (!ticker) return;
     ticker.remove(tick);
-    // After Foundry refreshes tokens and Visioner hides bodies, before the frame is drawn.
+    // After Foundry refreshes tokens and Sightlines hides bodies, before the frame is drawn.
     ticker.add(tick, null, (globalThis.PIXI?.UPDATE_PRIORITY?.LOW ?? -25) + 1);
   };
   Hooks.on('canvasReady', attach);

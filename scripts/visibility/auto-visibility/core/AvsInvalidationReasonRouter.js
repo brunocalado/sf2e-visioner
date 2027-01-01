@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -82,18 +82,18 @@ export function changeAffectsVisibility(changeData, hasProperty) {
   return changeAffectsAnyField(changeData, LIGHT_VISIBILITY_FIELDS, hasProperty);
 }
 
-const VISIONER_LOS_WALL_FLAGS = ['blocksScent', 'ledge', 'ledgeElevation'];
+const SIGHTLINES_LOS_WALL_FLAGS = ['blocksScent', 'ledge', 'ledgeElevation'];
 
-function changeAffectsVisionerWallFlag(changeData, flag) {
-  const visionerFlags = changeData.flags?.[MODULE_ID] ?? {};
+function changeAffectsSightlinesWallFlag(changeData, flag) {
+  const sightlinesFlags = changeData.flags?.[MODULE_ID] ?? {};
   return (
     Object.hasOwn(changeData, `flags.${MODULE_ID}.${flag}`) ||
-    Object.hasOwn(visionerFlags, flag)
+    Object.hasOwn(sightlinesFlags, flag)
   );
 }
 
 export function changeAffectsLineOfSight(changeData, hasProperty) {
-  if (changeData && VISIONER_LOS_WALL_FLAGS.some((flag) => changeAffectsVisionerWallFlag(changeData, flag))) {
+  if (changeData && SIGHTLINES_LOS_WALL_FLAGS.some((flag) => changeAffectsSightlinesWallFlag(changeData, flag))) {
     return true;
   }
   return changeAffectsAnyField(changeData, WALL_LOS_FIELDS, hasProperty);

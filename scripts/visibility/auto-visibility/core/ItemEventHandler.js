@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -298,7 +298,7 @@ export class ItemEventHandler {
         hasInvisibility: action !== 'deleted',
       });
     } catch (error) {
-      console.error('SF2e Visioner | Failed to handle invisibility condition item change:', error);
+      console.error('SF2e Sightlines | Failed to handle invisibility condition item change:', error);
     }
   }
 

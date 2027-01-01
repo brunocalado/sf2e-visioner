@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -87,9 +87,9 @@ export function adjustSlowDoor(doc, direction, user, tokenIds = [], gestureId) {
     const current = saved?.angle ?? (doc.ds === states().OPEN ? 90 : 0);
     const angle = Math.max(0, Math.min(90, current + direction * slowDoorStepDegrees()));
     if (angle === current) return false;
-    const options = { visionerSlowDoor: true, visionerSlowDoorDirection: direction, sound: false, animate: false };
+    const options = { sightlinesSlowDoor: true, sightlinesSlowDoorDirection: direction, sound: false, animate: false };
     if (typeof gestureId === 'string' && gestureId.length > 0 && gestureId.length <= 128) {
-      options.visionerSlowDoorGesture = `${user.id}:${gestureId}`;
+      options.sightlinesSlowDoorGesture = `${user.id}:${gestureId}`;
     }
     await doc.update({
       c: slowDoorCoordinates(closed, angle, doc.animation),
@@ -127,7 +127,7 @@ export function handleSlowDoorWheel(event, control, requestStep) {
   const payload = { sceneId: canvas.scene.id, wallId: doc.id, direction: delta < 0 ? 1 : -1 };
   if (!game.user.isGM) payload.tokenIds = tokenIds;
   Promise.resolve(requestStep(payload))
-    .catch((error) => { console.warn('[SF2e Visioner] Slow door update failed:', error); });
+    .catch((error) => { console.warn('[SF2e Sightlines] Slow door update failed:', error); });
   return true;
 }
 
@@ -182,7 +182,7 @@ export function registerSlowDoorInteraction({ getControl, requestStep }) {
   globalThis.Hooks?.on?.('updateWall', (doc, changes, options = {}) => {
     refreshPartialDoorIndicator(doc.object?.doorControl);
     playSlowDoorSound(doc, changes, options);
-    if (!game.user?.isGM || options.visionerSlowDoor || !doc.getFlag(MODULE_ID, FLAG)) return;
+    if (!game.user?.isGM || options.sightlinesSlowDoor || !doc.getFlag(MODULE_ID, FLAG)) return;
     const activeGM = game.users?.activeGM;
     if (activeGM && activeGM.id !== game.user.id) return;
     if (!['ds', 'c', 'door'].some((key) => key in changes)) return;
@@ -193,7 +193,7 @@ export function registerSlowDoorInteraction({ getControl, requestStep }) {
       if (!saved) return;
       const update = { [`flags.${MODULE_ID}.${FLAG}`]: new foundry.data.operators.ForcedDeletion() };
       if (!('c' in changes)) update.c = saved.closed;
-      await doc.update(update, { visionerSlowDoor: true, sound: false, animate: false });
-    }).catch((error) => { console.warn('[SF2e Visioner] Slow door reset failed:', error); });
+      await doc.update(update, { sightlinesSlowDoor: true, sound: false, animate: false });
+    }).catch((error) => { console.warn('[SF2e Sightlines] Slow door reset failed:', error); });
   });
 }

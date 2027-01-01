@@ -11,7 +11,7 @@
     {{/if}}
 
     <div class="sf-field">
-      <span class="sf-label">{{localize "SF2E_VISIONER.TIMED_OVERRIDE.DURATION"}}</span>
+      <span class="sf-label">{{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.DURATION"}}</span>
       <div class="pv-presets">
         {{#each presets}}
           <button type="button" class="sf-btn preset-btn {{#if (eq ../selectedDuration key)}}selected{{/if}}" data-action="selectPreset" data-preset="{{key}}">
@@ -23,16 +23,16 @@
     </div>
 
     <div class="sf-field custom-duration-section {{#if (eq selectedDuration 'custom')}}active{{/if}}">
-      <span class="sf-label">{{localize "SF2E_VISIONER.TIMED_OVERRIDE.CUSTOM"}}</span>
+      <span class="sf-label">{{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.CUSTOM"}}</span>
       <div class="pv-inline-fields">
-        <input type="number" class="sf-input" name="customValue" value="{{customValue}}" min="1" max="999" aria-label="{{localize "SF2E_VISIONER.TIMED_OVERRIDE.CUSTOM"}}" />
+        <input type="number" class="sf-input" name="customValue" value="{{customValue}}" min="1" max="999" aria-label="{{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.CUSTOM"}}" />
         <label class="sf-select">
           <select name="customUnit">
             <option value="rounds" {{#if (eq customUnit 'rounds')}}selected{{/if}} {{#unless hasCombat}}disabled{{/unless}}>
-              {{localize "SF2E_VISIONER.TIMED_OVERRIDE.ROUNDS"}}
+              {{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.ROUNDS"}}
             </option>
             <option value="minutes" {{#if (eq customUnit 'minutes')}}selected{{/if}}>
-              {{localize "SF2E_VISIONER.TIMED_OVERRIDE.MINUTES"}}
+              {{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.MINUTES"}}
             </option>
           </select>
           <i class="fa-solid fa-chevron-down" inert></i>
@@ -42,21 +42,21 @@
 
     {{#if hasCombat}}
     <div class="sf-field turn-timing-section">
-      <span class="sf-label">{{localize "SF2E_VISIONER.TIMED_OVERRIDE.ROUND_TIMING"}}</span>
+      <span class="sf-label">{{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.ROUND_TIMING"}}</span>
       <div class="pv-inline-fields">
-        <span>{{localize "SF2E_VISIONER.TIMED_OVERRIDE.EXPIRES_AT"}}</span>
+        <span>{{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.EXPIRES_AT"}}</span>
         <label class="sf-select">
           <select name="turnTiming">
             <option value="start" {{#if (eq turnTiming 'start')}}selected{{/if}}>
-              {{localize "SF2E_VISIONER.TIMED_OVERRIDE.START_OF_TURN"}}
+              {{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.START_OF_TURN"}}
             </option>
             <option value="end" {{#if (eq turnTiming 'end')}}selected{{/if}}>
-              {{localize "SF2E_VISIONER.TIMED_OVERRIDE.END_OF_TURN"}}
+              {{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.END_OF_TURN"}}
             </option>
           </select>
           <i class="fa-solid fa-chevron-down" inert></i>
         </label>
-        <span>{{localize "SF2E_VISIONER.TIMED_OVERRIDE.OF"}}</span>
+        <span>{{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.OF"}}</span>
         <label class="sf-select">
           <select name="turnActorId">
             {{#each combatants}}
@@ -72,7 +72,7 @@
     {{/if}}
   </div>
   <footer class="sf-foot">
-    <button type="button" class="sf-btn cancel-btn" data-action="cancelTimer">{{localize "SF2E_VISIONER.TIMED_OVERRIDE.CANCEL_BUTTON"}}</button>
-    <button type="button" class="sf-btn is-primary apply-btn" data-action="applyTimer" {{#unless selectedDuration}}disabled{{/unless}}>{{localize "SF2E_VISIONER.TIMED_OVERRIDE.APPLY_BUTTON"}}</button>
+    <button type="button" class="sf-btn cancel-btn" data-action="cancelTimer">{{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.CANCEL_BUTTON"}}</button>
+    <button type="button" class="sf-btn is-primary apply-btn" data-action="applyTimer" {{#unless selectedDuration}}disabled{{/unless}}>{{localize "SF2E_SIGHTLINES.TIMED_OVERRIDE.APPLY_BUTTON"}}</button>
   </footer>
 </div>

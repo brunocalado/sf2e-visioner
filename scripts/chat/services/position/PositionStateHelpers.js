@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,7 +36,7 @@ export function comparePositionStates(state1, state2, options = {}) {
   const validation2 = validatePositionState(state2);
 
   if (!validation1.isValid || !validation2.isValid) {
-    console.warn('SF2e Visioner | Invalid position states in comparison:', {
+    console.warn('SF2e Sightlines | Invalid position states in comparison:', {
       state1Errors: validation1.errors,
       state2Errors: validation2.errors
     });

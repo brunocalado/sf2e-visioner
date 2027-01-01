@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,12 +14,12 @@
 
 @import url('shared-ui-components.css');
 
-.sf2e-visioner.token-visibility-manager .window-content {
+.sf2e-sightlines.token-visibility-manager .window-content {
   padding: 0;
   overflow: hidden;
 }
 
-.sf2e-visioner .visioner-token-manager {
+.sf2e-sightlines .sightlines-token-manager {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -28,7 +28,7 @@
 
 /* ----- Who it is about, tabs, filters, legend ----- */
 
-.sf2e-visioner .observer-info {
+.sf2e-sightlines .observer-info {
   display: grid;
   flex: 0 0 auto;
   gap: 12px;
@@ -36,25 +36,25 @@
   border-bottom: 1px solid var(--border-divider);
 }
 
-.sf2e-visioner .observer-info > :not(.vm-tabs) {
+.sf2e-sightlines .observer-info > :not(.vm-tabs) {
   padding-inline: 16px;
 }
 
-.sf2e-visioner .vm-tabs {
+.sf2e-sightlines .vm-tabs {
   display: flex;
 }
 
-.sf2e-visioner .vm-tabs > .sf-tabs:first-child {
+.sf2e-sightlines .vm-tabs > .sf-tabs:first-child {
   flex: 1 1 auto;
 }
 
-.sf2e-visioner .vm-legend {
+.sf2e-sightlines .vm-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
 }
 
-.sf2e-visioner .vm-legend-item {
+.sf2e-sightlines .vm-legend-item {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -62,37 +62,37 @@
   font-size: 13px;
 }
 
-.sf2e-visioner .vm-legend-item > i {
+.sf2e-sightlines .vm-legend-item > i {
   color: var(--pv-state);
   font-size: 12px;
 }
 
 /* ----- Panels and sections ----- */
 
-.sf2e-visioner .visioner-tab-content,
-.sf2e-visioner .visioner-tab-content > .tab-panel.active {
+.sf2e-sightlines .sightlines-tab-content,
+.sf2e-sightlines .sightlines-tab-content > .tab-panel.active {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
 }
 
-.sf2e-visioner .visioner-tab-content > .tab-panel {
+.sf2e-sightlines .sightlines-tab-content > .tab-panel {
   display: none;
 }
 
-.sf2e-visioner .visioner-token-manager .tables-content {
+.sf2e-sightlines .sightlines-token-manager .tables-content {
   flex: 1 1 auto;
   min-height: 0;
   padding: 0 16px 16px;
   overflow-y: auto;
 }
 
-.sf2e-visioner .visioner-token-manager .table-section {
+.sf2e-sightlines .sightlines-token-manager .table-section {
   margin-top: 12px;
 }
 
-.sf2e-visioner .visioner-token-manager .table-section-header {
+.sf2e-sightlines .sightlines-token-manager .table-section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -100,7 +100,7 @@
   min-height: 36px;
 }
 
-.sf2e-visioner .vm-section-title {
+.sf2e-sightlines .vm-section-title {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -108,23 +108,23 @@
   border: 0;
 }
 
-.sf2e-visioner .vm-count {
+.sf2e-sightlines .vm-count {
   color: var(--text-1);
 }
 
-.sf2e-visioner .vm-visibility-table { --sf-cols: 42px minmax(70px, 1fr) 178px 180px 80px; }
-.sf2e-visioner .vm-visibility-table.has-outcome { --sf-cols: 42px minmax(70px, 1fr) 178px 180px 80px 130px; }
-.sf2e-visioner .vm-cover-table { --sf-cols: 42px minmax(80px, 1fr) 120px 150px 160px; }
-.sf2e-visioner .vm-place-table { --sf-cols: 42px minmax(80px, 1fr) 120px 180px 80px; }
-.sf2e-visioner .vm-timers-table { --sf-cols: minmax(80px, 1fr) 180px 150px 28px; }
+.sf2e-sightlines .vm-visibility-table { --sf-cols: 42px minmax(70px, 1fr) 178px 180px 80px; }
+.sf2e-sightlines .vm-visibility-table.has-outcome { --sf-cols: 42px minmax(70px, 1fr) 178px 180px 80px 130px; }
+.sf2e-sightlines .vm-cover-table { --sf-cols: 42px minmax(80px, 1fr) 120px 150px 160px; }
+.sf2e-sightlines .vm-place-table { --sf-cols: 42px minmax(80px, 1fr) 120px 180px 80px; }
+.sf2e-sightlines .vm-timers-table { --sf-cols: minmax(80px, 1fr) 180px 150px 28px; }
 
-.sf2e-visioner .visioner-token-manager .mechanical-effects {
+.sf2e-sightlines .sightlines-token-manager .mechanical-effects {
   color: var(--text-2);
   font-size: 13px;
 }
 
 /* A token whose override runs on a timer: an icon alone, 9px in a 16px mark */
-.sf2e-visioner .timer-badge {
+.sf2e-sightlines .timer-badge {
   position: absolute;
   right: -4px;
   bottom: -4px;
@@ -141,7 +141,7 @@
 
 /* ----- Active timers ----- */
 
-.sf2e-visioner .vm-section-toggle {
+.sf2e-sightlines .vm-section-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -157,20 +157,20 @@
   color: var(--text-2);
 }
 
-.sf2e-visioner .vm-section-toggle:focus-visible {
+.sf2e-sightlines .vm-section-toggle:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-.sf2e-visioner .active-timers-section[data-collapsed='true'] .collapse-indicator {
+.sf2e-sightlines .active-timers-section[data-collapsed='true'] .collapse-indicator {
   rotate: -90deg;
 }
 
-.sf2e-visioner .active-timers-section[data-collapsed='true'] .active-timers-content {
+.sf2e-sightlines .active-timers-section[data-collapsed='true'] .active-timers-content {
   display: none;
 }
 
-.sf2e-visioner .timer-turn-info {
+.sf2e-sightlines .timer-turn-info {
   display: block;
   margin-top: 2px;
 }
@@ -178,6 +178,6 @@
 /* ----- Footer ----- */
 
 /* Changes are waiting to be applied. */
-.sf2e-visioner .sf-foot .apply.has-changes {
+.sf2e-sightlines .sf-foot .apply.has-changes {
   --sf-line: var(--text-2);
 }

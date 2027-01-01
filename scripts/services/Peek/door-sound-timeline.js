@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -61,7 +61,7 @@ export class DoorSoundTimelinePlayer {
     Promise.resolve().then(() => generation === this.generation ? this.play(range.src, options) : null).then((sound) => {
       if (generation !== this.generation) this._stopSound(sound);
       else this.sound = sound;
-    }).catch((error) => console.warn('[SF2e Visioner] Door timeline audio failed:', error));
+    }).catch((error) => console.warn('[SF2e Sightlines] Door timeline audio failed:', error));
   }
 
   _stopSound(sound) {

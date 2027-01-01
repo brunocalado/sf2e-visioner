@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -9,8 +9,8 @@
 import { isPrimaryGM } from '../services/gm-election.js';
 
 // PF2e invokes native rule onCreate only on the originating client. Player
-// clients cannot write Visioner's scene flags, so the active GM applies them.
-export async function applyPlayerCreatedVisionerRules(
+// clients cannot write Sightlines' scene flags, so the active GM applies them.
+export async function applyPlayerCreatedSightlinesRules(
   item,
   userId,
   {
@@ -19,7 +19,7 @@ export async function applyPlayerCreatedVisionerRules(
   } = {},
 ) {
   if (!isGM() || !item?.parent || !userId || isOriginGM(userId)) return false;
-  const rules = (item.rules || []).filter((rule) => rule.key === 'SF2eVisionerEffect');
+  const rules = (item.rules || []).filter((rule) => rule.key === 'SF2eSightlinesEffect');
   for (const rule of rules) await rule.applyOperations({ triggerRecalculation: true });
   return rules.length > 0;
 }

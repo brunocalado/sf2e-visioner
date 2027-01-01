@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,9 +44,9 @@ export class BaseAutoCoverUseCase {
     };
 
     if (level === 'error') {
-      console.error(`SF2e Visioner | ${this.useCaseType}.${method}: ${message}`, logData);
+      console.error(`SF2e Sightlines | ${this.useCaseType}.${method}: ${message}`, logData);
     } else if (level === 'warn') {
-      console.warn(`SF2e Visioner | ${this.useCaseType}.${method}: ${message}`, logData);
+      console.warn(`SF2e Sightlines | ${this.useCaseType}.${method}: ${message}`, logData);
     }
   }
 
@@ -59,7 +59,7 @@ export class BaseAutoCoverUseCase {
         await this.coverUIManager.injectCoverOverrideIndicator(message, html, shouldShow);
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error in onRenderChatMessage:', error);
+      console.error('SF2e Sightlines | Error in onRenderChatMessage:', error);
     }
   }
 
@@ -251,7 +251,7 @@ export class BaseAutoCoverUseCase {
       }
       return adjusted ?? state;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to apply cover adjustments:', error);
+      console.warn('SF2e Sightlines | Failed to apply cover adjustments:', error);
       return state;
     }
   }

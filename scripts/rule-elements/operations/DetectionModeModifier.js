@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -65,7 +65,7 @@ export class DetectionModeModifier {
         try {
             await token.document.update({ detectionModes });
         } catch (error) {
-            console.warn('SF2e Visioner | Failed to update detection modes:', error);
+            console.warn('SF2e Sightlines | Failed to update detection modes:', error);
         }
     }
 
@@ -140,7 +140,7 @@ export class DetectionModeModifier {
             const sanitized = this.sanitizeDetectionModes(detectionModes);
             await token.document.update({ detectionModes: sanitized });
         } catch (error) {
-            console.warn('SF2e Visioner | Failed to restore detection modes:', error);
+            console.warn('SF2e Sightlines | Failed to restore detection modes:', error);
         }
 
     }

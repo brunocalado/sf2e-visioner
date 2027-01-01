@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ import { suppressDetectionFilterPrimaryMesh } from './detection-filter-mesh-supp
 import { isSelectAllTokenVisibilityBypassActive } from './select-all-token-visibility-bypass.js';
 import {
   detectionFrameCache,
-  getVisionerVisibilityBetweenTokens,
+  getSightlinesVisibilityBetweenTokens,
   isAvsActiveGivenCombatGate,
 } from './detection-visibility-context.js';
 import { getDetectionSetting } from './detection-setting-cache.js';
@@ -63,7 +63,7 @@ export function currentViewObservers() {
   return observers;
 }
 
-export function currentViewVisionerObserversForTarget(target) {
+export function currentViewSightlinesObserversForTarget(target) {
   if (isSceneTokenVisionDisabled()) return [];
   if (shouldBypassAvsForGmVision()) return [];
   return currentViewObservers();
@@ -80,7 +80,7 @@ function getOwnStoredVisibilityState(observer, target) {
       'observed'
     );
   }
-  return getVisionerVisibilityBetweenTokens(observer, target) || 'observed';
+  return getSightlinesVisibilityBetweenTokens(observer, target) || 'observed';
 }
 
 function getStoredVisibilityState(observer, target) {
@@ -154,12 +154,12 @@ export function wrapTokenHoverIn(wrapped, event, options) {
   return wrapped(event, options);
 }
 
-function visionerStateHidesTargetRendering(state, target) {
+function sightlinesStateHidesTargetRendering(state, target) {
   if (RENDER_HIDDEN_FROM_OBSERVER_STATES.has(state)) return true;
   return state === 'hidden' && hiddenStateShouldRenderHideTarget(target);
 }
 
-function foundryHiddenRequiresVisionerRenderLock(target) {
+function foundryHiddenRequiresSightlinesRenderLock(target) {
   if (!target?.document?.hidden) return false;
   if (!globalThis.game?.user?.isGM) return true;
   return currentViewObservers().length > 0;
@@ -221,9 +221,9 @@ function disableHardHiddenInteraction(token) {
 function restoreHardHiddenInteraction(token) {
   const captured = token?.[HARD_HIDDEN_INTERACTION_KEY];
   if (!captured) return false;
-  // Core can rebuild token interaction while Visioner's render lock is active, most notably when
+  // Core can rebuild token interaction while Sightlines' render lock is active, most notably when
   // a token hidden at scene load is revealed for the first time. Preserve any values Core already
-  // restored; replace only the exact disabled values still owned by Visioner.
+  // restored; replace only the exact disabled values still owned by Sightlines.
   if (token.eventMode === 'none') token.eventMode = captured.eventMode;
   if (token.cursor === 'default') token.cursor = captured.cursor;
   if (token.hitArea === HARD_HIDDEN_HIT_AREA || token.hitArea == null) {
@@ -252,7 +252,7 @@ function hasUndetectedAvsOverride(observer, target) {
   }
 }
 
-function automaticVisionerVisibilityIsActive() {
+function automaticSightlinesVisibilityIsActive() {
   try {
     if (isSceneTokenVisionDisabled()) return false;
     if (globalThis.canvas?.scene?.getFlag?.(MODULE_ID, 'disableAVS') === true) return false;
@@ -272,7 +272,7 @@ function shouldDeferRenderingToCoreDuringMove(target) {
   if (target.document.hidden) return false;
   if (hiddenStateShouldRenderHideTarget(target)) return false;
 
-  const observers = currentViewVisionerObserversForTarget(target);
+  const observers = currentViewSightlinesObserversForTarget(target);
   if (observers.length === 0) return false;
   // A remote GM's NPC move has no local pending entry on the player client.
   const movingTarget = hasActivePendingTokenMovement() || !!target.movementAnimationPromise;
@@ -306,7 +306,7 @@ function shouldPreserveMovementCoreReveal(target) {
     movementCoreVisibleReveals.delete(target);
     return false;
   }
-  const observers = currentViewVisionerObserversForTarget(target);
+  const observers = currentViewSightlinesObserversForTarget(target);
   if (observers.some((observer) => hasUndetectedAvsOverride(observer, target))) {
     movementCoreVisibleReveals.delete(target);
     return false;
@@ -343,9 +343,9 @@ export function applyCurrentViewHardHide(token, { allowMovementReveal = true } =
   if (gmObserverView.isActive()) {
     gmObserverView.beforeCoreTokenRefresh(token);
     const coreVisible = token?.visible === true;
-    const visionerState = observerViewStateForCurrentView(token);
+    const sightlinesState = observerViewStateForCurrentView(token);
     releaseCurrentViewHardHideForLiveSight(token);
-    gmObserverView.afterCoreTokenRefresh(token, { coreVisible, visionerState });
+    gmObserverView.afterCoreTokenRefresh(token, { coreVisible, sightlinesState });
     return false;
   }
 
@@ -399,7 +399,7 @@ export function applyCurrentViewHardHide(token, { allowMovementReveal = true } =
 export function releaseCurrentViewHardHideIfMarked(token) {
   if (!token?._pvCurrentViewHardHidden) return false;
   if (targetIsHardHiddenFromCurrentView(token)) return false;
-  const automaticActive = automaticVisionerVisibilityIsActive();
+  const automaticActive = automaticSightlinesVisibilityIsActive();
   if (!automaticActive && token.visible === false) return false;
   const released = releaseCurrentViewHardHide(token);
   if (released || !hasCurrentViewHardHideRenderState(token)) {
@@ -488,13 +488,13 @@ export function targetIsHardHiddenFromCurrentView(target) {
   if (isSceneTokenVisionDisabled()) return false;
   if (isSelectAllTokenVisibilityBypassActive()) return false;
   if (target.controlled) return false;
-  if (foundryHiddenRequiresVisionerRenderLock(target)) return true;
+  if (foundryHiddenRequiresSightlinesRenderLock(target)) return true;
   // Core multi-level culling applies only where a level surface exists. Outside those surfaces,
   // the token remains part of the unrestricted scene view and AVS must not hide its render art.
   if (tokenIsOutsideControlledLevelCullingSurface(target)) return false;
 
-  const automaticVisibilityActive = automaticVisionerVisibilityIsActive();
-  const observers = currentViewVisionerObserversForTarget(target);
+  const automaticVisibilityActive = automaticSightlinesVisibilityIsActive();
+  const observers = currentViewSightlinesObserversForTarget(target);
   if (observers.length === 0) {
     if (globalThis.game?.user?.isGM || !automaticVisibilityActive) return false;
     try {
@@ -503,7 +503,7 @@ export function targetIsHardHiddenFromCurrentView(target) {
         return sources.every(
           (observer) =>
             tokenIdOf(observer) !== tokenIdOf(target) &&
-            visionerStateHidesTargetRendering(getStoredVisibilityState(observer, target), target),
+            sightlinesStateHidesTargetRendering(getStoredVisibilityState(observer, target), target),
         );
       }
     } catch {
@@ -515,7 +515,7 @@ export function targetIsHardHiddenFromCurrentView(target) {
   for (const observer of observers) {
     if (tokenIdOf(observer) === tokenIdOf(target)) continue;
     const state = getStoredVisibilityState(observer, target);
-    if (!visionerStateHidesTargetRendering(state, target)) continue;
+    if (!sightlinesStateHidesTargetRendering(state, target)) continue;
     if (automaticVisibilityActive || hasUndetectedAvsOverride(observer, target)) return true;
   }
   return false;
@@ -541,7 +541,7 @@ function hasObserverViewManualUnseenOverride(observer, target) {
 
 /**
  * Observer View aggregates multiple selected tokens like Core: a target is unseen only when every
- * relevant observer's Visioner state hides it. The ordinary hard-hide policy remains unchanged.
+ * relevant observer's Sightlines state hides it. The ordinary hard-hide policy remains unchanged.
  */
 function observerViewPresentationState(state, target) {
   if (state === 'concealed') return 'concealed';
@@ -559,12 +559,12 @@ export function observerViewStateForCurrentView(target, { includeObserved = fals
   if (isSelectAllTokenVisibilityBypassActive()) return null;
   if (target.controlled) return null;
 
-  const observers = currentViewVisionerObserversForTarget(target);
+  const observers = currentViewSightlinesObserversForTarget(target);
   if (observers.length === 0) return null;
   if (target.document.hidden) return 'undetected';
   if (tokenIsOutsideControlledLevelCullingSurface(target)) return null;
 
-  const automaticVisibilityActive = automaticVisionerVisibilityIsActive();
+  const automaticVisibilityActive = automaticSightlinesVisibilityIsActive();
   let relevantObservers = 0;
   let bestUnseenState = null;
   let bestUnseenRank = Infinity;

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -222,10 +222,10 @@ export async function previewActionResults(actionData) {
           const stealthDialog = Object.values(ui.windows).find(
             (w) => w?.constructor?.name === 'CheckModifiersDialog',
           );
-          const rollId = stealthDialog?._pvRollId || stealthDialog?.context?._visionerRollId;
+          const rollId = stealthDialog?._pvRollId || stealthDialog?.context?._sightlinesRollId;
           if (rollId) {
             previewActionData.context = previewActionData.context || {};
-            previewActionData.context._visionerRollId = rollId;
+            previewActionData.context._sightlinesRollId = rollId;
           }
         } catch {}
         // RAW enforcement gate: do not open dialog if prerequisites fail
@@ -252,7 +252,7 @@ export async function previewActionResults(actionData) {
         // Get the token from the actor
         const token = previewActionData.actor?.token || previewActionData.actor;
         if (!token) {
-          console.error('SF2e Visioner | No token found for sneak action');
+          console.error('SF2e Sightlines | No token found for sneak action');
           return;
         }
 
@@ -269,7 +269,7 @@ export async function previewActionResults(actionData) {
           }
         } catch (error) {
           console.error(
-            'SF2e Visioner | Could not retrieve start states in preview service:',
+            'SF2e Sightlines | Could not retrieve start states in preview service:',
             error,
           );
         }
@@ -346,7 +346,7 @@ export async function previewActionResults(actionData) {
           });
           if (!canShowConsequences) {
             const { notify } = await import('../infra/notifications.js');
-            notify.warn(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.NO_VALID_CONSEQUENCES'));
+            notify.warn(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.NO_VALID_CONSEQUENCES'));
             return;
           }
         } catch {}

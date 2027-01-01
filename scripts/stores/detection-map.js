@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -161,7 +161,7 @@ export function getDetection(observer, target, direction = 'observer_to_target')
     if (typeof observer === 'string') {
       observerToken = canvas.tokens.get(observer);
       if (!observerToken) {
-        console.warn(`SF2e Visioner: Observer token with ID '${observer}' not found`);
+        console.warn(`SF2e Sightlines: Observer token with ID '${observer}' not found`);
         return null;
       }
     }
@@ -169,7 +169,7 @@ export function getDetection(observer, target, direction = 'observer_to_target')
     if (typeof target === 'string') {
       targetToken = canvas.tokens.get(target);
       if (!targetToken) {
-        console.warn(`SF2e Visioner: Target token with ID '${target}' not found`);
+        console.warn(`SF2e Sightlines: Target token with ID '${target}' not found`);
         return null;
       }
     }
@@ -183,7 +183,7 @@ export function getDetection(observer, target, direction = 'observer_to_target')
     // Default: observer_to_target
     return getDetectionBetweenWithAggregation(observerToken, targetToken);
   } catch (error) {
-    console.error('SF2e Visioner: Error in getDetection function:', error);
+    console.error('SF2e Sightlines: Error in getDetection function:', error);
     return null;
   }
 }

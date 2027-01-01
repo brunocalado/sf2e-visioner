@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -184,7 +184,7 @@ async function buildDiversionOverrideValue(effectiveNewState, rowTimerConfig) {
     const timedOverride = TimedOverrideManager._buildTimedOverrideData(rowTimerConfig);
     return { state: effectiveNewState, timedOverride };
   } catch (error) {
-    console.error('SF2e Visioner | Diversion row apply: Failed to build timer:', error);
+    console.error('SF2e Sightlines | Diversion row apply: Failed to build timer:', error);
     return effectiveNewState;
   }
 }
@@ -195,7 +195,7 @@ function enableDiversionRevertAll(app) {
     if (!revertAllButton) return;
 
     revertAllButton.disabled = false;
-    revertAllButton.innerHTML = `<i class="fas fa-undo"></i> ${game.i18n.localize('SF2E_VISIONER.UI.REVERT_ALL_BUTTON')}`;
+    revertAllButton.innerHTML = `<i class="fas fa-undo"></i> ${game.i18n.localize('SF2E_SIGHTLINES.UI.REVERT_ALL_BUTTON')}`;
   } catch {
     /* Button may not exist in unit harness */
   }

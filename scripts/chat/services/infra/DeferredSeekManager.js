@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -116,7 +116,7 @@ class DeferredSeekManager {
           appliedCount: toApply.length,
         }));
       } catch (e) {
-        console.warn('SF2e Visioner | Failed to apply deferred seek results:', e);
+        console.warn('SF2e Sightlines | Failed to apply deferred seek results:', e);
       }
       try {
         const { default: indicator } = await import(
@@ -176,7 +176,7 @@ class DeferredSeekManager {
         await this.checkAndApplyDeferred(tokenId);
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Error checking deferred seek results:', e);
+      console.warn('SF2e Sightlines | Error checking deferred seek results:', e);
     }
   }
 }

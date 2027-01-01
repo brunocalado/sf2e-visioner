@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -147,7 +147,7 @@ export class AvsInvalidationCoordinator {
       Hooks.once('lightingRefresh', finish);
       setTimeout(finish, 100);
     } catch (error) {
-      console.warn('[SF2e Visioner] Failed to schedule post-lighting refresh work:', error);
+      console.warn('[SF2e Sightlines] Failed to schedule post-lighting refresh work:', error);
       finish();
     }
   }
@@ -166,7 +166,7 @@ export class AvsInvalidationCoordinator {
       });
       scheduled = true;
     } catch (error) {
-      console.warn('[SF2e Visioner] Failed to schedule lightingRefresh hook:', error);
+      console.warn('[SF2e Sightlines] Failed to schedule lightingRefresh hook:', error);
       clearSuppressLightingRefresh();
     }
 
@@ -407,7 +407,7 @@ export class AvsInvalidationCoordinator {
       this.#recalculateTokenIds(tokenIds);
     } catch (error) {
       console.error(
-        '[SF2e Visioner] Spatial optimization failed, falling back to full recalculation:',
+        '[SF2e Sightlines] Spatial optimization failed, falling back to full recalculation:',
         error,
       );
       this.systemState?.debug?.('light-change-spatial-fallback', tokenDoc.id, error);
@@ -602,7 +602,7 @@ export class AvsInvalidationCoordinator {
       this.cacheManager?.clearVisibilityCache?.();
       this.cacheManager?.clearLosCache?.();
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to clear visibility/LOS caches:', error);
+      console.warn('SF2e Sightlines | Failed to clear visibility/LOS caches:', error);
     }
   }
 

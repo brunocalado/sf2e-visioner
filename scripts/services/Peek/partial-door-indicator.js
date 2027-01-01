@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,13 +17,13 @@ export function refreshPartialDoorIndicator(control) {
     typeof angle === 'number' && Number.isFinite(angle) && angle > 0 && angle < 90 &&
     (!secret || globalThis.game?.user?.isGM);
   if (!partial) {
-    control._visionerPartialDoor?.destroy({ children: true });
-    delete control._visionerPartialDoor;
+    control._sightlinesPartialDoor?.destroy({ children: true });
+    delete control._sightlinesPartialDoor;
     return;
   }
   const pixi = globalThis.PIXI;
   if (!pixi?.Container || !pixi.Graphics || !pixi.Text || typeof control.addChild !== 'function') return;
-  let badge = control._visionerPartialDoor;
+  let badge = control._sightlinesPartialDoor;
   if (!badge || badge.destroyed) {
     badge = new pixi.Container();
     badge.eventMode = 'none';
@@ -35,7 +35,7 @@ export function refreshPartialDoorIndicator(control) {
     }));
     badge.label.anchor.set(0.5);
     control.addChild(badge);
-    control._visionerPartialDoor = badge;
+    control._sightlinesPartialDoor = badge;
   }
   const scale = globalThis.canvas?.dimensions?.uiScale ?? 1;
   badge.label.text = `${Math.round(angle)}°`;

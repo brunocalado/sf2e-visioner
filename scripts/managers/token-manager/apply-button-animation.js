@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ import { getCoverMap, getVisibilityMap } from '../../utils.js';
 
 /**
  * Check if the form has any pending changes compared to original state
- * @param {VisionerTokenManager} app - Token manager instance
+ * @param {SightlinesTokenManager} app - Token manager instance
  * @returns {boolean} Whether there are pending changes
  */
 function hasFormChanges(app) {
@@ -112,7 +112,7 @@ function hasFormChanges(app) {
 
 /**
  * Update apply button animation state based on form changes
- * @param {VisionerTokenManager} app - Token manager instance
+ * @param {SightlinesTokenManager} app - Token manager instance
  */
 export function updateApplyButtonAnimation(app) {
     if (!app?.element) return;
@@ -135,7 +135,7 @@ export function updateApplyButtonAnimation(app) {
 
 /**
  * Attach change listeners to form inputs to trigger apply button animation
- * @param {VisionerTokenManager} app - Token manager instance
+ * @param {SightlinesTokenManager} app - Token manager instance
  */
 export function attachApplyButtonAnimation(app) {
     if (!app?.element) return;
@@ -170,7 +170,7 @@ export function attachApplyButtonAnimation(app) {
 
 /**
  * Remove apply button animation (when form is submitted/reset)
- * @param {VisionerTokenManager} app - Token manager instance
+ * @param {SightlinesTokenManager} app - Token manager instance
  */
 export function clearApplyButtonAnimation(app) {
     if (!app?.element) return;

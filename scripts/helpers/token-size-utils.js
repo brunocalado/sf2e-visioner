@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ export function getCorrectTokenGridSize(token) {
 
     return { width: squares, height: squares };
   } catch (error) {
-    console.warn('SF2e Visioner: Error getting creature size, defaulting to medium', error);
+    console.warn('SF2e Sightlines: Error getting creature size, defaulting to medium', error);
     return { width: 1, height: 1 };
   }
 }

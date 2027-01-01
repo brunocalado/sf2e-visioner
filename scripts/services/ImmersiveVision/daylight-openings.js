@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -8,7 +8,7 @@
 
 import { MODULE_ID } from '../../constants.js';
 
-export const DAYLIGHT_BEHAVIOR_SUFFIX = 'Sf2eVisionerDaylightOpening';
+export const DAYLIGHT_BEHAVIOR_SUFFIX = 'Sf2eSightlinesDaylightOpening';
 const SOURCE_PREFIX = `${MODULE_ID}.daylight`;
 const DAYLIGHT_ALPHA = 0.45;
 const DAYLIGHT_ATTENUATION = 0.85;

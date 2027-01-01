@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -46,7 +46,7 @@ export class HidePreviewDialog extends BaseActionDialog {
     tag: 'div',
     classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'hide-preview-dialog'],
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.HIDE_RESULTS'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.HIDE_RESULTS'),
       icon: 'fas fa-mask',
       resizable: true,
     },
@@ -79,7 +79,7 @@ export class HidePreviewDialog extends BaseActionDialog {
     // Set window title and icon for hide dialog
     options.window = {
       ...options.window,
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.HIDE_RESULTS'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.HIDE_RESULTS'),
       icon: 'fas fa-eye-slash',
     };
 

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -305,7 +305,7 @@ export class AvsOverrideManager {
         await this.#refreshSystems({ scope: 'pair', reason: 'set-pair-overrides' });
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error setting AVS overrides in manager:', error);
+      console.error('SF2e Sightlines | Error setting AVS overrides in manager:', error);
     }
   }
 
@@ -320,7 +320,7 @@ export class AvsOverrideManager {
       profile = built.profile;
       await this.storeOverrideFlag(observer, target, built.flagData);
     } catch (e) {
-      console.error('SF2e Visioner | Failed to store override flag:', e);
+      console.error('SF2e Sightlines | Failed to store override flag:', e);
       return false;
     }
 
@@ -334,14 +334,14 @@ export class AvsOverrideManager {
         });
       }
     } catch (e) {
-      console.error('SF2e Visioner | Error applying AVS override from flag:', e);
+      console.error('SF2e Sightlines | Error applying AVS override from flag:', e);
     }
   }
 
   static #isOverridable(overrideData) {
     const { observer, target, state, coverOnly } = overrideData || {};
     if (!observer?.document?.id || !target?.document?.id || !state) {
-      console.warn('SF2e Visioner | Invalid AVS override data:', overrideData);
+      console.warn('SF2e Sightlines | Invalid AVS override data:', overrideData);
       return false;
     }
     if (state === 'avs' && coverOnly !== true) return false;
@@ -413,7 +413,7 @@ export class AvsOverrideManager {
       try {
         await this.#applyProfilesForObserver(group);
       } catch (e) {
-        console.error('SF2e Visioner | Error applying AVS override from flag:', e);
+        console.error('SF2e Sightlines | Error applying AVS override from flag:', e);
       }
     }
   }
@@ -425,7 +425,7 @@ export class AvsOverrideManager {
       try {
         built.push({ payload, ...(await this.#buildOverride(payload, getCoverDetector)) });
       } catch (e) {
-        console.error('SF2e Visioner | Failed to store override flag:', e);
+        console.error('SF2e Sightlines | Failed to store override flag:', e);
       }
     }
     const results = await Promise.allSettled(
@@ -433,7 +433,7 @@ export class AvsOverrideManager {
     );
     return built.filter((_entry, index) => {
       if (results[index].status === 'fulfilled') return true;
-      console.error('SF2e Visioner | Failed to store override flag:', results[index].reason);
+      console.error('SF2e Sightlines | Failed to store override flag:', results[index].reason);
       return false;
     });
   }
@@ -592,7 +592,7 @@ export class AvsOverrideManager {
         return true;
       }
     } catch (error) {
-      console.error('SF2e Visioner | Failed to remove override flag:', error);
+      console.error('SF2e Sightlines | Failed to remove override flag:', error);
     }
     return false;
   }
@@ -702,7 +702,7 @@ export class AvsOverrideManager {
       await this.clearGlobalCaches();
       return true;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to remove Take Cover tracking:', error);
+      console.warn('SF2e Sightlines | Failed to remove Take Cover tracking:', error);
       return false;
     }
   }
@@ -732,7 +732,7 @@ export class AvsOverrideManager {
       }
       return true;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to mark Take Cover expiration pending:', error);
+      console.warn('SF2e Sightlines | Failed to mark Take Cover expiration pending:', error);
       return false;
     }
   }
@@ -811,7 +811,7 @@ export class AvsOverrideManager {
 
       return removedCount > 0;
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to expire Take Cover tracking:', error);
+      console.warn('SF2e Sightlines | Failed to expire Take Cover tracking:', error);
       return false;
     }
   }
@@ -848,7 +848,7 @@ export class AvsOverrideManager {
                 });
               } catch (e) {
                 console.warn(
-                  `SF2e Visioner | Failed to remove override flag ${flagKey} from token ${token.name}:`,
+                  `SF2e Sightlines | Failed to remove override flag ${flagKey} from token ${token.name}:`,
                   e,
                 );
               }
@@ -857,7 +857,7 @@ export class AvsOverrideManager {
         }
       } catch (e) {
         console.warn(
-          `SF2e Visioner | Error processing token ${token?.name || 'unknown'} during override cleanup:`,
+          `SF2e Sightlines | Error processing token ${token?.name || 'unknown'} during override cleanup:`,
           e,
         );
       }
@@ -872,7 +872,7 @@ export class AvsOverrideManager {
         );
         await eventDrivenVisibilitySystem.recalculateForTokens(Array.from(tokensToRecalculate));
       } catch (e) {
-        console.warn('SF2e Visioner | Failed to recalculate visibility after override cleanup:', e);
+        console.warn('SF2e Sightlines | Failed to recalculate visibility after override cleanup:', e);
       }
     }
 
@@ -882,7 +882,7 @@ export class AvsOverrideManager {
         indicator.hide(true);
       }
     } catch (e) {
-      console.warn('SF2e Visioner | Failed to hide override indicator after cleanup:', e);
+      console.warn('SF2e Sightlines | Failed to hide override indicator after cleanup:', e);
     }
   }
 
@@ -897,7 +897,7 @@ export class AvsOverrideManager {
         skipTakeCoverTrackingSync: true,
       });
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to clear Take Cover manual cover:', error);
+      console.warn('SF2e Sightlines | Failed to clear Take Cover manual cover:', error);
     }
   }
 
@@ -1021,7 +1021,7 @@ export class AvsOverrideManager {
         await this.removeOverride(obsId, tgtId);
         await this.removeOverride(tgtId, obsId);
       } catch (e) {
-        console.warn('SF2e Visioner | Failed to clear AVS override for consequences:', e);
+        console.warn('SF2e Sightlines | Failed to clear AVS override for consequences:', e);
       }
     }
     if (refresh) await this.#refreshSystems({ scope: 'batch', reason: 'clear-consequences' });
@@ -1088,7 +1088,7 @@ export class AvsOverrideManager {
         } catch {}
       }
     } catch (err) {
-      console.warn('SF2e Visioner | Post-override refresh issue:', err, reason, scope);
+      console.warn('SF2e Sightlines | Post-override refresh issue:', err, reason, scope);
     }
   }
 

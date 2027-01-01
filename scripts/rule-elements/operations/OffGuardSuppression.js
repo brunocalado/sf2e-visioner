@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -137,7 +137,7 @@ export class OffGuardSuppression {
     }
 
     if (!Array.isArray(suppressedStates) || suppressedStates.length === 0) {
-      console.warn('SF2e Visioner | offGuardSuppression requires suppressedStates array');
+      console.warn('SF2e Sightlines | offGuardSuppression requires suppressedStates array');
       return;
     }
 

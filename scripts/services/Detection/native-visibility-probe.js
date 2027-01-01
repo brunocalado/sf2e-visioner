@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -8,7 +8,7 @@
 
 const probes = [];
 
-// AVS must ask what Core can detect before applying Visioner's stored state.
+// AVS must ask what Core can detect before applying Sightlines' stored state.
 // Keep the bypass synchronous and limited to this observer/target pair.
 export function withNativeVisibilityProbe(observer, target, callback) {
   probes.push({ observer, target });

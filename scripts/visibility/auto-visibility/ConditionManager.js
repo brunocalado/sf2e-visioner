@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -527,7 +527,7 @@ export class ConditionManager {
         return overrideCache.getOverrideState(observerId, targetId, observer, target) || null;
       };
     } catch (error) {
-      console.error('SF2e Visioner | Failed to prepare invisibility override reader:', error);
+      console.error('SF2e Sightlines | Failed to prepare invisibility override reader:', error);
       return () => null;
     }
   }
@@ -542,7 +542,7 @@ export class ConditionManager {
       const { getVisibilityBetween } = await import('../../stores/visibility-map.js');
       return (observer, target) => getVisibilityBetween(observer, target);
     } catch (error) {
-      console.error('SF2e Visioner | Failed to prepare invisibility visibility reader:', error);
+      console.error('SF2e Sightlines | Failed to prepare invisibility visibility reader:', error);
       return () => 'observed';
     }
   }
@@ -556,7 +556,7 @@ export class ConditionManager {
           skipCleanup: true,
         });
     } catch (error) {
-      console.error('SF2e Visioner | Failed to prepare invisibility visibility writer:', error);
+      console.error('SF2e Sightlines | Failed to prepare invisibility visibility writer:', error);
       return null;
     }
   }

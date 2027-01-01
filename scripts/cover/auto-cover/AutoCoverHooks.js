@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -84,7 +84,7 @@ export class AutoCoverHooks {
     // Helper function to set up hooks with an instance
     function initializeHooks(system) {
       if (!system) {
-        console.error('SF2e Visioner | Failed to register hooks: Auto-cover system not found');
+        console.error('SF2e Sightlines | Failed to register hooks: Auto-cover system not found');
         return;
       }
 
@@ -139,7 +139,7 @@ export class AutoCoverHooks {
       // Handle the message with the appropriate use case
       await useCase.handlePreCreateChatMessage(data, doc);
     } catch (error) {
-      console.error('SF2e Visioner | Error in onPreCreateChatMessage:', error);
+      console.error('SF2e Sightlines | Error in onPreCreateChatMessage:', error);
     }
   }
 
@@ -169,7 +169,7 @@ export class AutoCoverHooks {
       // Call the use case's render method
       await useCase.handleRenderChatMessage(message, html);
     } catch (error) {
-      console.error('SF2e Visioner | Error in onRenderChatMessage:', error);
+      console.error('SF2e Sightlines | Error in onRenderChatMessage:', error);
     }
   }
 
@@ -212,7 +212,7 @@ export class AutoCoverHooks {
       // Handle the dialog with the appropriate use case
       await useCase.handleCheckDialog(dialog, html[0]);
     } catch (error) {
-      console.error('SF2e Visioner | Error in onRenderCheckModifiersDialog:', error);
+      console.error('SF2e Sightlines | Error in onRenderCheckModifiersDialog:', error);
     }
   }
 
@@ -248,7 +248,7 @@ export class AutoCoverHooks {
       // Clean up cover for token
       await this._cleanupCoverForMovedToken(tokenId);
     } catch (error) {
-      console.error('SF2e Visioner | Error in onUpdateToken:', error);
+      console.error('SF2e Sightlines | Error in onUpdateToken:', error);
     }
   }
 
@@ -354,7 +354,7 @@ export class AutoCoverHooks {
           await this._getUseCaseForContext(context)?.handleCheckRoll(check, context, event);
         }
       } catch (error) {
-        console.error('SF2e Visioner | Error in Check.roll wrapper:', error);
+        console.error('SF2e Sightlines | Error in Check.roll wrapper:', error);
       }
 
       // Outside the try: a roll that fails must not be rolled again
@@ -380,7 +380,7 @@ export class AutoCoverHooks {
         encounterStealthInitiativeService.isHiddenEnemy(actor)
       );
     } catch (error) {
-      console.error('SF2e Visioner | Could not tell whether an initiative roll is secret:', error);
+      console.error('SF2e Sightlines | Could not tell whether an initiative roll is secret:', error);
       return false;
     }
   }

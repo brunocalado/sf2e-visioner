@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -102,7 +102,7 @@ function getSuppressedSenseLabel(sense) {
 
 function formatSuppressedSensesTooltip(labels) {
   return (
-    game.i18n?.format?.('SF2E_VISIONER.TOOLTIPS.SENSES_SUPPRESSED', {
+    game.i18n?.format?.('SF2E_SIGHTLINES.TOOLTIPS.SENSES_SUPPRESSED', {
       senses: labels.join(', '),
     }) || `Senses suppressed: ${labels.join(', ')}`
   );
@@ -192,7 +192,7 @@ let _initialized = false; // Prevent double-binding
  */
 export function setTooltipMode(mode) {
   if (mode !== 'observer' && mode !== 'target') {
-    console.warn('SF2e Visioner: Invalid tooltip mode:', mode);
+    console.warn('SF2e Sightlines: Invalid tooltip mode:', mode);
     return;
   }
 
@@ -282,7 +282,7 @@ function removeTokenEventListener(tokenId) {
         token.off('pointerupoutside', handlers.pointerUpHandler);
       }
     } catch (e) {
-      console.warn('SF2e Visioner: Error removing token event listeners', e);
+      console.warn('SF2e Sightlines: Error removing token event listeners', e);
     }
   }
 
@@ -517,7 +517,7 @@ export function initializeHoverTooltips() {
     HoverTooltips.tooltipIconSize = iconPx;
     applyTooltipSizeCssVariables(document.documentElement.style, { fontPx, iconPx, borderPx });
   } catch (e) {
-    console.warn('SF2e Visioner: Error setting tooltip font size CSS variable', e);
+    console.warn('SF2e Sightlines: Error setting tooltip font size CSS variable', e);
     applyDefaultTooltipSizeCssVariables(document.documentElement.style);
   }
 
@@ -651,7 +651,7 @@ export function initializeHoverTooltips() {
       try {
         destroyVisibilityTooltipIndicator(indicator);
       } catch (e) {
-        console.warn('SF2e Visioner: Error destroying visibility indicator', e);
+        console.warn('SF2e Sightlines: Error destroying visibility indicator', e);
       }
     });
     HoverTooltips.visibilityIndicators.clear();
@@ -661,7 +661,7 @@ export function initializeHoverTooltips() {
       try {
         destroyCoverTooltipIndicator(indicator);
       } catch (e) {
-        console.warn('SF2e Visioner: Error destroying cover indicator', e);
+        console.warn('SF2e Sightlines: Error destroying cover indicator', e);
       }
     });
     HoverTooltips.coverIndicators.clear();
@@ -671,7 +671,7 @@ export function initializeHoverTooltips() {
       try {
         destroyVisibilityBadge(badge);
       } catch (e) {
-        console.warn('SF2e Visioner: Error destroying visibility badge', e);
+        console.warn('SF2e Sightlines: Error destroying visibility badge', e);
       }
     });
     HoverTooltips.visibilityBadges.clear();
@@ -1155,16 +1155,16 @@ function addBadgeClickHandler(badgeElement, observerToken, targetToken, mode, ac
       await openTokenManagerWithMode(tokenToOpen, modeToUse);
 
       // Get the app instance
-      const app = manager.VisionerTokenManager.currentInstance;
+      const app = manager.SightlinesTokenManager.currentInstance;
       if (!app) {
-        console.warn('SF2e Visioner | No TokenManager instance found');
+        console.warn('SF2e Sightlines | No TokenManager instance found');
         return;
       }
 
       // Wait for manager to be rendered, then highlight the row if it exists
       scheduleTokenManagerRowHighlight({ app, rowTokenId });
     } catch (error) {
-      console.error('SF2e Visioner | Error opening token manager from tooltip:', error);
+      console.error('SF2e Sightlines | Error opening token manager from tooltip:', error);
     }
   });
 }
@@ -1617,7 +1617,7 @@ function hideAllVisibilityIndicators() {
   try {
     deactivateActiveTooltip();
   } catch (e) {
-    console.warn('SF2e Visioner: Error deactivating tooltips', e);
+    console.warn('SF2e Sightlines: Error deactivating tooltips', e);
   }
 
   // Clean up all indicators
@@ -1625,7 +1625,7 @@ function hideAllVisibilityIndicators() {
     try {
       destroyVisibilityTooltipIndicator(indicator);
     } catch (e) {
-      console.warn('SF2e Visioner: Error cleaning up indicator', e);
+      console.warn('SF2e Sightlines: Error cleaning up indicator', e);
     }
   });
 
@@ -1700,7 +1700,7 @@ export function showVisibilityFactorsOverlay() {
 
   const controlledTokens = canvas.tokens.controlled;
   if (controlledTokens.length === 0) {
-    const message = game.i18n.localize('SF2E_VISIONER.VISIBILITY_FACTORS.NO_TOKEN_SELECTED');
+    const message = game.i18n.localize('SF2E_SIGHTLINES.VISIBILITY_FACTORS.NO_TOKEN_SELECTED');
     ui.notifications?.info?.(message);
     return;
   }
@@ -1782,12 +1782,12 @@ async function showFactorIndicatorsForToken(observerToken, requestGeneration) {
   const otherTokens = getVisibilityFactorTargets(canvas.tokens.placeables, observerToken);
   if (otherTokens.length === 0) return;
 
-  const { Sf2eVisionerApi } = await import('../api.js');
+  const { Sf2eSightlinesApi } = await import('../api.js');
   const requests = await buildVisibilityFactorIndicatorRequests({
     observerToken,
     targetTokens: otherTokens,
     getVisibilityFactors: (observerId, targetId) =>
-      Sf2eVisionerApi.getVisibilityFactors(observerId, targetId),
+      Sf2eSightlinesApi.getVisibilityFactors(observerId, targetId),
     formatFactors: (factors) =>
       formatVisibilityFactors(factors, {
         localize: (key) => game.i18n.localize(key),

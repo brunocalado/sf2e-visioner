@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -11,12 +11,12 @@ import { hasSeekTemplateDocument } from '../../services/preview/seek-template.js
 import { hasActiveEncounter } from '../../services/infra/shared-utils.js';
 
 export function buildSeekPanel(actionData, message) {
-  const label = game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.OPEN_RESULTS');
-  const tooltip = game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.OPEN_RESULTS_TOOLTIP');
+  const label = game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.OPEN_RESULTS');
+  const tooltip = game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.OPEN_RESULTS_TOOLTIP');
   const title = 'Seek Results';
   const icon = 'fas fa-search';
   const actionName = 'open-seek-results';
-  const buttonClass = 'visioner-btn-seek';
+  const buttonClass = 'sightlines-btn-seek';
   const panelClass = 'seek-panel';
 
   const msgForPanel = message || game.messages.get(actionData.messageId);
@@ -44,7 +44,7 @@ export function buildSeekPanel(actionData, message) {
     if (game.user.isGM) {
       actionButtonsHtml = `
         <button type="button" 
-                class="visioner-btn ${buttonClass}" 
+                class="sightlines-btn ${buttonClass}" 
                 data-action="${actionName}"
                 data-tooltip="${tooltip}">
           <i class="${icon}"></i> ${label}
@@ -54,15 +54,15 @@ export function buildSeekPanel(actionData, message) {
     if (pendingHasTargets) {
       actionButtonsHtml = `
         <button type="button" 
-                class="visioner-btn ${buttonClass}" 
+                class="sightlines-btn ${buttonClass}" 
                 data-action="open-seek-results"
                 data-tooltip="${tooltip}">
           <i class="${icon}"></i> ${label}
         </button>
         <button type="button"
-                class="visioner-btn ${buttonClass} apply-now"
+                class="sightlines-btn ${buttonClass} apply-now"
                 data-action="apply-now-seek"
-                data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.APPLY_WITHOUT_DIALOG')}">
+                data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_WITHOUT_DIALOG')}">
           <i class="fas fa-check-double"></i> Apply Changes
         </button>`;
     } else {
@@ -71,21 +71,21 @@ export function buildSeekPanel(actionData, message) {
   } else if (isSeekWithTemplateOption) {
     actionButtonsHtml = `
       <button type="button"
-              class="visioner-btn ${buttonClass} setup-template"
+              class="sightlines-btn ${buttonClass} setup-template"
               data-action="${hasExistingTemplate ? 'remove-seek-template' : 'setup-seek-template'}"
-              data-tooltip="${game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.SETUP_TEMPLATE_TOOLTIP')}">
+              data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.SETUP_TEMPLATE_TOOLTIP')}">
         <i class="fas fa-bullseye"></i> ${
           hasExistingTemplate
-            ? game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.REMOVE_TEMPLATE')
-            : game.i18n.localize('SF2E_VISIONER.SEEK_AUTOMATION.SETUP_TEMPLATE')
+            ? game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.REMOVE_TEMPLATE')
+            : game.i18n.localize('SF2E_SIGHTLINES.SEEK_AUTOMATION.SETUP_TEMPLATE')
         }
       </button>`;
     if (hasExistingTemplate && game.user.isGM) {
       actionButtonsHtml += `
         <button type="button"
-                class="visioner-btn ${buttonClass} apply-now"
+                class="sightlines-btn ${buttonClass} apply-now"
                 data-action="apply-now-seek"
-                data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.APPLY_WITHOUT_DIALOG')}">
+                data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_WITHOUT_DIALOG')}">
           <i class="fas fa-check-double"></i> Apply Changes
         </button>`;
     }
@@ -93,7 +93,7 @@ export function buildSeekPanel(actionData, message) {
       actionButtonsHtml =
         `
         <button type="button" 
-                class="visioner-btn ${buttonClass}" 
+                class="sightlines-btn ${buttonClass}" 
                 data-action="open-seek-results"
                 data-tooltip="${tooltip}">
           <i class="${icon}"></i> ${label}
@@ -102,15 +102,15 @@ export function buildSeekPanel(actionData, message) {
   } else if (game.user.isGM) {
     actionButtonsHtml = `
       <button type="button" 
-              class="visioner-btn ${buttonClass}" 
+              class="sightlines-btn ${buttonClass}" 
               data-action="${actionName}"
               data-tooltip="${tooltip}">
         <i class="${icon}"></i> ${label}
       </button>
       <button type="button"
-              class="visioner-btn ${buttonClass} apply-now"
+              class="sightlines-btn ${buttonClass} apply-now"
               data-action="apply-now-seek"
-              data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.APPLY_WITHOUT_DIALOG')}">
+              data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_WITHOUT_DIALOG')}">
         <i class="fas fa-check-double"></i> Apply Changes
       </button>`;
   }

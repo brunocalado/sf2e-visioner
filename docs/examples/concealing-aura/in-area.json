@@ -16,7 +16,7 @@
     },
     "rules": [
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "overrideVisibility",
@@ -31,7 +31,7 @@
         "priority": 100
       },
       {
-        "key": "SF2eVisionerEffect",
+        "key": "SF2eSightlinesEffect",
         "operations": [
           {
             "type": "overrideVisibility",

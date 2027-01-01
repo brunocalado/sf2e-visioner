@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -112,7 +112,7 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
 
   constructor(options = {}) {
     options.window = options.window || {};
-    options.window.title = game?.i18n?.localize('SF2E_VISIONER.DIALOG_TITLES.AVS_VALIDATION') || 'AVS Changes Validation';
+    options.window.title = game?.i18n?.localize('SF2E_SIGHTLINES.DIALOG_TITLES.AVS_VALIDATION') || 'AVS Changes Validation';
 
     loadDialogCSS();
     loadSharedUICSS();
@@ -219,7 +219,7 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
       const visCfg = (VISIBILITY_STATES && VISIBILITY_STATES[visibilityKey]) || { icon: 'fas fa-eye', cssClass: 'visibility-observed', label: 'Observed' };
       const coverCfg = getCoverDisplayConfig(coverKey, { icon: 'fas fa-shield-slash', cssClass: 'cover-none', label: 'No Cover' });
       const prevVisCfg = (VISIBILITY_STATES && VISIBILITY_STATES[prevVisibilityKey]) || { icon: 'fas fa-eye', cssClass: 'visibility-observed', label: 'Observed' };
-      const prevCoverCfg = getCoverDisplayConfig(prevCoverKey, { icon: 'fas fa-shield', cssClass: 'cover-none', label: game.i18n.localize('SF2E_VISIONER.TOKEN_MANAGER.COVER_STATE') });
+      const prevCoverCfg = getCoverDisplayConfig(prevCoverKey, { icon: 'fas fa-shield', cssClass: 'cover-none', label: game.i18n.localize('SF2E_SIGHTLINES.TOKEN_MANAGER.COVER_STATE') });
       const localizeVisibilityLabel = (key, fallback) => {
         const labelKey = getVisibilityStateLabelKey(key, { manual: true });
         return game?.i18n?.localize?.(labelKey) || fallback;
@@ -432,7 +432,7 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
       try { canvas?.tokens?.selectObjects?.([token], { releaseOthers: true, control: true }); } catch { }
       this._markRowHovered(row);
     } catch (err) {
-      console.warn('SF2e Visioner | Failed to pan/select token from override dialog:', err);
+      console.warn('SF2e Sightlines | Failed to pan/select token from override dialog:', err);
     }
   }
 
@@ -480,7 +480,7 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
         try {
           await this._removeAcceptedOverride(override);
         } catch (err) {
-          console.error('SF2e Visioner | Error removing override:', err);
+          console.error('SF2e Sightlines | Error removing override:', err);
         }
       }
 
@@ -488,13 +488,13 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
       this.invalidOverrides = this.invalidOverrides.filter(o => !(group === 'observer' ? o.observerId === moved : o.targetId === moved));
       await this.render(true);
 
-      ui.notifications.info(game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.AVS_ACCEPTED_IN_TABLE', { count: toRemove.length, group }));
+      ui.notifications.info(game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_ACCEPTED_IN_TABLE', { count: toRemove.length, group }));
       if (!this.invalidOverrides.length) {
         setTimeout(() => this.close(), 300);
       }
     } catch (e) {
-      console.error('SF2e Visioner | Error during group clear:', e);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.OVERRIDE_CLEAR_FAILED'));
+      console.error('SF2e Sightlines | Error during group clear:', e);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.OVERRIDE_CLEAR_FAILED'));
     }
   }
 
@@ -509,7 +509,7 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
     if (!answer) return;
     answer.classList.toggle('is-good', accepted);
     answer.querySelector('i').className = accepted ? 'fas fa-circle-check' : 'fas fa-ban';
-    answer.querySelector('span').textContent = game.i18n.localize(`SF2E_VISIONER.UI.${labelKey}`);
+    answer.querySelector('span').textContent = game.i18n.localize(`SF2E_SIGHTLINES.UI.${labelKey}`);
   }
 
   async _onRejectIndividual(overrideId) {
@@ -532,10 +532,10 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
       indicator.reject([override]);
       if (this.invalidOverrides.length === 0) setTimeout(() => this.close(), 1000);
 
-      ui.notifications.info(game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.AVS_REJECTED_SINGLE', { observerName: override.observerName, targetName: override.targetName }));
+      ui.notifications.info(game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_REJECTED_SINGLE', { observerName: override.observerName, targetName: override.targetName }));
     } catch (error) {
-      console.error('SF2e Visioner | Error keeping individual override:', error);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.OVERRIDE_KEEP_FAILED'));
+      console.error('SF2e Sightlines | Error keeping individual override:', error);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.OVERRIDE_KEEP_FAILED'));
     }
   }
 
@@ -563,11 +563,11 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
 
         if (this.invalidOverrides.length === 0) setTimeout(() => this.close(), 1000);
 
-        ui.notifications.info(game.i18n.format('SF2E_VISIONER.NOTIFICATIONS.AVS_ACCEPTED_SINGLE', { observerName: override.observerName, targetName: override.targetName }));
+        ui.notifications.info(game.i18n.format('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_ACCEPTED_SINGLE', { observerName: override.observerName, targetName: override.targetName }));
       }
     } catch (error) {
-      console.error('SF2e Visioner | Error removing individual override:', error);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.AVS_ACCEPT_FAILED'));
+      console.error('SF2e Sightlines | Error removing individual override:', error);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_ACCEPT_FAILED'));
     }
   }
 
@@ -586,8 +586,8 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
       const { default: indicator } = await import('./OverrideValidationIndicator.js');
       await indicator.acceptAll(overrides);
     } catch (error) {
-      console.error('SF2e Visioner | Error accepting all overrides:', error);
-      ui.notifications.error(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.AVS_ACCEPT_FAILED'));
+      console.error('SF2e Sightlines | Error accepting all overrides:', error);
+      ui.notifications.error(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_ACCEPT_FAILED'));
     }
   }
 
@@ -595,7 +595,7 @@ export class OverrideValidationDialog extends foundry.applications.api.Handlebar
     const overrides = this._takeOverrides();
     if (!overrides.length) return;
     await this.close();
-    ui.notifications.info(game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.AVS_REJECTED_ALL'));
+    ui.notifications.info(game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.AVS_REJECTED_ALL'));
     try {
       const { default: indicator } = await import('./OverrideValidationIndicator.js');
       indicator.reject(overrides);

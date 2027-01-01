@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -161,7 +161,7 @@ async function refreshPerceptionForTokens(tokens) {
           await updateSystemHiddenTokenHighlights(controlledToken.document.id);
         }
       } catch (error) {
-        console.warn('SF2e Visioner | Failed to update lifesense indicators:', error);
+        console.warn('SF2e Sightlines | Failed to update lifesense indicators:', error);
       }
       return; // EffectEventHandler will handle the rest
     }
@@ -183,11 +183,11 @@ async function refreshPerceptionForTokens(tokens) {
         await updateSystemHiddenTokenHighlights(controlledToken.document.id);
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to update lifesense indicators:', error);
+      console.warn('SF2e Sightlines | Failed to update lifesense indicators:', error);
     }
 
   } catch (error) {
-    console.warn(`SF2e Visioner | Failed to refresh perception for effect changes:`, error);
+    console.warn(`SF2e Sightlines | Failed to refresh perception for effect changes:`, error);
   }
 }
 

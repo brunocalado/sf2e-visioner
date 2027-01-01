@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -49,7 +49,7 @@ function buildSneakDistanceChipHTML(tokenOrActor) {
         <span>Max Sneak Distance: <strong>${maxFeet} ft</strong></span>
       </span>`;
   } catch (e) {
-    console.error('SF2e Visioner | Failed to build Sneak distance chip:', e);
+    console.error('SF2e Sightlines | Failed to build Sneak distance chip:', e);
     return '';
   }
 }
@@ -69,32 +69,32 @@ export function buildSneakPanel(actionData = {}, message = null) {
       const tooltip = 'Preview and apply Sneak visibility changes';
       const icon = 'fas fa-user-ninja';
       const actionName = 'open-sneak-results';
-      const buttonClass = 'visioner-btn-sneak';
+      const buttonClass = 'sightlines-btn-sneak';
 
       actionButtonsHtml = `
         <button type="button" 
-                class="visioner-btn ${buttonClass}" 
+                class="sightlines-btn ${buttonClass}" 
                 data-action="${actionName}"
                 data-tooltip="${tooltip}">
           <i class="${icon}"></i> ${label}
         </button>
         <button type="button"
-                class="visioner-btn ${buttonClass} apply-now"
+                class="sightlines-btn ${buttonClass} apply-now"
                 data-action="apply-now-sneak"
-                data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.APPLY_WITHOUT_DIALOG')}">
+                data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_WITHOUT_DIALOG')}">
           <i class="fas fa-check-double"></i> Apply Changes
         </button>`;
     } else {
       // Show "Start Sneak" if sneak hasn't been started yet
-      const buttonClass = 'visioner-btn-sneak';
+      const buttonClass = 'sightlines-btn-sneak';
       const distanceChip = buildSneakDistanceChipHTML(actionData?.actor);
 
       actionButtonsHtml = `
-        <div class="visioner-row-with-chip">
+        <div class="sightlines-row-with-chip">
           <button type="button" 
-                  class="visioner-btn ${buttonClass}" 
+                  class="sightlines-btn ${buttonClass}" 
                   data-action="start-sneak"
-                  data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.START_SNEAK_TOOLTIP')}">
+                  data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.START_SNEAK_TOOLTIP')}">
             <i class="fas fa-mask"></i> Start Sneak
           </button>
           ${distanceChip}
@@ -104,18 +104,18 @@ export function buildSneakPanel(actionData = {}, message = null) {
     // Players: Only allow "Start Sneak"; do not show results/apply buttons
     const chatMessage = message || actionData?.message || game.messages.get(actionData?.messageId);
     const hasStartedSneak = chatMessage?.flags?.[MODULE_ID]?.sneakStartStates;
-    const buttonClass = 'visioner-btn-sneak';
+    const buttonClass = 'sightlines-btn-sneak';
     const disabledAttr = hasStartedSneak ? 'disabled' : '';
     const buttonText = hasStartedSneak ? 'Let the GM know when your Sneak movement is complete' : 'Start Sneak';
     const distanceChip = buildSneakDistanceChipHTML(actionData?.actor);
 
     // If sneak has started, stack the chip below the button to avoid squeezing text
-    const rowClass = hasStartedSneak ? 'visioner-row-with-chip is-started' : 'visioner-row-with-chip';
+    const rowClass = hasStartedSneak ? 'sightlines-row-with-chip is-started' : 'sightlines-row-with-chip';
 
     actionButtonsHtml = `
       <div class="${rowClass}">
         <button type="button" 
-                class="visioner-btn ${buttonClass}"
+                class="sightlines-btn ${buttonClass}"
                 data-action="start-sneak"
                 ${disabledAttr}>
           <i class="fas fa-mask"></i> ${buttonText}

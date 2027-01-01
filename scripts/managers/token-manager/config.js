@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Configuration for VisionerTokenManager UI
+ * Configuration for SightlinesTokenManager UI
  */
 
 import { MODULE_ID, TOOLKIT_ID } from '../../constants.js';
@@ -21,7 +21,7 @@ export const TOKEN_MANAGER_DEFAULT_OPTIONS = {
     closeOnSubmit: false,
   },
   window: {
-    title: 'SF2E_VISIONER.TOKEN_MANAGER.TITLE',
+    title: 'SF2E_SIGHTLINES.TOKEN_MANAGER.TITLE',
     icon: 'fas fa-user-pen',
     resizable: true,
   },

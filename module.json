@@ -1,7 +1,7 @@
 {
-  "id": "sf2e-visioner",
-  "title": "SF2e Visioner",
-  "description": "<p>Advanced per-token visibility and cover management for Starfinder 2e. SF2e Visioner allows GMs to set different visibility states (observed, concealed, hidden, undetected) and cover states (none, lesser, standard, greater) for each token from each observer's perspective, with encounter-start unnoticed awareness support, automatic condition integration, and mechanical effects.</p>",
+  "id": "sf2e-sightlines",
+  "title": "SF2e Sightlines",
+  "description": "<p>Advanced per-token visibility and cover management for Starfinder 2e. SF2e Sightlines allows GMs to set different visibility states (observed, concealed, hidden, undetected) and cover states (none, lesser, standard, greater) for each token from each observer's perspective, with encounter-start unnoticed awareness support, automatic condition integration, and mechanical effects.</p>",
   "authors": [
     {
       "name": "Mestre Digital",
@@ -30,9 +30,9 @@
   ],
   "packs": [
     {
-      "name": "sf2e-visioner-macros",
-      "label": "SF2e Visioner Macros",
-      "path": "packs/sf2e-visioner-macros",
+      "name": "sf2e-sightlines-macros",
+      "label": "SF2e Sightlines Macros",
+      "path": "packs/sf2e-sightlines-macros",
       "type": "Macro",
       "system": "sf2e",
       "ownership": {
@@ -43,11 +43,11 @@
   ],
   "documentTypes": {
     "RegionBehavior": {
-      "Sf2eVisionerVisibility": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.VISIBILITY.label"},
-      "Sf2eVisionerConcealment": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.CONCEALMENT.label"},
-      "Sf2eVisionerCover": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.COVER.label"},
-      "Sf2eVisionerSenseSuppression": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.SENSE_SUPPRESSION.label"},
-      "Sf2eVisionerDaylightOpening": {"label": "SF2E_VISIONER.REGION_BEHAVIOR.TYPES.DAYLIGHT_OPENING.label"}
+      "Sf2eSightlinesVisibility": {"label": "SF2E_SIGHTLINES.REGION_BEHAVIOR.TYPES.VISIBILITY.label"},
+      "Sf2eSightlinesConcealment": {"label": "SF2E_SIGHTLINES.REGION_BEHAVIOR.TYPES.CONCEALMENT.label"},
+      "Sf2eSightlinesCover": {"label": "SF2E_SIGHTLINES.REGION_BEHAVIOR.TYPES.COVER.label"},
+      "Sf2eSightlinesSenseSuppression": {"label": "SF2E_SIGHTLINES.REGION_BEHAVIOR.TYPES.SENSE_SUPPRESSION.label"},
+      "Sf2eSightlinesDaylightOpening": {"label": "SF2E_SIGHTLINES.REGION_BEHAVIOR.TYPES.DAYLIGHT_OPENING.label"}
     }
   },
   "socket": true,
@@ -76,7 +76,7 @@
       }
     ]
   },
-  "url": "https://github.com/brunocalado/sf2e-visioner",
-  "manifest": "https://github.com/brunocalado/sf2e-visioner/releases/latest/download/module.json",
-  "download": "https://github.com/brunocalado/sf2e-visioner/releases/download/0.0.1/module.zip"
+  "url": "https://github.com/brunocalado/sf2e-sightlines",
+  "manifest": "https://github.com/brunocalado/sf2e-sightlines/releases/latest/download/module.json",
+  "download": "https://github.com/brunocalado/sf2e-sightlines/releases/download/0.0.1/module.zip"
 }

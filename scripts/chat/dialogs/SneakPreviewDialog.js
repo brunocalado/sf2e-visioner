@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -72,7 +72,7 @@ export class SneakPreviewDialog extends BaseActionDialog {
     }
 
     const dialogTitle =
-      options?.title || game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.SNEAK_RESULTS');
+      options?.title || game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.SNEAK_RESULTS');
 
     super({
       id: `sneak-preview-${sneakingToken.id}`,

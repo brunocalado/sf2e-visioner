@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ async function applySneakSpeedEffect(sneakingToken, applySneakWalkSpeed) {
     const { SneakSpeedService } = await import('../../SneakSpeedService.js');
     await SneakSpeedService.applySneakWalkSpeed(sneakingToken);
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to apply sneak walk speed:', error);
+    console.warn('SF2e Sightlines | Failed to apply sneak walk speed:', error);
   }
 }
 
@@ -52,7 +52,7 @@ async function recalculateSneakingTokens(provided) {
       await eventDrivenVisibilitySystem.recalculateSneakingTokens();
     }
   } catch (error) {
-    console.warn('SF2e Visioner | Failed to trigger AVS recalculation:', error);
+    console.warn('SF2e Sightlines | Failed to trigger AVS recalculation:', error);
   }
 }
 
@@ -100,15 +100,15 @@ export async function initializeSneakVisibility(
         const observerVisibilityMap = getMap(observer);
         observerVisibilityMap[sneakingToken.document.id] = observerToSneaking;
       } catch (error) {
-        console.error('SF2e Visioner | Error processing observer:', observer.name, error);
+        console.error('SF2e Sightlines | Error processing observer:', observer.name, error);
       }
     }
 
     await recalculateSneakingTokens(recalculateSneaking);
   } catch (error) {
-    console.error('SF2e Visioner | Error initializing sneak visibility:', error);
-    console.error('SF2e Visioner | Error stack:', error.stack);
-    console.error('SF2e Visioner | Error details:', {
+    console.error('SF2e Sightlines | Error initializing sneak visibility:', error);
+    console.error('SF2e Sightlines | Error stack:', error.stack);
+    console.error('SF2e Sightlines | Error details:', {
       name: error.name,
       message: error.message,
       cause: error.cause,

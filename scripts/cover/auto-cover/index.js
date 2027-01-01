@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,17 +18,17 @@ import { CoverStateManager } from './CoverStateManager.js';
 import { TemplateManager } from './TemplateManager.js';
 
 // Make sure the global namespace exists
-if (!window.sf2eVisioner) {
-  window.sf2eVisioner = {};
+if (!window.sf2eSightlines) {
+  window.sf2eSightlines = {};
 }
 
 // Make sure the systems namespace exists
-if (!window.sf2eVisioner.systems) {
-  window.sf2eVisioner.systems = {};
+if (!window.sf2eSightlines.systems) {
+  window.sf2eSightlines.systems = {};
 }
 
 // Store the auto-cover system in the global namespace
-window.sf2eVisioner.systems.autoCover = autoCoverSystem;
+window.sf2eSightlines.systems.autoCover = autoCoverSystem;
 
 // Initialize the system when imported
 const initialize = () => {

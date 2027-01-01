@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,10 +19,10 @@ const RegionBehaviorBase =
         : class { };
 
 export class CoverRegionBehavior extends RegionBehaviorBase {
-    static LOCALIZATION_PREFIXES = ['SF2E_VISIONER.REGION_BEHAVIOR'];
+    static LOCALIZATION_PREFIXES = ['SF2E_SIGHTLINES.REGION_BEHAVIOR'];
 
     static get label() {
-        return 'SF2e Visioner Region Cover';
+        return 'SF2e Sightlines Region Cover';
     }
 
     static defineSchema() {
@@ -36,32 +36,32 @@ export class CoverRegionBehavior extends RegionBehaviorBase {
             enabled: new fields.BooleanField({
                 required: false,
                 initial: true,
-                label: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_ENABLED.label',
-                hint: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_ENABLED.hint',
+                label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_ENABLED.label',
+                hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_ENABLED.hint',
             }),
 
             coverLevel: new fields.StringField({
                 required: true,
                 initial: 'standard',
                 choices: {
-                    lesser: 'SF2E_VISIONER.COVER_STATES.lesser',
-                    standard: 'SF2E_VISIONER.COVER_STATES.standard',
-                    greater: 'SF2E_VISIONER.COVER_STATES.greater',
+                    lesser: 'SF2E_SIGHTLINES.COVER_STATES.lesser',
+                    standard: 'SF2E_SIGHTLINES.COVER_STATES.standard',
+                    greater: 'SF2E_SIGHTLINES.COVER_STATES.greater',
                 },
-                label: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_LEVEL.label',
-                hint: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_LEVEL.hint',
+                label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_LEVEL.label',
+                hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_LEVEL.hint',
             }),
 
             mode: new fields.StringField({
                 required: true,
                 initial: 'override',
                 choices: {
-                    override: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_MODE.override',
-                    lineOfSight: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_MODE.lineOfSight',
-                    oneWay: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_MODE.oneWay',
+                    override: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_MODE.override',
+                    lineOfSight: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_MODE.lineOfSight',
+                    oneWay: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_MODE.oneWay',
                 },
-                label: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_MODE.label',
-                hint: 'SF2E_VISIONER.REGION_BEHAVIOR.COVER_MODE.hint',
+                label: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_MODE.label',
+                hint: 'SF2E_SIGHTLINES.REGION_BEHAVIOR.COVER_MODE.hint',
             }),
         };
     }
@@ -209,7 +209,7 @@ export class CoverRegionBehavior extends RegionBehaviorBase {
                 segments.push({ p1, p2 });
             }
         } catch (err) {
-            console.warn('SF2e Visioner | Failed to extract region boundary segments for cover:', err);
+            console.warn('SF2e Sightlines | Failed to extract region boundary segments for cover:', err);
         }
 
         return segments;
@@ -310,7 +310,7 @@ export class CoverRegionBehavior extends RegionBehaviorBase {
                 }
             }
         } catch (err) {
-            console.warn('SF2e Visioner | Failed to extract shape segments for cover:', err);
+            console.warn('SF2e Sightlines | Failed to extract shape segments for cover:', err);
         }
     }
 
@@ -325,7 +325,7 @@ export class CoverRegionBehavior extends RegionBehaviorBase {
             if (!behaviorsCollection) continue;
 
             for (const behavior of behaviorsCollection) {
-                if (behavior.type === `${MODULE_ID}.Sf2eVisionerCover`) {
+                if (behavior.type === `${MODULE_ID}.Sf2eSightlinesCover`) {
                     const sys = behavior.system || behavior;
                     const isEnabled = (sys.enabled !== false) && (behavior.disabled !== true);
                     if (isEnabled) {

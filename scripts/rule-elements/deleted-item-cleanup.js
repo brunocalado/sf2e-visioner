@@ -1,22 +1,22 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3.
  */
 
-export async function cleanupDeletedVisionerRuleElements(item, tokens, log = null) {
+export async function cleanupDeletedSightlinesRuleElements(item, tokens, log = null) {
   if (!item || !Array.isArray(tokens) || tokens.length === 0) return;
 
   const rules = item.system?.rules || [];
-  const visionerRules = rules.filter((rule) => rule?.key === 'SF2eVisionerEffect');
-  if (visionerRules.length === 0) return;
+  const sightlinesRules = rules.filter((rule) => rule?.key === 'SF2eSightlinesEffect');
+  if (sightlinesRules.length === 0) return;
 
   const registryKey = `item-${item.id}`;
 
   for (const token of tokens) {
-    for (const rule of visionerRules) {
+    for (const rule of sightlinesRules) {
       const operations = rule.operations || [];
       const ruleElementId = `${item.id}-${rule.slug || 'effect'}`;
       const ruleElementContext = {
@@ -141,7 +141,7 @@ export async function cleanupDeletedVisionerRuleElements(item, tokens, log = nul
             }));
           } else {
             console.warn(
-              `SF2e Visioner | Failed to clean deleted rule-element operation ${operationWithSource.type}:`,
+              `SF2e Sightlines | Failed to clean deleted rule-element operation ${operationWithSource.type}:`,
               error,
             );
           }

@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -62,6 +62,6 @@ export function captureSneakStartPosition(
     const currentPosition = buildCurrentTokenPosition(token, now);
     if (currentPosition) actionData.storedStartPosition = currentPosition;
   } catch (error) {
-    console.warn('SF2e Visioner | Error in position capture setup:', error);
+    console.warn('SF2e Sightlines | Error in position capture setup:', error);
   }
 }

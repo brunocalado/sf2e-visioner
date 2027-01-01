@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,10 +29,10 @@ function hasContent(value) {
   return Object.values(value).some(hasContent);
 }
 
-const VISIONER_SCOPE = MODULE_ID;
+const SIGHTLINES_SCOPE = MODULE_ID;
 
-function isVisionerDarkness(flags) {
-  const own = flags?.[VISIONER_SCOPE];
+function isSightlinesDarkness(flags) {
+  const own = flags?.[SIGHTLINES_SCOPE];
   const heightened = own?.heightenedDarkness === true || own?.heightenedDarkness === 'true';
   return heightened || Number(own?.darknessRank) > 0;
 }
@@ -44,9 +44,9 @@ function pruneEmpty(value) {
 }
 
 function comparableFlags(flags) {
-  const { [VISIONER_SCOPE]: own, ...rest } = flags ?? {};
+  const { [SIGHTLINES_SCOPE]: own, ...rest } = flags ?? {};
   const { darknessRank, heightenedDarkness, ...otherOwn } = own ?? {};
-  return pruneEmpty({ ...rest, [VISIONER_SCOPE]: otherOwn });
+  return pruneEmpty({ ...rest, [SIGHTLINES_SCOPE]: otherOwn });
 }
 
 function brightRatio(config) {
@@ -68,7 +68,7 @@ export function isSimplifiableLight(doc) {
   if (Number(config.angle ?? FULL_CIRCLE) < FULL_CIRCLE) return false;
   if (!(Number(config.dim) > 0) && !(Number(config.bright) > 0)) return false;
   if (doc.vision || doc.hidden) return false;
-  return !isVisionerDarkness(lightSource(doc).flags);
+  return !isSightlinesDarkness(lightSource(doc).flags);
 }
 
 function distance(a, b) {

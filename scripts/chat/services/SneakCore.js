@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -60,7 +60,7 @@ export class SneakCore {
       this._initialized = true;
       return true;
     } catch (error) {
-      console.warn('SF2e Visioner | SneakCore initialization failed:', error);
+      console.warn('SF2e Sightlines | SneakCore initialization failed:', error);
       return false;
     }
   }
@@ -143,7 +143,7 @@ export class SneakCore {
 
     const state = this._activeStates.get(sessionId);
     if (!state) {
-      console.error('SF2e Visioner | No active sneak state for session:', sessionId);
+      console.error('SF2e Sightlines | No active sneak state for session:', sessionId);
       throw new Error(`No active sneak state for session: ${sessionId}`);
     }
 
@@ -167,7 +167,7 @@ export class SneakCore {
 
       return result;
     } catch (error) {
-      console.error('SF2e Visioner | Failed to apply sneak results:', error);
+      console.error('SF2e Sightlines | Failed to apply sneak results:', error);
       throw error;
     }
   }
@@ -180,7 +180,7 @@ export class SneakCore {
   async revertResults(sessionId) {
     const cachedResult = this._getCachedResult(sessionId);
     if (!cachedResult) {
-      console.warn('SF2e Visioner | No cached result to revert for session:', sessionId);
+      console.warn('SF2e Sightlines | No cached result to revert for session:', sessionId);
       return false;
     }
 
@@ -194,7 +194,7 @@ export class SneakCore {
 
       return success;
     } catch (error) {
-      console.error('SF2e Visioner | Failed to revert sneak results:', error);
+      console.error('SF2e Sightlines | Failed to revert sneak results:', error);
       return false;
     }
   }
@@ -246,7 +246,7 @@ export class SneakCore {
         await token.document.unsetFlag(MODULE_ID, 'sneak-active');
       }
     } catch (error) {
-      console.warn('SF2e Visioner | Failed to set sneak flag:', error);
+      console.warn('SF2e Sightlines | Failed to set sneak flag:', error);
     }
   }
 

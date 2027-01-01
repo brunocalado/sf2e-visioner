@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -245,7 +245,7 @@ export class VisibilityStateManager {
       batchSucceeded = true;
     } catch (error) {
       tokensForBatch.forEach((tokenId) => this.#changedTokens.add(tokenId));
-      console.error('SF2e Visioner | Batch processing failed:', error);
+      console.error('SF2e Sightlines | Batch processing failed:', error);
     } finally {
       this.#processingBatch = false;
       this.#systemStateProvider?.debug?.('VSM:processBatch:complete');

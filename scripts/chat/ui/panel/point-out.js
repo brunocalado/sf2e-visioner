@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -12,7 +12,7 @@ export function buildPointOutPanel() {
   const title = 'Point Out Results';
   const icon = 'fas fa-hand-point-right';
   const actionName = 'open-point-out-results';
-  const buttonClass = 'visioner-btn-point-out';
+  const buttonClass = 'sightlines-btn-point-out';
   const panelClass = 'point-out-panel';
 
   // Simplified: GM always gets buttons
@@ -23,15 +23,15 @@ export function buildPointOutPanel() {
   if (game.user.isGM) {
     actionButtonsHtml = `
       <button type="button" 
-              class="visioner-btn ${buttonClass}" 
+              class="sightlines-btn ${buttonClass}" 
               data-action="${actionName}"
               data-tooltip="${tooltip}">
         <i class="${icon}"></i> ${label}
       </button>
       <button type="button"
-              class="visioner-btn ${buttonClass} apply-now"
+              class="sightlines-btn ${buttonClass} apply-now"
               data-action="apply-now-point-out"
-              data-tooltip="${game.i18n.localize('SF2E_VISIONER.UI.APPLY_WITHOUT_DIALOG')}">
+              data-tooltip="${game.i18n.localize('SF2E_SIGHTLINES.UI.APPLY_WITHOUT_DIALOG')}">
         <i class="fas fa-check-double"></i> Apply Changes
       </button>`;
   }

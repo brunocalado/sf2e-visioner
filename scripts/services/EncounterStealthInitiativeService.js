@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,9 +26,9 @@ import {
 const FEATURE_SETTING = 'enableStealthInitiativeVisibility';
 const RECORD_SEPARATOR = '::';
 const OVERRIDE_SOURCE = 'encounter_stealth_initiative';
-const TRACKER_HIDDEN_CLASS = 'sf2e-visioner-stealth-tracker-hidden';
-const TRACKER_MASKED_CLASS = 'sf2e-visioner-stealth-tracker-masked';
-const TRACKER_STEALTH_MARKER_SELECTOR = '[data-sf2e-visioner-stealth-initiative-marker="true"]';
+const TRACKER_HIDDEN_CLASS = 'sf2e-sightlines-stealth-tracker-hidden';
+const TRACKER_MASKED_CLASS = 'sf2e-sightlines-stealth-tracker-masked';
+const TRACKER_STEALTH_MARKER_SELECTOR = '[data-sf2e-sightlines-stealth-initiative-marker="true"]';
 const PREVIOUS_OVERRIDE_PREFIX = 'encounter-stealth-previous-from-';
 const START_HOLD_MS = 3000;
 const MASKED_COMBATANT_LABEL = 'Undetected Combatant';
@@ -331,8 +331,8 @@ export class EncounterStealthInitiativeService {
     }
 
     if (!enabled || game.user?.isGM) {
-      this._showRowsHiddenByVisioner();
-      this._unmaskRowsMaskedByVisioner();
+      this._showRowsHiddenBySightlines();
+      this._unmaskRowsMaskedBySightlines();
       this._removeStaleStealthInitiativeMarkers(seenIds);
       return;
     }
@@ -731,13 +731,13 @@ export class EncounterStealthInitiativeService {
       if (hidden) {
         if (!row.hidden) row.hidden = true;
         if (!row.classList.contains(TRACKER_HIDDEN_CLASS)) row.classList.add(TRACKER_HIDDEN_CLASS);
-        if (row.dataset.sf2eVisionerStealthHidden !== 'true') {
-          row.dataset.sf2eVisionerStealthHidden = 'true';
+        if (row.dataset.sf2eSightlinesStealthHidden !== 'true') {
+          row.dataset.sf2eSightlinesStealthHidden = 'true';
         }
-      } else if (row.dataset.sf2eVisionerStealthHidden === 'true') {
+      } else if (row.dataset.sf2eSightlinesStealthHidden === 'true') {
         row.hidden = false;
         row.classList.remove(TRACKER_HIDDEN_CLASS);
-        delete row.dataset.sf2eVisionerStealthHidden;
+        delete row.dataset.sf2eSightlinesStealthHidden;
       }
     }
   }
@@ -746,13 +746,13 @@ export class EncounterStealthInitiativeService {
     for (const row of rows) {
       if (masked) {
         if (!row.classList.contains(TRACKER_MASKED_CLASS)) row.classList.add(TRACKER_MASKED_CLASS);
-        if (row.dataset.sf2eVisionerStealthMasked !== 'true') {
-          row.dataset.sf2eVisionerStealthMasked = 'true';
+        if (row.dataset.sf2eSightlinesStealthMasked !== 'true') {
+          row.dataset.sf2eSightlinesStealthMasked = 'true';
         }
         this._maskCombatantRowName(row);
-      } else if (row.dataset.sf2eVisionerStealthMasked === 'true') {
+      } else if (row.dataset.sf2eSightlinesStealthMasked === 'true') {
         row.classList.remove(TRACKER_MASKED_CLASS);
-        delete row.dataset.sf2eVisionerStealthMasked;
+        delete row.dataset.sf2eSightlinesStealthMasked;
         this._restoreCombatantRowName(row);
       }
     }
@@ -761,22 +761,22 @@ export class EncounterStealthInitiativeService {
   _maskCombatantRowName(row) {
     const anchor = this._getTrackerMarkerAnchor(row);
     if (!anchor) return;
-    if (!anchor.dataset.sf2eVisionerOriginalHtml) {
-      anchor.dataset.sf2eVisionerOriginalHtml = anchor.innerHTML;
+    if (!anchor.dataset.sf2eSightlinesOriginalHtml) {
+      anchor.dataset.sf2eSightlinesOriginalHtml = anchor.innerHTML;
     }
     if (anchor.textContent !== MASKED_COMBATANT_LABEL) anchor.textContent = MASKED_COMBATANT_LABEL;
   }
 
   _restoreCombatantRowName(row) {
-    const maskedNames = row.querySelectorAll?.('[data-sf2e-visioner-original-html]') ?? [];
+    const maskedNames = row.querySelectorAll?.('[data-sf2e-sightlines-original-html]') ?? [];
     for (const name of maskedNames) {
-      name.innerHTML = name.dataset.sf2eVisionerOriginalHtml;
-      delete name.dataset.sf2eVisionerOriginalHtml;
+      name.innerHTML = name.dataset.sf2eSightlinesOriginalHtml;
+      delete name.dataset.sf2eSightlinesOriginalHtml;
     }
   }
 
   _setStealthInitiativeMarker(combatantId, show, rows = this._getCombatantRows(combatantId)) {
-    const tooltip = game.i18n?.localize?.('SF2E_VISIONER.ENCOUNTER_STEALTH.STEALTH_INITIATIVE_TOOLTIP')
+    const tooltip = game.i18n?.localize?.('SF2E_SIGHTLINES.ENCOUNTER_STEALTH.STEALTH_INITIATIVE_TOOLTIP')
       || 'Rolled Stealth for initiative';
     for (const row of rows) {
       const markers = Array.from(row.querySelectorAll?.(TRACKER_STEALTH_MARKER_SELECTOR) ?? []);
@@ -793,11 +793,11 @@ export class EncounterStealthInitiativeService {
 
       const marker = markers.shift() ?? document.createElement('span');
       for (const duplicate of markers) duplicate.remove();
-      if (marker.className !== 'sf2e-visioner-stealth-initiative-marker') {
-        marker.className = 'sf2e-visioner-stealth-initiative-marker';
+      if (marker.className !== 'sf2e-sightlines-stealth-initiative-marker') {
+        marker.className = 'sf2e-sightlines-stealth-initiative-marker';
       }
-      if (marker.dataset.sf2eVisionerStealthInitiativeMarker !== 'true') {
-        marker.dataset.sf2eVisionerStealthInitiativeMarker = 'true';
+      if (marker.dataset.sf2eSightlinesStealthInitiativeMarker !== 'true') {
+        marker.dataset.sf2eSightlinesStealthInitiativeMarker = 'true';
       }
       if (marker.dataset.combatantId !== combatantId) marker.dataset.combatantId = combatantId;
       if (marker.dataset.tooltip !== tooltip) marker.dataset.tooltip = tooltip;
@@ -877,40 +877,40 @@ export class EncounterStealthInitiativeService {
     }
   }
 
-  _showRowsHiddenByVisioner() {
-    const rows = document?.querySelectorAll?.('[data-sf2e-visioner-stealth-hidden="true"]') ?? [];
+  _showRowsHiddenBySightlines() {
+    const rows = document?.querySelectorAll?.('[data-sf2e-sightlines-stealth-hidden="true"]') ?? [];
     for (const row of rows) {
       row.hidden = false;
       row.classList.remove(TRACKER_HIDDEN_CLASS);
-      delete row.dataset.sf2eVisionerStealthHidden;
+      delete row.dataset.sf2eSightlinesStealthHidden;
     }
   }
 
-  _unmaskRowsMaskedByVisioner() {
-    const rows = document?.querySelectorAll?.('[data-sf2e-visioner-stealth-masked="true"]') ?? [];
+  _unmaskRowsMaskedBySightlines() {
+    const rows = document?.querySelectorAll?.('[data-sf2e-sightlines-stealth-masked="true"]') ?? [];
     for (const row of rows) {
       row.classList.remove(TRACKER_MASKED_CLASS);
-      delete row.dataset.sf2eVisionerStealthMasked;
+      delete row.dataset.sf2eSightlinesStealthMasked;
       this._restoreCombatantRowName(row);
     }
   }
 
   _showStaleRows(currentCombatantIds) {
-    const rows = document?.querySelectorAll?.('[data-sf2e-visioner-stealth-hidden="true"]') ?? [];
+    const rows = document?.querySelectorAll?.('[data-sf2e-sightlines-stealth-hidden="true"]') ?? [];
     for (const row of rows) {
       const combatantId = row.dataset.combatantId;
       if (currentCombatantIds.has(combatantId)) continue;
       row.hidden = false;
       row.classList.remove(TRACKER_HIDDEN_CLASS);
-      delete row.dataset.sf2eVisionerStealthHidden;
+      delete row.dataset.sf2eSightlinesStealthHidden;
     }
 
-    const maskedRows = document?.querySelectorAll?.('[data-sf2e-visioner-stealth-masked="true"]') ?? [];
+    const maskedRows = document?.querySelectorAll?.('[data-sf2e-sightlines-stealth-masked="true"]') ?? [];
     for (const row of maskedRows) {
       const combatantId = row.dataset.combatantId;
       if (currentCombatantIds.has(combatantId)) continue;
       row.classList.remove(TRACKER_MASKED_CLASS);
-      delete row.dataset.sf2eVisionerStealthMasked;
+      delete row.dataset.sf2eSightlinesStealthMasked;
       this._restoreCombatantRowName(row);
     }
   }

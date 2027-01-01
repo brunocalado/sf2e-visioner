@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -9,7 +9,7 @@
 import { MODULE_ID, TOOLKIT_ID } from '../constants.js';
 
 const PERCEPTIVE_MODULE_ID = 'perceptive';
-const PERCEPTIVE_CONFLICT_BANNER_ID = 'sf2e-visioner-perceptive-conflict';
+const PERCEPTIVE_CONFLICT_BANNER_ID = 'sf2e-sightlines-perceptive-conflict';
 
 async function promptWorldReload() {
   const settingsConfig = foundry?.applications?.settings?.SettingsConfig;
@@ -47,7 +47,7 @@ export function showPerceptiveConflictBanner(root = document.body) {
 
   const banner = document.createElement('aside');
   banner.id = PERCEPTIVE_CONFLICT_BANNER_ID;
-  banner.className = `sf2e-visioner-module-conflict-banner ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
+  banner.className = `sf2e-sightlines-module-conflict-banner ${MODULE_ID} ${TOOLKIT_ID} pv-float`;
   banner.setAttribute('role', 'alert');
   banner.setAttribute('aria-live', 'assertive');
 
@@ -56,13 +56,13 @@ export function showPerceptiveConflictBanner(root = document.body) {
   icon.setAttribute('aria-hidden', 'true');
 
   const message = document.createElement('span');
-  message.textContent = game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.PERCEPTIVE_CONFLICT');
+  message.textContent = game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.PERCEPTIVE_CONFLICT');
 
   const disableButton = document.createElement('button');
   disableButton.type = 'button';
   disableButton.className = 'sf-btn is-small';
   disableButton.dataset.action = 'disable-perceptive';
-  disableButton.textContent = game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.DISABLE_PERCEPTIVE');
+  disableButton.textContent = game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.DISABLE_PERCEPTIVE');
   disableButton.addEventListener('click', async () => {
     disableButton.disabled = true;
     try {
@@ -70,9 +70,9 @@ export function showPerceptiveConflictBanner(root = document.body) {
       disableButton.disabled = false;
     } catch (error) {
       disableButton.disabled = false;
-      console.error('SF2e Visioner | Failed to disable Perceptive:', error);
+      console.error('SF2e Sightlines | Failed to disable Perceptive:', error);
       ui.notifications.error(
-        game.i18n.localize('SF2E_VISIONER.NOTIFICATIONS.DISABLE_PERCEPTIVE_FAILED'),
+        game.i18n.localize('SF2E_SIGHTLINES.NOTIFICATIONS.DISABLE_PERCEPTIVE_FAILED'),
       );
     }
   });

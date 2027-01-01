@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -77,7 +77,7 @@ export class TemplateManager {
     try {
       await this.registerTemplate(document, { isAuthor: userId === game.user.id });
     } catch (e) {
-      console.error('SF2e Visioner | Error in createRegion hook:', e);
+      console.error('SF2e Sightlines | Error in createRegion hook:', e);
     }
   }
 
@@ -108,7 +108,7 @@ export class TemplateManager {
         }
       }
     } catch (e) {
-      console.error('SF2e Visioner | Error getting area origin actor:', e);
+      console.error('SF2e Sightlines | Error getting area origin actor:', e);
     }
     return { creator, creatorId, creatorType };
   }
@@ -136,7 +136,7 @@ export class TemplateManager {
 
         tokenIds.push(token.id);
       } catch (e) {
-        console.error('SF2e Visioner | Error calculating cover for token:', e);
+        console.error('SF2e Sightlines | Error calculating cover for token:', e);
       }
     }
     return { targetData, tokenIds };
@@ -155,7 +155,7 @@ export class TemplateManager {
         await this.registerTemplate(document);
       }
     } catch (e) {
-      console.error('SF2e Visioner | Error in updateRegion hook:', e);
+      console.error('SF2e Sightlines | Error in updateRegion hook:', e);
     }
   }
 
@@ -181,7 +181,7 @@ export class TemplateManager {
                 }
               }
             } catch (e) {
-              console.error('SF2e Visioner | Error in delayed template cleanup:', e);
+              console.error('SF2e Sightlines | Error in delayed template cleanup:', e);
             }
           }, 10000); // 10 seconds delay
         } else {
@@ -196,7 +196,7 @@ export class TemplateManager {
         }
       }
     } catch (e) {
-      console.error('SF2e Visioner | Error in deleteRegion hook:', e);
+      console.error('SF2e Sightlines | Error in deleteRegion hook:', e);
     }
   }
 
@@ -210,7 +210,7 @@ export class TemplateManager {
       try {
         this.cleanupOldTemplates();
       } catch (error) {
-        console.error('SF2e Visioner | Error in template cleanup:', error);
+        console.error('SF2e Sightlines | Error in template cleanup:', error);
       }
     }, 60000);
   }

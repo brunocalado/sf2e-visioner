@@ -1,5 +1,5 @@
 /*!
- * SF2e Visioner
+ * SF2e Sightlines
  * 2026 https://github.com/brunocalado
  *
  * This program is free software: you can redistribute it and/or modify
@@ -7,7 +7,7 @@
  */
 
 /**
- * Visioner Wall Quick Settings - per-wall dialog (ApplicationV2)
+ * Sightlines Wall Quick Settings - per-wall dialog (ApplicationV2)
  */
 
 import { MODULE_ID, TOOLKIT_ID } from '../../constants.js';
@@ -23,25 +23,25 @@ import {
 
 function ledgeElevationPlaceholder(wallDocument) {
   const inherited = getInheritedLedgeElevation(wallDocument);
-  if (inherited === null) return game.i18n.localize('SF2E_VISIONER.UI.WALL_LEDGE_ELEVATION_AUTO');
-  return game.i18n.format('SF2E_VISIONER.UI.WALL_LEDGE_ELEVATION_INHERITED', { elevation: inherited });
+  if (inherited === null) return game.i18n.localize('SF2E_SIGHTLINES.UI.WALL_LEDGE_ELEVATION_AUTO');
+  return game.i18n.format('SF2E_SIGHTLINES.UI.WALL_LEDGE_ELEVATION_INHERITED', { elevation: inherited });
 }
 
-export class VisionerWallQuickSettings extends foundry.applications.api.ApplicationV2 {
+export class SightlinesWallQuickSettings extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = {
-    id: 'sf2e-visioner-wall-quick',
+    id: 'sf2e-sightlines-wall-quick',
     tag: 'div',
     window: {
-      title: game.i18n.localize('SF2E_VISIONER.DIALOG_TITLES.WALL_QUICK'),
+      title: game.i18n.localize('SF2E_SIGHTLINES.DIALOG_TITLES.WALL_QUICK'),
       icon: 'fas fa-grip-lines-vertical',
       resizable: true,
     },
-    classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'sf2e-visioner-wall-quick'],
+    classes: [MODULE_ID, TOOLKIT_ID, 'sf-window', 'themed', 'theme-dark', 'sf2e-sightlines-wall-quick'],
     position: { width: 520, height: 720 },
     actions: {
       editDoorSound() { if (this._isDoor() && game.user.isGM) new DoorSoundEditor(this.wall).render(true); },
-      apply: VisionerWallQuickSettings._onApply,
-      close: VisionerWallQuickSettings._onClose,
+      apply: SightlinesWallQuickSettings._onApply,
+      close: SightlinesWallQuickSettings._onClose,
     },
   };
 
@@ -56,7 +56,7 @@ export class VisionerWallQuickSettings extends foundry.applications.api.Applicat
     // so switching from a door to an ordinary wall cannot reuse the door's content.
     const height = Math.min(720, Math.max(320, (globalThis.window?.innerHeight ?? 800) - 80));
     super({
-      id: `sf2e-visioner-wall-quick-${wallDocument?.id ?? 'new'}`,
+      id: `sf2e-sightlines-wall-quick-${wallDocument?.id ?? 'new'}`,
       ...options,
       position: { width: 520, height, ...options.position },
     });
@@ -153,8 +153,8 @@ export class VisionerWallQuickSettings extends foundry.applications.api.Applicat
       };
 
       syncHiddenWallSections();
-      if (hiddenWallCheckbox.dataset.sf2eVisionerHiddenWallToggleBound === 'true') return;
-      hiddenWallCheckbox.dataset.sf2eVisionerHiddenWallToggleBound = 'true';
+      if (hiddenWallCheckbox.dataset.sf2eSightlinesHiddenWallToggleBound === 'true') return;
+      hiddenWallCheckbox.dataset.sf2eSightlinesHiddenWallToggleBound = 'true';
       hiddenWallCheckbox.addEventListener('change', syncHiddenWallSections);
     } catch (_) {
       /* ignore */
@@ -172,8 +172,8 @@ export class VisionerWallQuickSettings extends foundry.applications.api.Applicat
       });
     };
     sync();
-    if (checkbox.dataset.sf2eVisionerPeekToggleBound === 'true') return;
-    checkbox.dataset.sf2eVisionerPeekToggleBound = 'true';
+    if (checkbox.dataset.sf2eSightlinesPeekToggleBound === 'true') return;
+    checkbox.dataset.sf2eSightlinesPeekToggleBound = 'true';
     checkbox.addEventListener('change', sync);
   }
 
@@ -185,8 +185,8 @@ export class VisionerWallQuickSettings extends foundry.applications.api.Applicat
       options.hidden = !checkbox.checked;
     };
     sync();
-    if (checkbox.dataset.sf2eVisionerLedgeToggleBound === 'true') return;
-    checkbox.dataset.sf2eVisionerLedgeToggleBound = 'true';
+    if (checkbox.dataset.sf2eSightlinesLedgeToggleBound === 'true') return;
+    checkbox.dataset.sf2eSightlinesLedgeToggleBound = 'true';
     checkbox.addEventListener('change', sync);
   }
 
@@ -287,7 +287,7 @@ export class VisionerWallQuickSettings extends foundry.applications.api.Applicat
   async _applyPatchToTargetWalls(patch) {
     const ids = this._targetWallIds();
     if (!ids.length) {
-      ui.notifications?.warn?.(game.i18n.localize('SF2E_VISIONER.UI.WALL_QUICK_NO_WALLS_SELECTED'));
+      ui.notifications?.warn?.(game.i18n.localize('SF2E_SIGHTLINES.UI.WALL_QUICK_NO_WALLS_SELECTED'));
       return false;
     }
     const scene = this.wall?.id ? this.wall.parent : canvas?.scene;
